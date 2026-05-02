@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">jhappto</string>
+    <string name="accessibility_service_description">
+        jhappto monitors which app is in the foreground to intercept food delivery apps
+        and show a deterrent screen. It only reads app names — never your screen content.
+    </string>
+</resources>

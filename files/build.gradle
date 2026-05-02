@@ -1,0 +1,58 @@
+// android/app/build.gradle
+
+plugins {
+    id "com.android.application"
+    id "kotlin-android"
+    id "dev.flutter.flutter-gradle-plugin"
+}
+
+android {
+    namespace "dev.kashifkhan.jhappto"
+    compileSdk 34
+    ndkVersion flutter.ndkVersion
+
+    compileOptions {
+        sourceCompatibility JavaVersion.VERSION_1_8
+        targetCompatibility JavaVersion.VERSION_1_8
+    }
+
+    kotlinOptions {
+        jvmTarget = "1.8"
+    }
+
+    sourceSets {
+        main.java.srcDirs += "src/main/kotlin"
+    }
+
+    defaultConfig {
+        applicationId "dev.kashifkhan.jhappto"
+        minSdk 21           // AccessibilityService works from API 21+
+        targetSdk 34
+        versionCode flutter.versionCode
+        versionName flutter.versionName
+
+        // Required for QUERY_ALL_PACKAGES on API 30+
+        // Already declared in manifest — this is for lint
+    }
+
+    buildTypes {
+        release {
+            signingConfig signingConfigs.debug   // Replace with release keystore
+            minifyEnabled false
+            shrinkResources false
+            // NOTE: Do NOT enable minification without adding ProGuard rules
+            // for the AccessibilityService. Obfuscation can break the service
+            // class name lookup in isAccessibilityServiceEnabled().
+        }
+    }
+}
+
+flutter {
+    source "../.."
+}
+
+dependencies {
+    implementation "org.jetbrains.kotlin:kotlin-stdlib-jdk7:$kotlin_version"
+    // JSON parsing for target packages list
+    implementation "org.json:json:20231013"
+}
