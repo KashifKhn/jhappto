@@ -2,13 +2,23 @@ import 'dart:convert';
 
 import 'package:shared_preferences/shared_preferences.dart';
 
+import 'currency_service.dart';
+
 class TargetAppsService {
   static const _keyPackages = 'jhappto_target_packages';
   static const _keyCooldown = 'jhappto_cooldown_until';
   static const _keyIntercepts = 'jhappto_intercept_count';
 
-  static Future<Set<String>> getTargetPackages() async {
+  /// The accessibility service writes to the same store from another process,
+  /// so the Dart-side cache has to be refreshed before every read.
+  static Future<SharedPreferences> _fresh() async {
     final prefs = await SharedPreferences.getInstance();
+    await prefs.reload();
+    return prefs;
+  }
+
+  static Future<Set<String>> getTargetPackages() async {
+    final prefs = await _fresh();
     final raw = prefs.getString(_keyPackages);
     if (raw == null) {
       return {};
@@ -37,14 +47,8 @@ class TargetAppsService {
     await saveTargetPackages(current);
   }
 
-  static Future<void> startCooldown() async {
-    final prefs = await SharedPreferences.getInstance();
-    final until = DateTime.now().millisecondsSinceEpoch + (15 * 60 * 1000);
-    await prefs.setInt(_keyCooldown, until);
-  }
-
   static Future<DateTime?> getCooldownExpiry() async {
-    final prefs = await SharedPreferences.getInstance();
+    final prefs = await _fresh();
     final ts = prefs.getInt(_keyCooldown) ?? 0;
     if (ts == 0) {
       return null;
@@ -59,12 +63,20 @@ class TargetAppsService {
   }
 
   static Future<int> getInterceptCount() async {
-    final prefs = await SharedPreferences.getInstance();
+    final prefs = await _fresh();
     return prefs.getInt(_keyIntercepts) ?? 0;
   }
 
-  static Future<double> estimatedSavings({double avgOrder = 8.0}) async {
+  static Future<void> resetInterceptCount() async {
+    final prefs = await SharedPreferences.getInstance();
+    await prefs.setInt(_keyIntercepts, 0);
+  }
+
+  /// Savings in local currency. Falls back to the resolved locale's typical
+  /// order price when no explicit amount is given.
+  static Future<double> estimatedSavings({double? avgOrder}) async {
     final count = await getInterceptCount();
-    return count * avgOrder;
+    final price = avgOrder ?? (await CurrencyService.resolve()).avgOrder;
+    return count * price;
   }
 }

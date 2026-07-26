@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 
+import '../services/currency_service.dart';
 import '../services/permission_service.dart';
 import '../services/target_apps_service.dart';
 import 'analytics_screen.dart';
@@ -14,10 +15,11 @@ class HomeScreen extends StatefulWidget {
 
 class _HomeScreenState extends State<HomeScreen> with WidgetsBindingObserver {
   bool _serviceEnabled = false;
-  bool _batteryExempt = false;
+  bool _overlayAllowed = false;
   int _targetCount = 0;
   int _interceptCount = 0;
   DateTime? _cooldownExpiry;
+  Money _money = CurrencyService.fallback;
 
   @override
   void initState() {
@@ -40,9 +42,10 @@ class _HomeScreenState extends State<HomeScreen> with WidgetsBindingObserver {
   }
 
   Future<void> _refresh() async {
+    final money = await CurrencyService.resolve();
     final results = await Future.wait([
       PermissionService.isAccessibilityServiceEnabled(),
-      PermissionService.isBatteryOptimizationIgnored(),
+      PermissionService.canDrawOverlays(),
       TargetAppsService.getTargetPackages(),
       TargetAppsService.getInterceptCount(),
       TargetAppsService.getCooldownExpiry(),
@@ -52,10 +55,11 @@ class _HomeScreenState extends State<HomeScreen> with WidgetsBindingObserver {
     }
     setState(() {
       _serviceEnabled = results[0] as bool;
-      _batteryExempt = results[1] as bool;
+      _overlayAllowed = results[1] as bool;
       _targetCount = (results[2] as Set).length;
       _interceptCount = results[3] as int;
       _cooldownExpiry = results[4] as DateTime?;
+      _money = money;
     });
   }
 
@@ -84,12 +88,12 @@ class _HomeScreenState extends State<HomeScreen> with WidgetsBindingObserver {
               const SizedBox(height: 24),
               _StatusCard(
                 serviceEnabled: _serviceEnabled,
-                batteryExempt: _batteryExempt,
+                overlayAllowed: _overlayAllowed,
                 onFixService: () async {
                   await PermissionService.openAccessibilitySettings();
                 },
-                onFixBattery: () async {
-                  await PermissionService.requestIgnoreBatteryOptimization();
+                onFixOverlay: () async {
+                  await PermissionService.openOverlaySettings();
                 },
               ),
               const SizedBox(height: 12),
@@ -97,7 +101,7 @@ class _HomeScreenState extends State<HomeScreen> with WidgetsBindingObserver {
                 _CooldownBanner(expiry: _cooldownExpiry!),
                 const SizedBox(height: 12),
               ],
-              _StatsRow(interceptCount: _interceptCount),
+              _StatsRow(interceptCount: _interceptCount, money: _money),
               const SizedBox(height: 20),
               _ActionTile(
                 icon: Icons.shield_outlined,
@@ -135,20 +139,20 @@ class _HomeScreenState extends State<HomeScreen> with WidgetsBindingObserver {
 
 class _StatusCard extends StatelessWidget {
   final bool serviceEnabled;
-  final bool batteryExempt;
+  final bool overlayAllowed;
   final VoidCallback onFixService;
-  final VoidCallback onFixBattery;
+  final VoidCallback onFixOverlay;
 
   const _StatusCard({
     required this.serviceEnabled,
-    required this.batteryExempt,
+    required this.overlayAllowed,
     required this.onFixService,
-    required this.onFixBattery,
+    required this.onFixOverlay,
   });
 
   @override
   Widget build(BuildContext context) {
-    final allGood = serviceEnabled && batteryExempt;
+    final allGood = serviceEnabled && overlayAllowed;
     final color = allGood ? const Color(0xFF3DDC84) : const Color(0xFFE84B2B);
 
     return Container(
@@ -156,7 +160,7 @@ class _StatusCard extends StatelessWidget {
       decoration: BoxDecoration(
         color: const Color(0xFF141414),
         borderRadius: BorderRadius.circular(16),
-        border: Border.all(color: color.withOpacity(0.25)),
+        border: Border.all(color: color.withValues(alpha: 0.25)),
       ),
       child: Column(
         children: [
@@ -176,14 +180,14 @@ class _StatusCard extends StatelessWidget {
               action: ('Fix', onFixService),
             ),
           ],
-          if (!batteryExempt) ...[
+          if (!overlayAllowed) ...[
             const Divider(color: Color(0xFF222222), height: 20),
             _StatusRow(
-              icon: Icons.battery_alert_rounded,
-              iconColor: const Color(0xFFF5A623),
-              label: 'Battery optimisation on',
+              icon: Icons.layers_outlined,
+              iconColor: const Color(0xFFE84B2B),
+              label: 'Display over apps blocked',
               ok: false,
-              action: ('Exempt', onFixBattery),
+              action: ('Allow', onFixOverlay),
             ),
           ],
         ],
@@ -240,17 +244,18 @@ class _StatusRow extends StatelessWidget {
 
 class _StatsRow extends StatelessWidget {
   final int interceptCount;
+  final Money money;
 
-  const _StatsRow({required this.interceptCount});
+  const _StatsRow({required this.interceptCount, required this.money});
 
   @override
   Widget build(BuildContext context) {
-    final saved = (interceptCount * 8.0).toStringAsFixed(0);
+    final saved = money.format(interceptCount * money.avgOrder);
     return Row(
       children: [
         _StatChip(value: '$interceptCount', label: 'slaps'),
         const SizedBox(width: 10),
-        _StatChip(value: '\$$saved', label: 'saved'),
+        _StatChip(value: saved, label: 'saved'),
         const SizedBox(width: 10),
         _StatChip(
           value: interceptCount > 0 ? '💪' : '🆕',
@@ -330,9 +335,9 @@ class _CooldownBannerState extends State<_CooldownBanner> {
     return Container(
       padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 10),
       decoration: BoxDecoration(
-        color: const Color(0xFFF5A623).withOpacity(0.08),
+        color: const Color(0xFFF5A623).withValues(alpha: 0.08),
         borderRadius: BorderRadius.circular(10),
-        border: Border.all(color: const Color(0xFFF5A623).withOpacity(0.25)),
+        border: Border.all(color: const Color(0xFFF5A623).withValues(alpha: 0.25)),
       ),
       child: Row(
         children: [

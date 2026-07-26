@@ -1,6 +1,6 @@
 import 'package:flutter/material.dart';
-import 'package:shared_preferences/shared_preferences.dart';
 
+import '../services/currency_service.dart';
 import '../services/target_apps_service.dart';
 
 class AnalyticsScreen extends StatefulWidget {
@@ -14,6 +14,7 @@ class _AnalyticsScreenState extends State<AnalyticsScreen> {
   int _count = 0;
   double _saved = 0;
   DateTime? _cooldown;
+  Money _money = CurrencyService.fallback;
   bool _loading = true;
 
   @override
@@ -23,6 +24,7 @@ class _AnalyticsScreenState extends State<AnalyticsScreen> {
   }
 
   Future<void> _load() async {
+    final money = await CurrencyService.resolve();
     final results = await Future.wait([
       TargetAppsService.getInterceptCount(),
       TargetAppsService.estimatedSavings(),
@@ -35,6 +37,7 @@ class _AnalyticsScreenState extends State<AnalyticsScreen> {
       _count = results[0] as int;
       _saved = results[1] as double;
       _cooldown = results[2] as DateTime?;
+      _money = money;
       _loading = false;
     });
   }
@@ -75,8 +78,7 @@ class _AnalyticsScreenState extends State<AnalyticsScreen> {
     }
 
     await TargetAppsService.clearCooldown();
-    final prefs = await SharedPreferences.getInstance();
-    await prefs.setInt('jhappto_intercept_count', 0);
+    await TargetAppsService.resetInterceptCount();
     _load();
   }
 
@@ -93,7 +95,7 @@ class _AnalyticsScreenState extends State<AnalyticsScreen> {
           : ListView(
               padding: const EdgeInsets.all(20),
               children: [
-                _BigStat(count: _count, saved: _saved),
+                _BigStat(count: _count, saved: _saved, money: _money),
                 const SizedBox(height: 16),
                 _MotivationCard(message: _motivationalMessage),
                 const SizedBox(height: 16),
@@ -101,7 +103,7 @@ class _AnalyticsScreenState extends State<AnalyticsScreen> {
                   _ActiveCooldownCard(expiry: _cooldown!),
                   const SizedBox(height: 16),
                 ],
-                _StatGrid(count: _count),
+                _StatGrid(count: _count, money: _money),
                 const SizedBox(height: 32),
                 OutlinedButton.icon(
                   onPressed: _confirmReset,
@@ -122,8 +124,9 @@ class _AnalyticsScreenState extends State<AnalyticsScreen> {
 class _BigStat extends StatelessWidget {
   final int count;
   final double saved;
+  final Money money;
 
-  const _BigStat({required this.count, required this.saved});
+  const _BigStat({required this.count, required this.saved, required this.money});
 
   @override
   Widget build(BuildContext context) {
@@ -131,19 +134,19 @@ class _BigStat extends StatelessWidget {
       padding: const EdgeInsets.all(24),
       decoration: BoxDecoration(
         gradient: LinearGradient(
-          colors: [const Color(0xFFE84B2B).withOpacity(0.15), const Color(0xFF141414)],
+          colors: [const Color(0xFFE84B2B).withValues(alpha: 0.15), const Color(0xFF141414)],
           begin: Alignment.topLeft,
           end: Alignment.bottomRight,
         ),
         borderRadius: BorderRadius.circular(18),
-        border: Border.all(color: const Color(0xFFE84B2B).withOpacity(0.2)),
+        border: Border.all(color: const Color(0xFFE84B2B).withValues(alpha: 0.2)),
       ),
       child: Row(
         mainAxisAlignment: MainAxisAlignment.spaceEvenly,
         children: [
           _BigNum(value: '$count', label: 'slaps delivered'),
           Container(width: 1, height: 60, color: const Color(0xFF2A2A2A)),
-          _BigNum(value: '\$${saved.toStringAsFixed(0)}', label: 'estimated saved'),
+          _BigNum(value: money.format(saved), label: 'estimated saved'),
         ],
       ),
     );
@@ -211,9 +214,9 @@ class _ActiveCooldownCard extends StatelessWidget {
     return Container(
       padding: const EdgeInsets.all(16),
       decoration: BoxDecoration(
-        color: const Color(0xFFF5A623).withOpacity(0.08),
+        color: const Color(0xFFF5A623).withValues(alpha: 0.08),
         borderRadius: BorderRadius.circular(14),
-        border: Border.all(color: const Color(0xFFF5A623).withOpacity(0.25)),
+        border: Border.all(color: const Color(0xFFF5A623).withValues(alpha: 0.25)),
       ),
       child: Row(
         children: [
@@ -239,8 +242,9 @@ class _ActiveCooldownCard extends StatelessWidget {
 
 class _StatGrid extends StatelessWidget {
   final int count;
+  final Money money;
 
-  const _StatGrid({required this.count});
+  const _StatGrid({required this.count, required this.money});
 
   @override
   Widget build(BuildContext context) {
@@ -251,7 +255,7 @@ class _StatGrid extends StatelessWidget {
           children: [
             _GridCell(label: 'Daily average', value: '$perDay / day'),
             const SizedBox(width: 10),
-            const _GridCell(label: 'Avg order cost', value: '\$8.00'),
+            _GridCell(label: 'Avg order cost', value: money.formatPrecise(money.avgOrder)),
           ],
         ),
         const SizedBox(height: 10),
