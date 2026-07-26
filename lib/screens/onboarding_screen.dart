@@ -39,13 +39,20 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
       isCheck: true,
     ),
     _Step(
-      emoji: '🔋',
-      title: 'Last step:\nBattery',
+      emoji: '🪟',
+      title: 'Allow\ndisplay over',
       body:
-          'On some phones (Samsung, Xiaomi, Oppo) the system kills background services to save battery.\n\nExempt jhappto so it stays alive 24/7.',
-      cta: 'Exempt from battery saver',
-      isOpenBattery: true,
-      canSkip: true,
+          'Android only lets jhappto show the warning screen over another app if "Display over other apps" is allowed.\n\nWithout this, jhappto detects the food app but the warning never appears.',
+      cta: 'Open overlay settings',
+      isOpenOverlay: true,
+    ),
+    _Step(
+      emoji: '✅',
+      title: 'Confirm\noverlay',
+      body:
+          'Find jhappto in the list and turn "Allow display over other apps" ON.\n\nThen come back here.',
+      cta: "Check - I allowed it",
+      isCheckOverlay: true,
     ),
   ];
 
@@ -72,8 +79,20 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
       return;
     }
 
-    if (step.isOpenBattery) {
-      await PermissionService.requestIgnoreBatteryOptimization();
+    if (step.isOpenOverlay) {
+      await PermissionService.openOverlaySettings();
+      setState(() => _step++);
+      return;
+    }
+
+    if (step.isCheckOverlay) {
+      setState(() => _busy = true);
+      final ok = await PermissionService.canDrawOverlays();
+      setState(() => _busy = false);
+      if (!ok) {
+        _snack('Not allowed yet. Turn "Display over other apps" ON for jhappto.');
+        return;
+      }
       _goHome();
       return;
     }
@@ -118,7 +137,7 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
                       borderRadius: BorderRadius.circular(4),
                       color: i <= _step
                           ? theme.colorScheme.primary
-                          : theme.colorScheme.primary.withOpacity(0.2),
+                          : theme.colorScheme.primary.withValues(alpha: 0.2),
                     ),
                   );
                 }),
@@ -140,18 +159,23 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
                       )
                     : Text(step.cta),
               ),
-              if (step.canSkip) ...[
-                const SizedBox(height: 12),
-                OutlinedButton(
-                  onPressed: _goHome,
-                  child: const Text('Skip for now'),
-                ),
-              ],
               if (step.isCheck) ...[
                 const SizedBox(height: 12),
                 Center(
                   child: TextButton(
                     onPressed: PermissionService.openAccessibilitySettings,
+                    child: Text(
+                      'Reopen Settings',
+                      style: theme.textTheme.bodyMedium?.copyWith(color: theme.colorScheme.primary),
+                    ),
+                  ),
+                ),
+              ],
+              if (step.isCheckOverlay) ...[
+                const SizedBox(height: 12),
+                Center(
+                  child: TextButton(
+                    onPressed: PermissionService.openOverlaySettings,
                     child: Text(
                       'Reopen Settings',
                       style: theme.textTheme.bodyMedium?.copyWith(color: theme.colorScheme.primary),
@@ -174,8 +198,8 @@ class _Step {
   final String cta;
   final bool isOpenSettings;
   final bool isCheck;
-  final bool isOpenBattery;
-  final bool canSkip;
+  final bool isOpenOverlay;
+  final bool isCheckOverlay;
 
   const _Step({
     required this.emoji,
@@ -184,7 +208,7 @@ class _Step {
     required this.cta,
     this.isOpenSettings = false,
     this.isCheck = false,
-    this.isOpenBattery = false,
-    this.canSkip = false,
+    this.isOpenOverlay = false,
+    this.isCheckOverlay = false,
   });
 }

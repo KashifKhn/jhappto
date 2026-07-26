@@ -4,6 +4,7 @@ import android.accessibilityservice.AccessibilityService
 import android.content.Context
 import android.content.Intent
 import android.content.SharedPreferences
+import android.provider.Settings
 import android.util.Log
 import android.view.accessibility.AccessibilityEvent
 import org.json.JSONArray
@@ -48,6 +49,13 @@ class JhapptoAccessibilityService : AccessibilityService() {
         if (!isTargetPackage(pkg)) return
         if (isInCooldown()) {
             Log.d(TAG, "Cooldown active, passing $pkg")
+            return
+        }
+
+        // An AccessibilityService is not itself exempt from background-activity-launch
+        // restrictions; SYSTEM_ALERT_WINDOW is what grants the exemption.
+        if (!Settings.canDrawOverlays(applicationContext)) {
+            Log.w(TAG, "Overlay permission missing - launch would be blocked. Skipping $pkg")
             return
         }
 

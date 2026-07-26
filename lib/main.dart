@@ -3,12 +3,35 @@ import 'package:flutter/services.dart';
 
 import 'screens/home_screen.dart';
 import 'screens/onboarding_screen.dart';
+import 'screens/warning_screen.dart';
 import 'services/permission_service.dart';
 
 void main() async {
   WidgetsFlutterBinding.ensureInitialized();
   await SystemChrome.setPreferredOrientations([DeviceOrientation.portraitUp]);
   runApp(const JhapptoApp());
+}
+
+/// Entrypoint for [WarningActivity]. Must live in the root library: the
+/// Flutter embedding resolves activity entrypoints against lib/main.dart only.
+@pragma('vm:entry-point')
+void warningMain() async {
+  WidgetsFlutterBinding.ensureInitialized();
+  await SystemChrome.setPreferredOrientations([DeviceOrientation.portraitUp]);
+  SystemChrome.setEnabledSystemUIMode(SystemUiMode.immersiveSticky);
+  runApp(const WarningApp());
+}
+
+class WarningApp extends StatelessWidget {
+  const WarningApp({super.key});
+
+  @override
+  Widget build(BuildContext context) {
+    return const MaterialApp(
+      debugShowCheckedModeBanner: false,
+      home: WarningScreen(),
+    );
+  }
 }
 
 class JhapptoApp extends StatelessWidget {
@@ -33,7 +56,7 @@ class AppEntry extends StatefulWidget {
 }
 
 class _AppEntryState extends State<AppEntry> with WidgetsBindingObserver {
-  bool? _serviceEnabled;
+  bool? _setupComplete;
 
   @override
   void initState() {
@@ -56,15 +79,18 @@ class _AppEntryState extends State<AppEntry> with WidgetsBindingObserver {
   }
 
   Future<void> _check() async {
-    final ok = await PermissionService.isAccessibilityServiceEnabled();
+    final results = await Future.wait([
+      PermissionService.isAccessibilityServiceEnabled(),
+      PermissionService.canDrawOverlays(),
+    ]);
     if (mounted) {
-      setState(() => _serviceEnabled = ok);
+      setState(() => _setupComplete = results[0] && results[1]);
     }
   }
 
   @override
   Widget build(BuildContext context) {
-    return switch (_serviceEnabled) {
+    return switch (_setupComplete) {
       null => const Scaffold(
           backgroundColor: Color(0xFF0E0E0E),
           body: Center(child: CircularProgressIndicator()),
@@ -139,7 +165,7 @@ class JhapptoTheme {
           }),
           trackColor: WidgetStateProperty.resolveWith((states) {
             if (states.contains(WidgetState.selected)) {
-              return const Color(0xFFE84B2B).withOpacity(0.3);
+              return const Color(0xFFE84B2B).withValues(alpha: 0.3);
             }
             return const Color(0xFF2A2A2A);
           }),
