@@ -15,10 +15,13 @@ class WarningScreen extends StatefulWidget {
 }
 
 class _WarningScreenState extends State<WarningScreen> with SingleTickerProviderStateMixin {
-  late VideoPlayerController _video;
+  static const _buttonDelay = Duration(seconds: 3);
+
+  VideoPlayerController? _video;
   late AudioPlayer _audio;
   late AnimationController _fadeCtrl;
   late Animation<double> _fadeAnim;
+  Timer? _buttonTimer;
 
   String _appName = 'that food app';
   bool _videoReady = false;
@@ -34,6 +37,10 @@ class _WarningScreenState extends State<WarningScreen> with SingleTickerProvider
     _fadeCtrl = AnimationController(vsync: this, duration: const Duration(milliseconds: 600));
     _fadeAnim = CurvedAnimation(parent: _fadeCtrl, curve: Curves.easeOut);
 
+    // Buttons must appear even if the video never loads, otherwise the
+    // trapped back button leaves the user with no way out.
+    _buttonTimer = Timer(_buttonDelay, _revealButtons);
+
     _init();
   }
 
@@ -43,37 +50,70 @@ class _WarningScreenState extends State<WarningScreen> with SingleTickerProvider
       setState(() => _appName = info['appName'] ?? 'that food app');
     }
 
-    _video = VideoPlayerController.asset('assets/media/slap_video.mp4');
-    await _video.initialize();
-    _video.addListener(_onVideoUpdate);
-
-    if (!mounted) {
+    final controller = VideoPlayerController.asset('assets/media/slap_video.mp4');
+    try {
+      await controller.initialize();
+    } catch (_) {
+      await controller.dispose();
+      if (mounted) {
+        _revealButtons();
+      }
+      unawaited(_playSfx());
       return;
     }
-    setState(() => _videoReady = true);
-    _video.play();
-    Future.delayed(const Duration(milliseconds: 300), _playSfx);
+
+    if (!mounted) {
+      await controller.dispose();
+      return;
+    }
+
+    controller.addListener(_onVideoUpdate);
+    setState(() {
+      _video = controller;
+      _videoReady = true;
+    });
+    controller.play();
+    unawaited(_playSfx());
   }
 
   Future<void> _playSfx() async {
     try {
-      await _audio.play(AssetSource('audio/slap_sfx.mp3'));
+      // Alarm usage keeps the SFX loud without mutating the user's media
+      // volume; transient focus pauses their music and lets it resume.
+      await _audio.setAudioContext(
+        AudioContext(
+          android: const AudioContextAndroid(
+            usageType: AndroidUsageType.alarm,
+            contentType: AndroidContentType.sonification,
+            audioFocus: AndroidAudioFocus.gainTransient,
+          ),
+        ),
+      );
       _audio.onPlayerComplete.listen((_) => WarningService.notifySfxComplete());
+      await _audio.play(AssetSource('audio/slap_sfx.mp3'));
     } catch (_) {
       await WarningService.notifySfxComplete();
     }
   }
 
-  void _onVideoUpdate() {
-    if (!mounted) {
+  void _revealButtons() {
+    if (_showButtons || !mounted) {
       return;
     }
-    final pos = _video.value.position;
-    final duration = _video.value.duration;
+    setState(() => _showButtons = true);
+    _fadeCtrl.forward();
+  }
+
+  void _onVideoUpdate() {
+    final controller = _video;
+    if (!mounted || controller == null) {
+      return;
+    }
+    final pos = controller.value.position;
+    final duration = controller.value.duration;
 
     if (!_showButtons && duration.inMilliseconds > 0 && (duration - pos).inMilliseconds < 500) {
-      setState(() => _showButtons = true);
-      _fadeCtrl.forward();
+      _revealButtons();
     }
   }
 
@@ -95,8 +135,9 @@ class _WarningScreenState extends State<WarningScreen> with SingleTickerProvider
 
   @override
   void dispose() {
-    _video.removeListener(_onVideoUpdate);
-    _video.dispose();
+    _buttonTimer?.cancel();
+    _video?.removeListener(_onVideoUpdate);
+    _video?.dispose();
     _audio.dispose();
     _fadeCtrl.dispose();
     SystemChrome.setEnabledSystemUIMode(SystemUiMode.edgeToEdge);
@@ -106,16 +147,17 @@ class _WarningScreenState extends State<WarningScreen> with SingleTickerProvider
   @override
   Widget build(BuildContext context) {
     final size = MediaQuery.of(context).size;
+    final video = _video;
 
     return Scaffold(
       backgroundColor: Colors.black,
       body: Stack(
         fit: StackFit.expand,
         children: [
-          if (_videoReady)
-            _VideoFill(controller: _video, size: size)
+          if (_videoReady && video != null)
+            _VideoFill(controller: video, size: size)
           else
-            const Center(child: CircularProgressIndicator(color: Color(0xFFE84B2B))),
+            const _FallbackBackdrop(),
           Positioned.fill(
             child: DecoratedBox(
               decoration: BoxDecoration(
@@ -123,7 +165,7 @@ class _WarningScreenState extends State<WarningScreen> with SingleTickerProvider
                   begin: Alignment.topCenter,
                   end: Alignment.bottomCenter,
                   stops: const [0.4, 1.0],
-                  colors: [Colors.transparent, Colors.black.withOpacity(0.92)],
+                  colors: [Colors.transparent, Colors.black.withValues(alpha: 0.92)],
                 ),
               ),
             ),
@@ -214,7 +256,7 @@ class _WarningScreenState extends State<WarningScreen> with SingleTickerProvider
                       if (!_showButtons)
                         const Padding(
                           padding: EdgeInsets.only(top: 16),
-                          child: Text('👆  Watch the whole thing.', style: TextStyle(color: Color(0x66FFFFFF), fontSize: 13)),
+                          child: Text('👆  Take a breath.', style: TextStyle(color: Color(0x66FFFFFF), fontSize: 13)),
                         ),
                     ],
                   ),
@@ -223,6 +265,26 @@ class _WarningScreenState extends State<WarningScreen> with SingleTickerProvider
             ),
           ),
         ],
+      ),
+    );
+  }
+}
+
+class _FallbackBackdrop extends StatelessWidget {
+  const _FallbackBackdrop();
+
+  @override
+  Widget build(BuildContext context) {
+    return const DecoratedBox(
+      decoration: BoxDecoration(
+        gradient: LinearGradient(
+          begin: Alignment.topLeft,
+          end: Alignment.bottomRight,
+          colors: [Color(0xFF2A0F0A), Color(0xFF0E0E0E)],
+        ),
+      ),
+      child: Center(
+        child: Text('🍳', style: TextStyle(fontSize: 120)),
       ),
     );
   }
@@ -268,9 +330,9 @@ class _InterceptPill extends StatelessWidget {
     return Container(
       padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 7),
       decoration: BoxDecoration(
-        color: const Color(0xFFE84B2B).withOpacity(0.15),
+        color: const Color(0xFFE84B2B).withValues(alpha: 0.15),
         borderRadius: BorderRadius.circular(20),
-        border: Border.all(color: const Color(0xFFE84B2B).withOpacity(0.4)),
+        border: Border.all(color: const Color(0xFFE84B2B).withValues(alpha: 0.4)),
       ),
       child: Row(
         mainAxisSize: MainAxisSize.min,
