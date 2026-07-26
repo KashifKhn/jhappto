@@ -10,14 +10,9 @@ dependencies:
   flutter:
     sdk: flutter
 
-  device_apps: ^2.2.0
-  flutter_gif: ^0.0.4
   video_player: ^2.8.2
   audioplayers: ^6.0.0
   shared_preferences: ^2.2.2
-  provider: ^6.1.1
-  sqflite: ^2.3.0
-  path: ^1.9.0
 
 dev_dependencies:
   flutter_test:

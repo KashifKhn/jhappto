@@ -1,18 +1,75 @@
 <?xml version="1.0" encoding="utf-8"?>
-<manifest xmlns:android="http://schemas.android.com/apk/res/android"
-    package="dev.kashifkhan.jhappto">
+<manifest xmlns:android="http://schemas.android.com/apk/res/android">
 
-    <uses-permission android:name="android.permission.MODIFY_AUDIO_SETTINGS" />
     <uses-permission android:name="android.permission.SYSTEM_ALERT_WINDOW" />
-    <uses-permission android:name="android.permission.RECEIVE_BOOT_COMPLETED" />
-    <uses-permission android:name="android.permission.QUERY_ALL_PACKAGES" />
-    <uses-permission android:name="android.permission.FOREGROUND_SERVICE" />
-    <uses-permission android:name="android.permission.REQUEST_IGNORE_BATTERY_OPTIMIZATIONS" />
+
+    <!-- Must stay in sync with MainActivity.KNOWN_FOOD_APPS. Broad
+         QUERY_ALL_PACKAGES visibility is not permitted for this use case. -->
+    <queries>
+        <package android:name="br.com.brainweb.ifood" />
+        <package android:name="com.application.zomato" />
+        <package android:name="com.bigbasket.mobileapp" />
+        <package android:name="com.bykea.pk" />
+        <package android:name="com.careem.acma" />
+        <package android:name="com.chipotle.ordering" />
+        <package android:name="com.coupang.mobile" />
+        <package android:name="com.dd.doordash" />
+        <package android:name="com.deliveroo.orderapp" />
+        <package android:name="com.dominospizza" />
+        <package android:name="com.dunkinbrands.otgo" />
+        <package android:name="com.emn8.mobilem8.nativeapp.bk" />
+        <package android:name="com.fineapp.yogiyo" />
+        <package android:name="com.getir" />
+        <package android:name="com.global.foodpanda.android" />
+        <package android:name="com.glovo" />
+        <package android:name="com.gojek.app" />
+        <package android:name="com.grability.rappi" />
+        <package android:name="com.grabtaxi.passenger" />
+        <package android:name="com.grofers.customerapp" />
+        <package android:name="com.grubhub.android" />
+        <package android:name="com.instacart.client" />
+        <package android:name="com.justeat.app.ie" />
+        <package android:name="com.justeat.app.uk" />
+        <package android:name="com.kfc.de.mobileapp" />
+        <package android:name="com.kfc.it.mobileapp" />
+        <package android:name="com.kfc.malaysia" />
+        <package android:name="com.kfc.sa" />
+        <package android:name="com.kfc.us.mobile" />
+        <package android:name="com.littlecaesars.android" />
+        <package android:name="com.mcdonalds.app" />
+        <package android:name="com.mcdonalds.mobileapp" />
+        <package android:name="com.noon.buyerapp" />
+        <package android:name="com.papajohns.android" />
+        <package android:name="com.pedidosya" />
+        <package android:name="com.pizzahut.android" />
+        <package android:name="com.sampleapp" />
+        <package android:name="com.sankuai.meituan" />
+        <package android:name="com.shakeshack.android" />
+        <package android:name="com.shopee.id" />
+        <package android:name="com.shopee.my" />
+        <package android:name="com.shopee.ph" />
+        <package android:name="com.shopee.th" />
+        <package android:name="com.starbucks.mobilecard" />
+        <package android:name="com.subway.mobile.subwayapp03" />
+        <package android:name="com.tacobell.ordering" />
+        <package android:name="com.takeaway.android" />
+        <package android:name="com.talabat" />
+        <package android:name="com.timhortons.android" />
+        <package android:name="com.trycaviar.customer" />
+        <package android:name="com.ubercab.eats" />
+        <package android:name="com.wendys.nutritiontool" />
+        <package android:name="com.wolt.android" />
+        <package android:name="com.yum.kfc" />
+        <package android:name="com.zeptoconsumerapp" />
+        <package android:name="in.swiggy.android" />
+        <package android:name="uk.co.dominos.android" />
+    </queries>
 
     <application
         android:label="jhappto"
         android:name="${applicationName}"
         android:icon="@mipmap/ic_launcher"
+        android:enableOnBackInvokedCallback="true"
         android:allowBackup="false"
         android:fullBackupContent="false">
 
@@ -37,7 +94,7 @@
             android:name=".WarningActivity"
             android:exported="false"
             android:launchMode="singleTask"
-            android:showOnLockScreen="true"
+            android:showWhenLocked="true"
             android:turnScreenOn="true"
             android:theme="@style/FullScreenTheme"
             android:excludeFromRecents="true"
@@ -55,14 +112,6 @@
                 android:name="android.accessibilityservice"
                 android:resource="@xml/accessibility_service_config" />
         </service>
-
-        <receiver
-            android:name=".BootReceiver"
-            android:exported="true">
-            <intent-filter>
-                <action android:name="android.intent.action.BOOT_COMPLETED" />
-            </intent-filter>
-        </receiver>
 
         <meta-data
             android:name="flutterEmbedding"

@@ -1,6 +1,6 @@
-import 'package:device_apps/device_apps.dart';
 import 'package:flutter/material.dart';
 
+import '../services/permission_service.dart';
 import '../services/target_apps_service.dart';
 
 class AppPickerScreen extends StatefulWidget {
@@ -11,24 +11,9 @@ class AppPickerScreen extends StatefulWidget {
 }
 
 class _AppPickerScreenState extends State<AppPickerScreen> {
-  List<ApplicationWithIcon> _apps = [];
+  List<FoodApp> _apps = [];
   Set<String> _selected = {};
   bool _loading = true;
-  String _query = '';
-
-  static const _foodKeywords = [
-    'food',
-    'panda',
-    'uber',
-    'eat',
-    'swiggy',
-    'zomato',
-    'careem',
-    'talabat',
-    'noon',
-    'blinkit',
-    'delivery',
-  ];
 
   @override
   void initState() {
@@ -38,15 +23,11 @@ class _AppPickerScreenState extends State<AppPickerScreen> {
 
   Future<void> _load() async {
     final results = await Future.wait([
-      DeviceApps.getInstalledApplications(
-        includeSystemApps: false,
-        includeAppIcons: true,
-        onlyAppsWithLaunchIntent: true,
-      ),
+      PermissionService.getKnownFoodApps(),
       TargetAppsService.getTargetPackages(),
     ]);
 
-    final apps = (results[0] as List).whereType<ApplicationWithIcon>().toList()
+    final apps = results[0] as List<FoodApp>
       ..sort((a, b) => a.appName.toLowerCase().compareTo(b.appName.toLowerCase()));
 
     if (!mounted) {
@@ -62,18 +43,6 @@ class _AppPickerScreenState extends State<AppPickerScreen> {
   Future<void> _toggle(String pkg, bool on) async {
     setState(() => on ? _selected.add(pkg) : _selected.remove(pkg));
     await TargetAppsService.saveTargetPackages(_selected);
-  }
-
-  List<ApplicationWithIcon> get _filtered {
-    if (_query.isEmpty) {
-      return _apps;
-    }
-    final q = _query.toLowerCase();
-    return _apps
-        .where(
-          (a) => a.appName.toLowerCase().contains(q) || a.packageName.toLowerCase().contains(q),
-        )
-        .toList();
   }
 
   @override
@@ -92,7 +61,7 @@ class _AppPickerScreenState extends State<AppPickerScreen> {
                 child: Container(
                   padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 4),
                   decoration: BoxDecoration(
-                    color: theme.colorScheme.primary.withOpacity(0.12),
+                    color: theme.colorScheme.primary.withValues(alpha: 0.12),
                     borderRadius: BorderRadius.circular(20),
                   ),
                   child: Text(
@@ -104,71 +73,33 @@ class _AppPickerScreenState extends State<AppPickerScreen> {
             ),
         ],
       ),
-      body: Column(
-        children: [
-          Padding(
-            padding: const EdgeInsets.fromLTRB(16, 8, 16, 0),
-            child: TextField(
-              onChanged: (v) => setState(() => _query = v),
-              style: const TextStyle(color: Colors.white, fontSize: 15),
-              decoration: InputDecoration(
-                hintText: 'Search apps...',
-                hintStyle: const TextStyle(color: Color(0xFF444444)),
-                prefixIcon: const Icon(Icons.search, color: Color(0xFF444444), size: 20),
-                filled: true,
-                fillColor: const Color(0xFF1A1A1A),
-                border: OutlineInputBorder(
-                  borderRadius: BorderRadius.circular(12),
-                  borderSide: BorderSide.none,
+      body: _loading
+          ? const Center(child: CircularProgressIndicator())
+          : _apps.isEmpty
+              ? Padding(
+                  padding: const EdgeInsets.all(32),
+                  child: Center(
+                    child: Text(
+                      'No known food delivery apps found on this device.',
+                      textAlign: TextAlign.center,
+                      style: theme.textTheme.bodyLarge,
+                    ),
+                  ),
+                )
+              : ListView.builder(
+                  itemCount: _apps.length,
+                  itemBuilder: (_, i) {
+                    final app = _apps[i];
+                    final on = _selected.contains(app.packageName);
+                    return _AppTile(app: app, on: on, onToggle: (v) => _toggle(app.packageName, v));
+                  },
                 ),
-                contentPadding: const EdgeInsets.symmetric(vertical: 0),
-              ),
-            ),
-          ),
-          if (_query.isEmpty)
-            SizedBox(
-              height: 44,
-              child: ListView.separated(
-                padding: const EdgeInsets.fromLTRB(16, 8, 16, 0),
-                scrollDirection: Axis.horizontal,
-                itemCount: _foodKeywords.length,
-                separatorBuilder: (_, __) => const SizedBox(width: 6),
-                itemBuilder: (_, i) => ActionChip(
-                  label: Text(_foodKeywords[i]),
-                  labelStyle: const TextStyle(fontSize: 12, color: Color(0xFF888888)),
-                  backgroundColor: const Color(0xFF1A1A1A),
-                  side: const BorderSide(color: Color(0xFF2A2A2A)),
-                  padding: const EdgeInsets.symmetric(horizontal: 2),
-                  visualDensity: VisualDensity.compact,
-                  onPressed: () => setState(() => _query = _foodKeywords[i]),
-                ),
-              ),
-            ),
-          const SizedBox(height: 4),
-          Expanded(
-            child: _loading
-                ? const Center(child: CircularProgressIndicator())
-                : _filtered.isEmpty
-                    ? Center(
-                        child: Text('No apps match "$_query"', style: theme.textTheme.bodyMedium),
-                      )
-                    : ListView.builder(
-                        itemCount: _filtered.length,
-                        itemBuilder: (_, i) {
-                          final app = _filtered[i];
-                          final on = _selected.contains(app.packageName);
-                          return _AppTile(app: app, on: on, onToggle: (v) => _toggle(app.packageName, v));
-                        },
-                      ),
-          ),
-        ],
-      ),
     );
   }
 }
 
 class _AppTile extends StatelessWidget {
-  final ApplicationWithIcon app;
+  final FoodApp app;
   final bool on;
   final ValueChanged<bool> onToggle;
 
@@ -178,13 +109,9 @@ class _AppTile extends StatelessWidget {
   Widget build(BuildContext context) {
     return AnimatedContainer(
       duration: const Duration(milliseconds: 200),
-      color: on ? Theme.of(context).colorScheme.primary.withOpacity(0.05) : Colors.transparent,
+      color: on ? Theme.of(context).colorScheme.primary.withValues(alpha: 0.05) : Colors.transparent,
       child: ListTile(
         contentPadding: const EdgeInsets.symmetric(horizontal: 16, vertical: 4),
-        leading: ClipRRect(
-          borderRadius: BorderRadius.circular(10),
-          child: Image.memory(app.icon, width: 44, height: 44, fit: BoxFit.cover),
-        ),
         title: Text(
           app.appName,
           style: TextStyle(color: Colors.white, fontSize: 15, fontWeight: on ? FontWeight.w600 : FontWeight.w400),
