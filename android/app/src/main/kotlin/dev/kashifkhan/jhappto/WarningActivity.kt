@@ -1,11 +1,14 @@
 package dev.kashifkhan.jhappto
 
 import android.content.Context
+import android.content.Intent
 import android.content.SharedPreferences
-import android.media.AudioManager
+import android.os.Build
 import android.os.Bundle
 import android.util.Log
 import android.view.WindowManager
+import android.window.OnBackInvokedCallback
+import android.window.OnBackInvokedDispatcher
 import io.flutter.embedding.android.FlutterActivity
 import io.flutter.embedding.engine.FlutterEngine
 import io.flutter.plugin.common.MethodChannel
@@ -22,22 +25,36 @@ class WarningActivity : FlutterActivity() {
         private const val COOLDOWN_MS = 15 * 60 * 1000L
     }
 
-    private lateinit var audio: AudioManager
     private lateinit var prefs: SharedPreferences
-    private var originalVolume = -1
+
+    // onBackPressed is never called once the app targets API 36, so the
+    // deterrent's back trap has to be registered through the dispatcher.
+    private val backTrap = if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU) {
+        OnBackInvokedCallback { }
+    } else {
+        null
+    }
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
 
-        window.addFlags(
-            WindowManager.LayoutParams.FLAG_KEEP_SCREEN_ON or
-                WindowManager.LayoutParams.FLAG_SHOW_WHEN_LOCKED or
-                WindowManager.LayoutParams.FLAG_TURN_SCREEN_ON,
-        )
+        window.addFlags(WindowManager.LayoutParams.FLAG_KEEP_SCREEN_ON)
+
+        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.O_MR1) {
+            setShowWhenLocked(true)
+            setTurnScreenOn(true)
+        }
+
+        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU) {
+            backTrap?.let {
+                onBackInvokedDispatcher.registerOnBackInvokedCallback(
+                    OnBackInvokedDispatcher.PRIORITY_DEFAULT,
+                    it,
+                )
+            }
+        }
 
         prefs = getSharedPreferences(PREFS_NAME, Context.MODE_PRIVATE)
-        audio = getSystemService(Context.AUDIO_SERVICE) as AudioManager
-        spikeVolume()
 
         Log.d(TAG, "WarningActivity for: ${intent.getStringExtra(JhapptoAccessibilityService.EXTRA_PACKAGE_NAME)}")
     }
@@ -56,7 +73,7 @@ class WarningActivity : FlutterActivity() {
                     )
 
                     "dismissWarning" -> {
-                        restoreVolume()
+                        goHome()
                         finish()
                         result.success(null)
                     }
@@ -64,50 +81,36 @@ class WarningActivity : FlutterActivity() {
                     "startCooldown" -> {
                         val until = System.currentTimeMillis() + COOLDOWN_MS
                         prefs.edit().putLong(KEY_COOLDOWN, until).apply()
-                        restoreVolume()
                         finish()
                         result.success(until)
                     }
 
-                    "sfxComplete" -> {
-                        restoreVolume()
-                        result.success(null)
-                    }
+                    "sfxComplete" -> result.success(null)
 
                     else -> result.notImplemented()
                 }
             }
     }
 
-    private fun spikeVolume() {
-        try {
-            originalVolume = audio.getStreamVolume(AudioManager.STREAM_MUSIC)
-            audio.setStreamVolume(
-                AudioManager.STREAM_MUSIC,
-                audio.getStreamMaxVolume(AudioManager.STREAM_MUSIC),
-                AudioManager.FLAG_SHOW_UI,
-            )
-        } catch (e: Exception) {
-            Log.e(TAG, "Volume spike failed: ${e.message}")
-        }
-    }
-
-    private fun restoreVolume() {
-        if (originalVolume < 0) return
-        try {
-            audio.setStreamVolume(AudioManager.STREAM_MUSIC, originalVolume, 0)
-            originalVolume = -1
-        } catch (e: Exception) {
-            Log.e(TAG, "Volume restore failed: ${e.message}")
-        }
+    // Finishing alone would return to the food app, which re-triggers the
+    // intercept immediately. Send the user to the launcher instead.
+    private fun goHome() {
+        startActivity(
+            Intent(Intent.ACTION_MAIN).apply {
+                addCategory(Intent.CATEGORY_HOME)
+                flags = Intent.FLAG_ACTIVITY_NEW_TASK
+            },
+        )
     }
 
     override fun onDestroy() {
-        restoreVolume()
+        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU) {
+            backTrap?.let { onBackInvokedDispatcher.unregisterOnBackInvokedCallback(it) }
+        }
         super.onDestroy()
     }
 
-    @Deprecated("Deprecated in Java")
+    @Deprecated("Retained for devices below API 33, where the dispatcher is unavailable")
     override fun onBackPressed() {
     }
 }
