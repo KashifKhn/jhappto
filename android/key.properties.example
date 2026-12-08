@@ -1,0 +1,6 @@
+# Copy to android/key.properties and fill in your own upload keystore.
+# key.properties and *.jks are git-ignored.
+storeFile=upload-keystore.jks
+storePassword=CHANGE_ME
+keyAlias=upload
+keyPassword=CHANGE_ME
