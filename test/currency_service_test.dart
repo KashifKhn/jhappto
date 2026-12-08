@@ -85,7 +85,8 @@ void main() {
       expect(CurrencyService.forCountry('GB').format(12.4), '£12');
     });
 
-    test('formatPrecise keeps decimals only for low-denomination currencies', () {
+    test('formatPrecise keeps decimals only for low-denomination currencies',
+        () {
       expect(CurrencyService.forCountry('US').formatPrecise(8), '\$8.00');
       expect(CurrencyService.forCountry('KR').formatPrecise(18000), '₩18,000');
     });
@@ -94,13 +95,15 @@ void main() {
   group('savings', () {
     test('scale with the local order price', () async {
       mockCountry('PK');
-      SharedPreferences.setMockInitialValues({'flutter.jhappto_intercept_count': 6});
+      SharedPreferences.setMockInitialValues(
+          {'flutter.jhappto_intercept_count': 6});
       expect(await TargetAppsService.estimatedSavings(), 6 * 1200);
     });
 
     test('honour an explicit override', () async {
       mockCountry('PK');
-      SharedPreferences.setMockInitialValues({'flutter.jhappto_intercept_count': 3});
+      SharedPreferences.setMockInitialValues(
+          {'flutter.jhappto_intercept_count': 3});
       expect(await TargetAppsService.estimatedSavings(avgOrder: 10), 30);
     });
   });

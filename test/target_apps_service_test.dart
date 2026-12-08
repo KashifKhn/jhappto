@@ -11,7 +11,8 @@ void main() {
 
   group('target packages', () {
     test('round-trips through storage', () async {
-      await TargetAppsService.saveTargetPackages({'com.ubercab.eats', 'com.talabat'});
+      await TargetAppsService.saveTargetPackages(
+          {'com.ubercab.eats', 'com.talabat'});
       expect(
         await TargetAppsService.getTargetPackages(),
         {'com.ubercab.eats', 'com.talabat'},
@@ -51,8 +52,9 @@ void main() {
 
     test('is null once expired', () async {
       SharedPreferences.setMockInitialValues({
-        'flutter.jhappto_cooldown_until':
-            DateTime.now().subtract(const Duration(minutes: 1)).millisecondsSinceEpoch,
+        'flutter.jhappto_cooldown_until': DateTime.now()
+            .subtract(const Duration(minutes: 1))
+            .millisecondsSinceEpoch,
       });
       expect(await TargetAppsService.getCooldownExpiry(), isNull);
     });
@@ -68,8 +70,9 @@ void main() {
 
     test('clearCooldown removes an active cooldown', () async {
       SharedPreferences.setMockInitialValues({
-        'flutter.jhappto_cooldown_until':
-            DateTime.now().add(const Duration(minutes: 15)).millisecondsSinceEpoch,
+        'flutter.jhappto_cooldown_until': DateTime.now()
+            .add(const Duration(minutes: 15))
+            .millisecondsSinceEpoch,
       });
       await TargetAppsService.clearCooldown();
       expect(await TargetAppsService.getCooldownExpiry(), isNull);
@@ -82,20 +85,50 @@ void main() {
     });
 
     test('reads the value written by the native service', () async {
-      SharedPreferences.setMockInitialValues({'flutter.jhappto_intercept_count': 7});
+      SharedPreferences.setMockInitialValues(
+          {'flutter.jhappto_intercept_count': 7});
       expect(await TargetAppsService.getInterceptCount(), 7);
     });
 
     test('reset returns the count to zero', () async {
-      SharedPreferences.setMockInitialValues({'flutter.jhappto_intercept_count': 7});
+      SharedPreferences.setMockInitialValues(
+          {'flutter.jhappto_intercept_count': 7});
       await TargetAppsService.resetInterceptCount();
       expect(await TargetAppsService.getInterceptCount(), 0);
     });
 
     test('savings scale with the count', () async {
-      SharedPreferences.setMockInitialValues({'flutter.jhappto_intercept_count': 3});
+      SharedPreferences.setMockInitialValues(
+          {'flutter.jhappto_intercept_count': 3});
       expect(await TargetAppsService.estimatedSavings(), 24.0);
       expect(await TargetAppsService.estimatedSavings(avgOrder: 10), 30.0);
+    });
+  });
+
+  group('custom app names', () {
+    test('round-trips a display label', () async {
+      await TargetAppsService.saveCustomAppName(
+          'com.example.delivery', 'That burger app');
+
+      expect(
+        await TargetAppsService.getCustomAppNames(),
+        {'com.example.delivery': 'That burger app'},
+      );
+    });
+
+    test('an empty label removes the entry', () async {
+      await TargetAppsService.saveCustomAppName(
+          'com.example.delivery', 'Burger');
+      await TargetAppsService.saveCustomAppName('com.example.delivery', '  ');
+
+      expect(await TargetAppsService.getCustomAppNames(), isEmpty);
+    });
+
+    test('recovers from malformed json', () async {
+      SharedPreferences.setMockInitialValues({
+        'flutter.jhappto_custom_app_names': 'not json',
+      });
+      expect(await TargetAppsService.getCustomAppNames(), isEmpty);
     });
   });
 }

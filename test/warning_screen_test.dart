@@ -16,7 +16,10 @@ void main() {
         .setMockMethodCallHandler(warningChannel, (call) async {
       dismissCalls.add(call.method);
       if (call.method == 'getInterceptedApp') {
-        return <String, String>{'packageName': 'com.talabat', 'appName': 'Talabat'};
+        return <String, String>{
+          'packageName': 'com.talabat',
+          'appName': 'Talabat'
+        };
       }
       return null;
     });

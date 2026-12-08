@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:jhappto/main.dart';
+import 'package:jhappto/screens/disclosure_screen.dart';
 import 'package:jhappto/screens/onboarding_screen.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
@@ -26,7 +27,11 @@ void main() {
     });
   }
 
-  setUp(() => SharedPreferences.setMockInitialValues({}));
+  void acceptedDisclosure() {
+    SharedPreferences.setMockInitialValues({
+      'flutter.jhappto_disclosure_accepted': true,
+    });
+  }
 
   tearDown(() {
     TestDefaultBinaryMessengerBinding.instance.defaultBinaryMessenger
@@ -34,12 +39,27 @@ void main() {
   });
 
   testWidgets('renders app shell', (tester) async {
+    SharedPreferences.setMockInitialValues({});
     mockPermissions(accessibility: false, overlay: false);
     await tester.pumpWidget(const JhapptoApp());
     expect(find.byType(MaterialApp), findsOneWidget);
   });
 
-  testWidgets('onboards when accessibility is granted but overlay is not', (tester) async {
+  testWidgets('shows the standalone disclosure before onboarding',
+      (tester) async {
+    SharedPreferences.setMockInitialValues({});
+    mockPermissions(accessibility: false, overlay: false);
+    await tester.pumpWidget(const JhapptoApp());
+    await tester.pumpAndSettle();
+
+    expect(find.byType(DisclosureScreen), findsOneWidget);
+    expect(find.byType(OnboardingScreen), findsNothing);
+    expect(find.text('Agree and continue'), findsOneWidget);
+  });
+
+  testWidgets('onboards when accessibility is granted but overlay is not',
+      (tester) async {
+    acceptedDisclosure();
     mockPermissions(accessibility: true, overlay: false);
     await tester.pumpWidget(const JhapptoApp());
     await tester.pumpAndSettle();
