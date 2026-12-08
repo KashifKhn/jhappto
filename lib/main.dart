@@ -1,9 +1,12 @@
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
+import 'package:flutter_localizations/flutter_localizations.dart';
 
+import 'screens/disclosure_screen.dart';
 import 'screens/home_screen.dart';
 import 'screens/onboarding_screen.dart';
 import 'screens/warning_screen.dart';
+import 'services/disclosure_service.dart';
 import 'services/permission_service.dart';
 
 void main() async {
@@ -43,6 +46,12 @@ class JhapptoApp extends StatelessWidget {
       title: 'jhappto',
       debugShowCheckedModeBanner: false,
       theme: JhapptoTheme.build(),
+      localizationsDelegates: const [
+        GlobalMaterialLocalizations.delegate,
+        GlobalWidgetsLocalizations.delegate,
+        GlobalCupertinoLocalizations.delegate,
+      ],
+      supportedLocales: const [Locale('en')],
       home: const AppEntry(),
     );
   }
@@ -57,6 +66,7 @@ class AppEntry extends StatefulWidget {
 
 class _AppEntryState extends State<AppEntry> with WidgetsBindingObserver {
   bool? _setupComplete;
+  bool? _disclosureAccepted;
 
   @override
   void initState() {
@@ -79,17 +89,35 @@ class _AppEntryState extends State<AppEntry> with WidgetsBindingObserver {
   }
 
   Future<void> _check() async {
+    final accepted = await DisclosureService.isAccepted();
+    if (!mounted) {
+      return;
+    }
+    if (!accepted) {
+      setState(() {
+        _disclosureAccepted = false;
+        _setupComplete = false;
+      });
+      return;
+    }
+
     final results = await Future.wait([
       PermissionService.isAccessibilityServiceEnabled(),
       PermissionService.canDrawOverlays(),
     ]);
     if (mounted) {
-      setState(() => _setupComplete = results[0] && results[1]);
+      setState(() {
+        _disclosureAccepted = true;
+        _setupComplete = results[0] && results[1];
+      });
     }
   }
 
   @override
   Widget build(BuildContext context) {
+    if (_disclosureAccepted == false) {
+      return DisclosureScreen(onAccepted: _check);
+    }
     return switch (_setupComplete) {
       null => const Scaffold(
           backgroundColor: Color(0xFF0E0E0E),
@@ -155,6 +183,13 @@ class JhapptoTheme {
             textStyle:
                 const TextStyle(fontSize: 15, fontWeight: FontWeight.w500),
           ),
+        ),
+        snackBarTheme: SnackBarThemeData(
+          backgroundColor: const Color(0xFF242424),
+          contentTextStyle: const TextStyle(color: Colors.white, fontSize: 13),
+          behavior: SnackBarBehavior.floating,
+          shape:
+              RoundedRectangleBorder(borderRadius: BorderRadius.circular(10)),
         ),
         switchTheme: SwitchThemeData(
           thumbColor: WidgetStateProperty.resolveWith((states) {

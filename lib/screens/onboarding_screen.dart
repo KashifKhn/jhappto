@@ -54,6 +54,15 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
       cta: "Check - I allowed it",
       isCheckOverlay: true,
     ),
+    _Step(
+      emoji: '🍳',
+      title: 'See it\nin action',
+      body: 'That is everything. Preview the warning now to see exactly what a '
+          'guarded app triggers.\n\nYou can turn protection off any time in '
+          'Android Settings, or change targets and intensity inside jhappto.',
+      cta: 'Preview the warning',
+      isPreview: true,
+    ),
   ];
 
   Future<void> _handleCta() async {
@@ -61,6 +70,9 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
 
     if (step.isOpenSettings) {
       await PermissionService.openAccessibilitySettings();
+      if (!mounted) {
+        return;
+      }
       setState(() => _step++);
       return;
     }
@@ -68,6 +80,9 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
     if (step.isCheck) {
       setState(() => _busy = true);
       final ok = await PermissionService.isAccessibilityServiceEnabled();
+      if (!mounted) {
+        return;
+      }
       setState(() => _busy = false);
       if (!ok) {
         _snack(
@@ -81,6 +96,9 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
 
     if (step.isOpenOverlay) {
       await PermissionService.openOverlaySettings();
+      if (!mounted) {
+        return;
+      }
       setState(() => _step++);
       return;
     }
@@ -88,12 +106,21 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
     if (step.isCheckOverlay) {
       setState(() => _busy = true);
       final ok = await PermissionService.canDrawOverlays();
-      setState(() => _busy = false);
-      if (!ok) {
-        _snack('Not allowed yet. Turn "Display over other apps" ON for jhappto.');
+      if (!mounted) {
         return;
       }
-      _goHome();
+      setState(() => _busy = false);
+      if (!ok) {
+        _snack(
+            'Not allowed yet. Turn "Display over other apps" ON for jhappto.');
+        return;
+      }
+      setState(() => _step++);
+      return;
+    }
+
+    if (step.isPreview) {
+      await PermissionService.triggerTestWarning();
       return;
     }
 
@@ -103,12 +130,18 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
   }
 
   void _goHome() {
+    if (!mounted) {
+      return;
+    }
     Navigator.of(context).pushReplacement(
       MaterialPageRoute(builder: (_) => const HomeScreen()),
     );
   }
 
   void _snack(String msg) {
+    if (!mounted) {
+      return;
+    }
     ScaffoldMessenger.of(context).showSnackBar(
       SnackBar(content: Text(msg), duration: const Duration(seconds: 3)),
     );
@@ -145,7 +178,8 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
               const Spacer(),
               Text(step.emoji, style: const TextStyle(fontSize: 72)),
               const SizedBox(height: 20),
-              Text(step.title, style: theme.textTheme.displayLarge?.copyWith(height: 1.1)),
+              Text(step.title,
+                  style: theme.textTheme.displayLarge?.copyWith(height: 1.1)),
               const SizedBox(height: 20),
               Text(step.body, style: theme.textTheme.bodyLarge),
               const Spacer(),
@@ -155,7 +189,8 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
                     ? const SizedBox(
                         width: 20,
                         height: 20,
-                        child: CircularProgressIndicator(strokeWidth: 2, color: Colors.white),
+                        child: CircularProgressIndicator(
+                            strokeWidth: 2, color: Colors.white),
                       )
                     : Text(step.cta),
               ),
@@ -166,7 +201,8 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
                     onPressed: PermissionService.openAccessibilitySettings,
                     child: Text(
                       'Reopen Settings',
-                      style: theme.textTheme.bodyMedium?.copyWith(color: theme.colorScheme.primary),
+                      style: theme.textTheme.bodyMedium
+                          ?.copyWith(color: theme.colorScheme.primary),
                     ),
                   ),
                 ),
@@ -178,7 +214,21 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
                     onPressed: PermissionService.openOverlaySettings,
                     child: Text(
                       'Reopen Settings',
-                      style: theme.textTheme.bodyMedium?.copyWith(color: theme.colorScheme.primary),
+                      style: theme.textTheme.bodyMedium
+                          ?.copyWith(color: theme.colorScheme.primary),
+                    ),
+                  ),
+                ),
+              ],
+              if (step.isPreview) ...[
+                const SizedBox(height: 12),
+                Center(
+                  child: TextButton(
+                    onPressed: _goHome,
+                    child: Text(
+                      'Skip to home',
+                      style: theme.textTheme.bodyMedium
+                          ?.copyWith(color: theme.colorScheme.primary),
                     ),
                   ),
                 ),
@@ -200,6 +250,7 @@ class _Step {
   final bool isCheck;
   final bool isOpenOverlay;
   final bool isCheckOverlay;
+  final bool isPreview;
 
   const _Step({
     required this.emoji,
@@ -210,5 +261,6 @@ class _Step {
     this.isCheck = false,
     this.isOpenOverlay = false,
     this.isCheckOverlay = false,
+    this.isPreview = false,
   });
 }

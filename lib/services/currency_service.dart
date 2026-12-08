@@ -29,9 +29,8 @@ class Money {
   /// Used for the "avg order cost" tile, where the decimal matters.
   String formatPrecise(double amount) {
     // Minor units are meaningless for the high-denomination currencies here.
-    final n = avgOrder >= 500
-        ? _grouped(amount.round())
-        : amount.toStringAsFixed(2);
+    final n =
+        avgOrder >= 500 ? _grouped(amount.round()) : amount.toStringAsFixed(2);
     return symbolLeads ? '$symbol$n' : '$n $symbol';
   }
 
