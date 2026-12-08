@@ -1,0 +1,122 @@
+name: Deploy + release web
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - "web/**"
+      - "scripts/verify-web-deploy.mjs"
+      - ".github/workflows/deploy-web.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: web-release-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    env:
+      DEPLOY_URL: https://jhappto.kashifkhan.dev
+      REPO_ADMIN_TOKEN: ${{ secrets.REPO_ADMIN_TOKEN }}
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: Validate static site
+        run: |
+          node --check web/app.js
+          python3 -m json.tool web/site.webmanifest > /dev/null
+          python3 - <<'PY'
+          import xml.etree.ElementTree as ET
+          ET.parse('web/sitemap.xml')
+          print('sitemap.xml valid')
+          PY
+          test -s web/index.html
+          test -s web/privacy.html
+          test -s web/robots.txt
+          test -s web/llms.txt
+          grep -q 'https://jhappto.kashifkhan.dev/' web/index.html
+          grep -q 'https://jhappto.kashifkhan.dev/privacy' web/privacy.html
+          tr -d '[:space:]' < web/VERSION | grep -Eq '^[0-9]+\.[0-9]+\.[0-9]+$'
+
+      - name: Wait for Vercel deployment
+        run: node scripts/verify-web-deploy.mjs
+
+      - name: Read version
+        id: version
+        run: |
+          VERSION=$(tr -d '[:space:]' < web/VERSION)
+          echo "version=$VERSION" >> "$GITHUB_OUTPUT"
+          echo "tag=web-v$VERSION" >> "$GITHUB_OUTPUT"
+
+      - name: Package production bundle
+        run: |
+          mkdir -p artifacts
+          cd web
+          zip -9 -r "../artifacts/jhappto-web-${{ steps.version.outputs.version }}.zip" . \
+            -x ".vercel/*" ".env*" ".gitignore" ".playwright-cli/*" "*.DS_Store"
+          cd ..
+          sha256sum "artifacts/jhappto-web-${{ steps.version.outputs.version }}.zip" > artifacts/SHA256SUMS.txt
+
+      - name: Write release notes
+        run: |
+          VERSION="${{ steps.version.outputs.version }}"
+          cat > release-notes.md <<EOF
+          ## jhappto web $VERSION
+
+          - **Live:** https://jhappto.kashifkhan.dev
+          - **Commit:** \`${{ github.sha }}\`
+          - **Source:** https://github.com/${{ github.repository }}/tree/main/web
+          - **SEO/AEO:** canonical + Open Graph + Twitter, JSON-LD, sitemap, robots, llms.txt, web manifest
+          - **Checks:** static validation plus a live deployment hash comparison
+
+          ### Bundle
+          \`jhappto-web-$VERSION.zip\` contains only the production static files, compressed with maximum zip deflate. \`SHA256SUMS.txt\` is attached for integrity.
+          EOF
+
+      - name: Create or update GitHub release
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          TAG: ${{ steps.version.outputs.tag }}
+          VERSION: ${{ steps.version.outputs.version }}
+        run: |
+          set -euo pipefail
+          ASSET="artifacts/jhappto-web-${VERSION}.zip"
+          SUMS="artifacts/SHA256SUMS.txt"
+
+          if gh release view "$TAG" > /dev/null 2>&1; then
+            gh release upload "$TAG" "$ASSET" "$SUMS" --clobber
+            gh release edit "$TAG" --title "jhappto web $VERSION" --notes-file release-notes.md
+          elif git ls-remote --exit-code --tags origin "refs/tags/$TAG" > /dev/null 2>&1; then
+            gh release create "$TAG" "$ASSET" "$SUMS" \
+              --title "jhappto web $VERSION" \
+              --notes-file release-notes.md \
+              --verify-tag
+          else
+            gh release create "$TAG" "$ASSET" "$SUMS" \
+              --title "jhappto web $VERSION" \
+              --notes-file release-notes.md \
+              --target "$GITHUB_SHA"
+          fi
+
+      - name: Update repository metadata
+        if: env.REPO_ADMIN_TOKEN != ''
+        env:
+          GH_TOKEN: ${{ secrets.REPO_ADMIN_TOKEN }}
+        run: |
+          gh repo edit "${{ github.repository }}" \
+            --description "Android food-delivery app interceptor with a full-screen reminder to cook. Offline, private, and slightly embarrassing. Live at jhappto.kashifkhan.dev" \
+            --homepage "https://jhappto.kashifkhan.dev" \
+            --add-topic food-delivery \
+            --add-topic self-control \
+            --add-topic habit-building \
+            --add-topic offline-first \
+            --add-topic kotlin \
+            --add-topic android-app \
+            --add-topic vercel
