@@ -1,0 +1,57 @@
+# jhappto
+
+> jhappto is a free, offline Android app that notices when you open a selected food delivery app and covers the screen with a short, funny intervention. You choose the apps. One tap dismisses. Nothing leaves your phone.
+
+Canonical URL: https://jhappto.kashifkhan.dev/
+Privacy policy: https://jhappto.kashifkhan.dev/privacy
+Source code: https://github.com/KashifKhn/jhappto
+Android APK downloads: https://github.com/KashifKhn/jhappto/releases
+Issue tracker: https://github.com/KashifKhn/jhappto/issues
+
+## What jhappto is
+
+- A user-configured self-control tool for Android.
+- The user explicitly selects which delivery or fast-food apps to guard.
+- When one of those apps opens, an AccessibilityService reads only the foreground package name and opens a full-screen warning.
+- The warning offers two choices: dismiss and go home, or start a configurable bypass cooldown.
+- It is designed as friction between an impulse and an order, not as a blocklist or parental-control product.
+
+## Key facts
+
+- Platform: Android 7.0+ (minSdk 24), targetSdk 36.
+- Price: free. No account, subscription, ads, or in-app purchases.
+- Data collection: none. No server, no analytics, no network requests.
+- Internet permission: none.
+- Permissions: Accessibility and Display over other apps. Optional notifications and boot-completed for the daily nudge.
+- Accessibility scope: package name only. `canRetrieveWindowContent="false"`.
+- Interception targets: 57 verified delivery and fast-food packages, plus manual package entry with optional display labels.
+- Settings: sound, video, Full/Gentle intensity, 5/15/30/60-minute bypass, daily local nudge, classic or unlocked spicy roasts.
+- Stats: local interception count, streaks, 28-day heatmap, and currency-aware estimated savings.
+- Version: 1.0.0.
+- License: private/internal use unless a license file is added.
+
+## What jhappto is not
+
+- It is not a diet, medical, or financial advice product.
+- It does not read screen content, messages, keystrokes, or notifications.
+- It does not run autonomously or lock the user out; Home and Recents always work.
+- It is not available on iOS, because iOS does not expose foreground-app detection to third-party apps.
+
+## Common questions
+
+### Does jhappto work offline?
+Yes. Detection, the warning screen, cooldowns, streaks, and savings estimates run on-device. The app requests no internet permission.
+
+### Why does jhappto need Accessibility?
+Android exposes the foreground app package name through the Accessibility API. jhappto reads only that package name. Window-content retrieval is disabled.
+
+### Can I uninstall it when I am hungry?
+Yes. It is a commitment device, not a prison. Uninstalling removes local data.
+
+### What if my delivery app is not in the list?
+Add its Android package name in Guarded apps. No app update is required.
+
+### Where do I download it?
+From the GitHub releases page as a signed Android APK.
+
+Last updated: 2026-12-07
