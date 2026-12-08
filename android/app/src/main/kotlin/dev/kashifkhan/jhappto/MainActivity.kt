@@ -1,12 +1,20 @@
 package dev.kashifkhan.jhappto
 
-import android.content.Intent
+import android.Manifest
+import android.accessibilityservice.AccessibilityServiceInfo
+import android.content.ClipData
 import android.content.Context
+import android.content.Intent
 import android.content.pm.PackageManager
 import android.net.Uri
+import android.os.Build
+import android.os.PowerManager
 import android.provider.Settings
 import android.telephony.TelephonyManager
 import android.text.TextUtils
+import android.view.accessibility.AccessibilityManager
+import androidx.core.content.FileProvider
+import java.io.File
 import io.flutter.embedding.android.FlutterActivity
 import io.flutter.embedding.engine.FlutterEngine
 import io.flutter.plugin.common.MethodChannel
@@ -15,6 +23,7 @@ class MainActivity : FlutterActivity() {
 
     companion object {
         private const val PERMISSIONS_CHANNEL = "dev.kashifkhan.jhappto/permissions"
+        private const val NOTIFICATION_REQUEST_CODE = 4310
 
         // Must stay in sync with the <queries> block in AndroidManifest.xml.
         // Packages absent from that block are invisible to PackageManager.
@@ -119,6 +128,148 @@ class MainActivity : FlutterActivity() {
 
                     "getCountryCode" -> result.success(detectCountry())
 
+                    "triggerTestWarning" -> {
+                        try {
+                            startActivity(
+                                Intent(this, WarningActivity::class.java).apply {
+                                    putExtra(JhapptoAccessibilityService.EXTRA_PACKAGE_NAME, "com.example.test")
+                                    putExtra(JhapptoAccessibilityService.EXTRA_APP_NAME, "Test Takeaway")
+                                    putExtra(WarningActivity.EXTRA_TEST_MODE, true)
+                                    addFlags(Intent.FLAG_ACTIVITY_SINGLE_TOP)
+                                },
+                            )
+                            result.success(null)
+                        } catch (e: Exception) {
+                            Logs.w("MainActivity", "triggerTestWarning failed: ${e.message}")
+                            result.error("LAUNCH_ERROR", e.message, null)
+                        }
+                    }
+
+                    "isIgnoringBatteryOptimizations" -> result.success(isIgnoringBattery())
+
+                    "openBatteryOptimizationSettings" -> {
+                        try {
+                            startActivity(Intent(Settings.ACTION_IGNORE_BATTERY_OPTIMIZATION_SETTINGS))
+                        } catch (_: Exception) {
+                            startActivity(
+                                Intent(
+                                    Settings.ACTION_APPLICATION_DETAILS_SETTINGS,
+                                    Uri.parse("package:$packageName"),
+                                ),
+                            )
+                        }
+                        result.success(null)
+                    }
+
+                    "canPostNotifications" -> result.success(canPostNotifications())
+
+                    "requestPostNotifications" -> {
+                        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU &&
+                            !canPostNotifications()
+                        ) {
+                            requestPermissions(
+                                arrayOf(Manifest.permission.POST_NOTIFICATIONS),
+                                NOTIFICATION_REQUEST_CODE,
+                            )
+                        }
+                        result.success(canPostNotifications())
+                    }
+
+                    "openNotificationSettings" -> {
+                        try {
+                            startActivity(
+                                Intent(Settings.ACTION_APP_NOTIFICATION_SETTINGS)
+                                    .putExtra(Settings.EXTRA_APP_PACKAGE, packageName),
+                            )
+                        } catch (_: Exception) {
+                            startActivity(
+                                Intent(
+                                    Settings.ACTION_APPLICATION_DETAILS_SETTINGS,
+                                    Uri.parse("package:$packageName"),
+                                ),
+                            )
+                        }
+                        result.success(null)
+                    }
+
+                    "setDailyNudge" -> {
+                        val enabled = call.argument<Boolean>("enabled") ?: false
+                        val hour = (call.argument<Int>("hour") ?: 20).coerceIn(0, 23)
+                        val minute = (call.argument<Int>("minute") ?: 0).coerceIn(0, 59)
+                        Prefs.get(this).edit()
+                            .putBoolean(Prefs.NUDGE_ENABLED, enabled)
+                            .putInt(Prefs.NUDGE_HOUR, hour)
+                            .putInt(Prefs.NUDGE_MINUTE, minute)
+                            .apply()
+                        if (enabled) {
+                            NudgeReceiver.schedule(this, hour, minute)
+                        } else {
+                            NudgeReceiver.cancel(this)
+                        }
+                        result.success(true)
+                    }
+
+                    "shareText" -> {
+                        val text = call.argument<String>("text").orEmpty()
+                        try {
+                            startActivity(
+                                Intent.createChooser(
+                                    Intent(Intent.ACTION_SEND).apply {
+                                        type = "text/plain"
+                                        putExtra(Intent.EXTRA_TEXT, text)
+                                    },
+                                    "Share your stats",
+                                ),
+                            )
+                        } catch (_: Exception) {
+                            // No share target installed.
+                        }
+                        result.success(null)
+                    }
+
+                    "shareFile" -> {
+                        val path = call.argument<String>("path")
+                        if (path.isNullOrBlank()) {
+                            result.success(false)
+                        } else {
+                            try {
+                                val uri = FileProvider.getUriForFile(
+                                    this,
+                                    "$packageName.fileprovider",
+                                    File(path),
+                                )
+                                val send = Intent(Intent.ACTION_SEND).apply {
+                                    type = "image/png"
+                                    putExtra(Intent.EXTRA_STREAM, uri)
+                                    clipData = ClipData.newRawUri("jhappto-stats", uri)
+                                    addFlags(Intent.FLAG_GRANT_READ_URI_PERMISSION)
+                                }
+                                val chooser = Intent.createChooser(send, "Share your stats").apply {
+                                    addFlags(Intent.FLAG_GRANT_READ_URI_PERMISSION)
+                                }
+                                startActivity(chooser)
+                                result.success(true)
+                            } catch (e: Exception) {
+                                Logs.w("MainActivity", "shareFile failed: ${e.message}")
+                                result.success(false)
+                            }
+                        }
+                    }
+
+                    "openUrl" -> {
+                        val url = call.argument<String>("url")
+                        if (url.isNullOrBlank()) {
+                            result.success(null)
+                        } else {
+                            try {
+                                startActivity(Intent(Intent.ACTION_VIEW, Uri.parse(url)))
+                            } catch (_: Exception) {
+                                // No browser installed.
+                            }
+                            result.success(null)
+                        }
+                    }
+
                     else -> result.notImplemented()
                 }
             }
@@ -156,9 +307,24 @@ class MainActivity : FlutterActivity() {
         }
     }
 
+    // AccessibilityManager is authoritative; the Settings.Secure string is a
+    // fallback for OEMs that report a partial list.
     private fun isAccessibilityServiceEnabled(): Boolean {
-        val expectedService =
-            "$packageName/${JhapptoAccessibilityService::class.java.name}"
+        val manager = getSystemService(Context.ACCESSIBILITY_SERVICE) as? AccessibilityManager
+        val expectedName = JhapptoAccessibilityService::class.java.name
+        val enabled = manager?.getEnabledAccessibilityServiceList(
+            AccessibilityServiceInfo.FEEDBACK_ALL_MASK,
+        )
+        if (enabled != null) {
+            val match = enabled.any { service ->
+                val info = service.resolveInfo?.serviceInfo ?: return@any false
+                info.packageName == packageName &&
+                    (info.name == expectedName || info.name.endsWith(".JhapptoAccessibilityService"))
+            }
+            if (match) return true
+        }
+
+        val expectedService = "$packageName/$expectedName"
         val settingValue = Settings.Secure.getString(
             contentResolver,
             Settings.Secure.ENABLED_ACCESSIBILITY_SERVICES,
@@ -170,5 +336,17 @@ class MainActivity : FlutterActivity() {
             if (splitter.next().equals(expectedService, ignoreCase = true)) return true
         }
         return false
+    }
+
+    private fun isIgnoringBattery(): Boolean {
+        if (Build.VERSION.SDK_INT < Build.VERSION_CODES.M) return true
+        val pm = getSystemService(Context.POWER_SERVICE) as? PowerManager ?: return true
+        return pm.isIgnoringBatteryOptimizations(packageName)
+    }
+
+    private fun canPostNotifications(): Boolean {
+        if (Build.VERSION.SDK_INT < Build.VERSION_CODES.TIRAMISU) return true
+        return checkSelfPermission(Manifest.permission.POST_NOTIFICATIONS) ==
+            PackageManager.PERMISSION_GRANTED
     }
 }

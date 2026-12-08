@@ -1,11 +1,8 @@
 package dev.kashifkhan.jhappto
 
-import android.content.Context
 import android.content.Intent
-import android.content.SharedPreferences
 import android.os.Build
 import android.os.Bundle
-import android.util.Log
 import android.view.WindowManager
 import android.window.OnBackInvokedCallback
 import android.window.OnBackInvokedDispatcher
@@ -20,12 +17,9 @@ class WarningActivity : FlutterActivity() {
     companion object {
         private const val TAG = "WarningActivity"
         private const val CHANNEL = "dev.kashifkhan.jhappto/warning"
-        private const val PREFS_NAME = "FlutterSharedPreferences"
-        private const val KEY_COOLDOWN = "flutter.jhappto_cooldown_until"
-        private const val COOLDOWN_MS = 15 * 60 * 1000L
+        const val EXTRA_TEST_MODE = "warning_test_mode"
+        private const val DEFAULT_COOLDOWN_MINUTES = 15
     }
-
-    private lateinit var prefs: SharedPreferences
 
     // onBackPressed is never called once the app targets API 36, so the
     // deterrent's back trap has to be registered through the dispatcher.
@@ -35,8 +29,12 @@ class WarningActivity : FlutterActivity() {
         null
     }
 
+    private val isTestMode: Boolean
+        get() = intent?.getBooleanExtra(EXTRA_TEST_MODE, false) ?: false
+
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
+        WarningVisibilityGuard.markVisible()
 
         window.addFlags(WindowManager.LayoutParams.FLAG_KEEP_SCREEN_ON)
 
@@ -54,9 +52,7 @@ class WarningActivity : FlutterActivity() {
             }
         }
 
-        prefs = getSharedPreferences(PREFS_NAME, Context.MODE_PRIVATE)
-
-        Log.d(TAG, "WarningActivity for: ${intent.getStringExtra(JhapptoAccessibilityService.EXTRA_PACKAGE_NAME)}")
+        Logs.d(TAG, "WarningActivity for: ${intent?.getStringExtra(JhapptoAccessibilityService.EXTRA_PACKAGE_NAME)}")
     }
 
     override fun configureFlutterEngine(flutterEngine: FlutterEngine) {
@@ -67,20 +63,32 @@ class WarningActivity : FlutterActivity() {
                 when (call.method) {
                     "getInterceptedApp" -> result.success(
                         mapOf(
-                            "packageName" to (intent.getStringExtra(JhapptoAccessibilityService.EXTRA_PACKAGE_NAME) ?: ""),
-                            "appName" to (intent.getStringExtra(JhapptoAccessibilityService.EXTRA_APP_NAME) ?: ""),
+                            "packageName" to (intent?.getStringExtra(JhapptoAccessibilityService.EXTRA_PACKAGE_NAME) ?: ""),
+                            "appName" to (intent?.getStringExtra(JhapptoAccessibilityService.EXTRA_APP_NAME) ?: ""),
+                            "isTest" to isTestMode.toString(),
                         ),
                     )
 
                     "dismissWarning" -> {
-                        goHome()
-                        finish()
+                        if (isTestMode) {
+                            finish()
+                        } else {
+                            goHome()
+                            finish()
+                        }
                         result.success(null)
                     }
 
                     "startCooldown" -> {
-                        val until = System.currentTimeMillis() + COOLDOWN_MS
-                        prefs.edit().putLong(KEY_COOLDOWN, until).apply()
+                        if (isTestMode) {
+                            finish()
+                            result.success(null)
+                            return@setMethodCallHandler
+                        }
+                        val minutes = (call.argument<Int>("minutes") ?: DEFAULT_COOLDOWN_MINUTES)
+                            .coerceIn(1, 120)
+                        val until = System.currentTimeMillis() + minutes * 60_000L
+                        Prefs.get(this).edit().putLong(Prefs.COOLDOWN_UNTIL, until).apply()
                         finish()
                         result.success(until)
                     }
@@ -95,15 +103,27 @@ class WarningActivity : FlutterActivity() {
     // Finishing alone would return to the food app, which re-triggers the
     // intercept immediately. Send the user to the launcher instead.
     private fun goHome() {
-        startActivity(
-            Intent(Intent.ACTION_MAIN).apply {
-                addCategory(Intent.CATEGORY_HOME)
-                flags = Intent.FLAG_ACTIVITY_NEW_TASK
-            },
-        )
+        try {
+            startActivity(
+                Intent(Intent.ACTION_MAIN).apply {
+                    addCategory(Intent.CATEGORY_HOME)
+                    flags = Intent.FLAG_ACTIVITY_NEW_TASK
+                },
+            )
+        } catch (e: Exception) {
+            Logs.w(TAG, "Could not open launcher: ${e.message}")
+        }
+    }
+
+    override fun onStop() {
+        // Home/Recents must always escape. Once the warning is no longer the
+        // visible screen, let the watchdog intercept again.
+        WarningVisibilityGuard.markHidden()
+        super.onStop()
     }
 
     override fun onDestroy() {
+        WarningVisibilityGuard.markHidden()
         if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU) {
             backTrap?.let { onBackInvokedDispatcher.unregisterOnBackInvokedCallback(it) }
         }
