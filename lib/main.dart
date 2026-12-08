@@ -1,6 +1,5 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter/services.dart';
-import 'package:flutter_localizations/flutter_localizations.dart';
 
 import 'screens/disclosure_screen.dart';
 import 'screens/home_screen.dart';
@@ -46,11 +45,7 @@ class JhapptoApp extends StatelessWidget {
       title: 'jhappto',
       debugShowCheckedModeBanner: false,
       theme: JhapptoTheme.build(),
-      localizationsDelegates: const [
-        GlobalMaterialLocalizations.delegate,
-        GlobalWidgetsLocalizations.delegate,
-        GlobalCupertinoLocalizations.delegate,
-      ],
+      localizationsDelegates: GlobalMaterialLocalizations.delegates,
       supportedLocales: const [Locale('en')],
       home: const AppEntry(),
     );
