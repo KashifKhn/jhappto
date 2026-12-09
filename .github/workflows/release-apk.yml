@@ -1,0 +1,119 @@
+name: Release APK
+
+on:
+  push:
+    tags:
+      - "v*"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Set up Java
+        uses: actions/setup-java@v5
+        with:
+          distribution: temurin
+          java-version: "21"
+
+      - name: Set up Flutter
+        uses: subosito/flutter-action@v2
+        with:
+          channel: stable
+          cache: true
+
+      - name: Install Android SDK components
+        run: |
+          SDK_ROOT="${ANDROID_SDK_ROOT:-$ANDROID_HOME}"
+          yes | "$SDK_ROOT/cmdline-tools/latest/bin/sdkmanager" --licenses > /dev/null || true
+          yes | "$SDK_ROOT/cmdline-tools/latest/bin/sdkmanager" \
+            --install "ndk;28.2.13676358" > /dev/null
+
+      - name: Install dependencies
+        run: flutter pub get
+
+      - name: Analyze
+        run: flutter analyze --no-pub
+
+      - name: Test
+        run: flutter test --no-pub
+
+      - name: Restore release keystore
+        env:
+          KEYSTORE_BASE64: ${{ secrets.ANDROID_KEYSTORE_BASE64 }}
+          KEYSTORE_PASSWORD: ${{ secrets.ANDROID_KEYSTORE_PASSWORD }}
+          KEY_ALIAS: ${{ secrets.ANDROID_KEY_ALIAS }}
+          KEY_PASSWORD: ${{ secrets.ANDROID_KEY_PASSWORD }}
+        run: |
+          if [ -n "$KEYSTORE_BASE64" ]; then
+            echo "$KEYSTORE_BASE64" | base64 -d > android/upload-keystore.jks
+            {
+              echo "storeFile=upload-keystore.jks"
+              echo "storePassword=$KEYSTORE_PASSWORD"
+              echo "keyAlias=${KEY_ALIAS:-jhappto}"
+              echo "keyPassword=$KEY_PASSWORD"
+            } > android/key.properties
+            echo "Release keystore restored."
+          else
+            echo "::warning::No ANDROID_KEYSTORE_BASE64 secret; building with debug signing."
+          fi
+
+      - name: Build APK (fat)
+        run: flutter build apk --release
+
+      - name: Build split ABIs
+        run: flutter build apk --release --split-per-abi
+
+      - name: Read version
+        id: version
+        run: |
+          VERSION=$(grep -m1 '^version:' pubspec.yaml | sed 's/version: //; s/+.*//')
+          echo "version=$VERSION" >> "$GITHUB_OUTPUT"
+          echo "tag=${{ github.ref_name }}" >> "$GITHUB_OUTPUT"
+
+      - name: Create or update GitHub release
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          TAG: ${{ github.ref_name }}
+          VERSION: ${{ steps.version.outputs.version }}
+        run: |
+          set -euo pipefail
+          mkdir -p artifacts
+          cp build/app/outputs/flutter-apk/app-release.apk \
+            "artifacts/jhappto-$VERSION.apk"
+          cp build/app/outputs/flutter-apk/app-*-release.apk artifacts/ 2>/dev/null || true
+          sha256sum artifacts/*.apk > artifacts/SHA256SUMS.txt
+          cat > release-notes.md <<EOF
+          ## jhappto $VERSION
+
+          - **Commit:** \`${{ github.sha }}\`
+          - **Signing:** upload keystore (production)
+          - \`jhappto-$VERSION.apk\` — universal APK (all ABIs)
+          - Split ABI APKs are also attached; the smallest match for your device works and is smaller.
+
+          \`SHA256SUMS.txt\` is attached for integrity verification.
+          EOF
+
+          if git ls-remote --exit-code --tags origin "refs/tags/$TAG" > /dev/null 2>&1 && ! gh release view "$TAG" > /dev/null 2>&1; then
+            gh release create "$TAG" artifacts/*.apk artifacts/SHA256SUMS.txt \
+              --title "jhappto $VERSION" \
+              --notes-file release-notes.md \
+              --verify-tag
+          else
+            gh release upload "$TAG" artifacts/*.apk artifacts/SHA256SUMS.txt --clobber
+            gh release edit "$TAG" --title "jhappto $VERSION" --notes-file release-notes.md
+          fi
+
+      - name: Upload artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: jhappto-apk-release
+          path: |
+            build/app/outputs/flutter-apk/app-release.apk
+            build/app/outputs/flutter-apk/app-*-release.apk
+          if-no-files-found: error
