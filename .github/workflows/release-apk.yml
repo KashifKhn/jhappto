@@ -43,6 +43,12 @@ jobs:
       - name: Test
         run: flutter test --no-pub
 
+      - name: Fingerprint secrets (debug)
+        run: |
+          echo "storepw: $(printf '%s' '${{ secrets.ANDROID_KEYSTORE_PASSWORD }}' | sha256sum | cut -c1-12)"
+          echo "keypw:   $(printf '%s' '${{ secrets.ANDROID_KEY_PASSWORD }}' | sha256sum | cut -c1-12)"
+          echo "alias:   $(printf '%s' '${{ secrets.ANDROID_KEY_ALIAS }}')"
+
       - name: Restore release keystore
         env:
           KEYSTORE_BASE64: ${{ secrets.ANDROID_KEYSTORE_BASE64 }}
