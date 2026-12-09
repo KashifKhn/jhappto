@@ -48,6 +48,7 @@ jobs:
           echo "storepw: $(printf '%s' '${{ secrets.ANDROID_KEYSTORE_PASSWORD }}' | sha256sum | cut -c1-12)"
           echo "keypw:   $(printf '%s' '${{ secrets.ANDROID_KEY_PASSWORD }}' | sha256sum | cut -c1-12)"
           echo "alias:   $(printf '%s' '${{ secrets.ANDROID_KEY_ALIAS }}')"
+          echo "ks.b64 sha256 word2: $(printf '%s' '${{ secrets.ANDROID_KEYSTORE_BASE64 }}' | sha256sum | cut -c9-20) len=$(printf '%s' '${{ secrets.ANDROID_KEYSTORE_BASE64 }}' | wc -c)"
 
       - name: Restore release keystore
         env:
