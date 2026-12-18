@@ -1,14 +1,15 @@
 # jhappto
 
 Humorous productivity/health app that intercepts food delivery app launches on
-Android and shows a full-screen deterrent flow (video + SFX + cooldown).
+Android and shows a full-screen deterrent flow (video + sound + cooldown).
 
 ## What it does
 
 - Watches selected target apps (Foodpanda, UberEats, etc.) via `AccessibilityService`
-- Intercepts launch in near real-time and opens `WarningActivity` through the
-  separate `warningMain` Flutter entrypoint
-- Plays an impact SFX on the alarm stream with transient audio focus
+- Intercepts launch in near real-time and draws a full-screen warning overlay
+  (video + sound + actions). The in-app preview uses `WarningActivity` via the
+  separate `warningMain` Flutter entrypoint.
+- Plays a cartoon slap and the Urdu punchline “Chal nalle, khud bana le!”
 - Offers two actions: dismiss now or start a configurable bypass cooldown
 - Tracks interceptions, streaks, a 28-day heatmap, and local-currency savings
 - Renders a shareable stats card locally (PNG via FileProvider; nothing uploaded)
@@ -34,8 +35,9 @@ Android and shows a full-screen deterrent flow (video + SFX + cooldown).
 - `lib/services/` — permissions, targets, warning channel, settings, stats,
   disclosure, currency
 - `android/app/src/main/kotlin/dev/kashifkhan/jhappto/` — native Android classes
-  (`Prefs.kt`, `JhapptoAccessibilityService.kt`, `WarningActivity.kt`,
-  `NudgeReceiver.kt`, `BootReceiver.kt`, `Logs.kt`)
+  (`Prefs.kt`, `JhapptoAccessibilityService.kt`, `WarningOverlay.kt`,
+  `WarningActivity.kt` for preview, `NudgeReceiver.kt`, `BootReceiver.kt`,
+  `Logs.kt`)
 - `android/app/src/main/res/xml/accessibility_service_config.xml` — service config
 - `docs/PLAY_STORE_CHECKLIST.md`, `docs/OEM_NOTES.md` — release and device notes
 - `PRIVACY.md`, `web/privacy.html` — public privacy policy
@@ -90,17 +92,18 @@ Both core permissions are required. The app cannot function without either.
 - **Accessibility** — detects which app moved to the foreground. Only package
   names are read; screen content is never accessed
   (`canRetrieveWindowContent="false"`).
-- **Display over other apps** — an `AccessibilityService` is *not* exempt from
-  background-activity-launch restrictions. `SYSTEM_ALERT_WINDOW` is the
-  exemption that lets `WarningActivity` start over another app. Without it the
-  intercept is detected and then silently dropped.
+- **Display over other apps** — Android can silently block background activity
+  launches even when `startActivity` returns successfully. The warning is
+  therefore drawn as a full-screen `TYPE_APPLICATION_OVERLAY` window from the
+  accessibility service. `SYSTEM_ALERT_WINDOW` is required to add that overlay;
+  without it the intercept is detected and then dropped.
 
 Optional: **Notifications** for the daily nudge, and **Boot completed** to
 re-arm that nudge after a reboot.
 
 ## Settings
 
-- Impact sound on/off, slap video on/off, Full/Gentle intensity
+- Warning sound on/off, slap video on/off, Full/Gentle intensity
 - Bypass cooldown 5/15/30/60 minutes
 - Daily local nudge with a time picker
 - Battery-optimization status and OEM guidance
@@ -150,10 +153,10 @@ Dart constants live in `lib/services/prefs_keys.dart`.
 2. Open a guarded food app
 3. Warning screen should appear quickly
 
-If nothing appears, check whether the launch was blocked:
+If nothing appears, check the overlay and audio path:
 
 ```bash
-adb logcat -s ActivityTaskManager JhapptoWatchdog WarningActivity
+adb logcat -s ActivityTaskManager JhapptoWatchdog WarningOverlay
 ```
 
 Use Home → **Preview the warning** to test without a delivery app. Home shows
@@ -230,13 +233,16 @@ heartbeat and a missing battery exemption.
 - Streaks and daily averages are based on interception timestamps captured after
   this version; older installs may show a count without historical days
 - Work-profile / multi-user interception is not specifically handled
-- Final video/SFX art and Play screenshots are still placeholders to replace
+- Play screenshots are still placeholders to replace
 
 ## Troubleshooting
 
 - Intercept not firing: confirm Accessibility ON **and** overlay allowed
-- Warning not showing: confirm `WarningActivity.getDartEntrypointFunctionName()`
-  returns `warningMain`
+- Warning not showing on a real intercept: confirm both permissions are ON, then
+  check `adb logcat -s JhapptoWatchdog WarningOverlay` for
+  `Could not add warning overlay`
+- Preview not showing the video: confirm
+  `WarningActivity.getDartEntrypointFunctionName()` returns `warningMain`
 - App missing from picker: add it to both lists, or use manual package entry
 - Intercepts stop after a while: allow autostart / disable battery optimization
 

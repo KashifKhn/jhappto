@@ -76,9 +76,11 @@ Suggested short description:
 - [ ] Install the release build on a physical device.
 - [ ] Verify all of these on Pixel, Samsung, Xiaomi, and OnePlus:
   - Accessibility + overlay onboarding
-  - intercept of a real guarded app
+  - intercept of a real guarded app **while jhappto is backgrounded or swiped
+    away** (the warning must draw as an overlay, not wait on an activity)
   - dismiss → launcher
   - bypass → app opens and cooldown counts down
+  - Home/Recents closes the warning overlay
   - devices locked/screen-off behavior
   - daily nudge after reboot
   - manual package guard

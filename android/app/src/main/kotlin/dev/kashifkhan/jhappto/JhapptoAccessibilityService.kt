@@ -1,7 +1,6 @@
 package dev.kashifkhan.jhappto
 
 import android.accessibilityservice.AccessibilityService
-import android.content.Intent
 import android.content.SharedPreferences
 import android.os.Handler
 import android.os.Looper
@@ -22,6 +21,7 @@ class JhapptoAccessibilityService : AccessibilityService() {
     }
 
     private lateinit var prefs: SharedPreferences
+    private var overlay: WarningOverlay? = null
     private var lastInterceptedPackage = ""
     private var lastInterceptTimestamp = 0L
 
@@ -48,6 +48,17 @@ class JhapptoAccessibilityService : AccessibilityService() {
 
         val pkg = event.packageName?.toString() ?: return
         if (pkg == applicationContext.packageName) return
+
+        // Home, Recents or another app must always escape the overlay.
+        overlay?.let { current ->
+            if (pkg != current.guardedPackage) {
+                Logs.d(TAG, "Leaving warning overlay for $pkg")
+                current.release()
+                overlay = null
+            } else {
+                return
+            }
+        }
 
         val now = System.currentTimeMillis()
         if (WarningVisibilityGuard.isBlocking(now)) {
@@ -77,10 +88,10 @@ class JhapptoAccessibilityService : AccessibilityService() {
             return
         }
 
-        if (!launchWarningActivity(pkg)) {
+        if (!showWarning(pkg)) {
             // Do not count an intercept we could not show; otherwise the user's
             // stats inflate while nothing happens on screen.
-            Logs.w(TAG, "WarningActivity launch failed for $pkg")
+            Logs.w(TAG, "Warning overlay failed for $pkg")
             return
         }
 
@@ -105,22 +116,21 @@ class JhapptoAccessibilityService : AccessibilityService() {
         return System.currentTimeMillis() < until
     }
 
-    private fun launchWarningActivity(pkg: String): Boolean {
+    private fun showWarning(pkg: String): Boolean {
+        overlay?.release()
+        overlay = null
         val appName = resolveAppName(pkg)
-        val intent = Intent(applicationContext, WarningActivity::class.java).apply {
-            putExtra(EXTRA_PACKAGE_NAME, pkg)
-            putExtra(EXTRA_APP_NAME, appName)
-            addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)
-            addFlags(Intent.FLAG_ACTIVITY_SINGLE_TOP)
-            addFlags(Intent.FLAG_ACTIVITY_CLEAR_TOP)
-        }
-        WarningVisibilityGuard.markVisible()
         return try {
-            startActivity(intent)
-            true
+            val warning = WarningOverlay(this, pkg, appName)
+            if (!warning.show()) {
+                warning.release()
+                false
+            } else {
+                overlay = warning
+                true
+            }
         } catch (e: Exception) {
-            WarningVisibilityGuard.markHidden()
-            Logs.w(TAG, "Could not start WarningActivity: ${e.message}")
+            Logs.w(TAG, "Could not show warning overlay: ${e.message}")
             false
         }
     }
@@ -137,10 +147,14 @@ class JhapptoAccessibilityService : AccessibilityService() {
 
     override fun onInterrupt() {
         Logs.d(TAG, "Watchdog interrupted")
+        overlay?.release()
+        overlay = null
     }
 
     override fun onDestroy() {
         handler.removeCallbacks(heartbeat)
+        overlay?.release()
+        overlay = null
         super.onDestroy()
     }
 }
