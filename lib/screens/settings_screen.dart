@@ -219,9 +219,8 @@ class _SettingsScreenState extends State<SettingsScreen>
           SwitchListTile(
             value: settings.soundEnabled,
             onChanged: (v) => _save(settings.copyWith(soundEnabled: v)),
-            title: const Text('Impact sound'),
-            subtitle:
-                const Text('Plays on the alarm stream with transient focus.'),
+            title: const Text('Warning sound'),
+            subtitle: const Text('Plays the slap and the spoken punchline.'),
             contentPadding: const EdgeInsets.symmetric(horizontal: 8),
           ),
           SwitchListTile(

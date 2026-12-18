@@ -171,16 +171,14 @@ cd android && ./gradlew connectedDebugAndroidTest   # native instrumentation
 
 ## Media assets
 
-Three graded 9:16 clips and three impact tones are committed as generated
-placeholders so the app runs before final art exists. Replace in place — no code
-changes needed:
+- `assets/media/jhapad.mp4` — three-second portrait animation with a synced
+  slap and spoken Urdu punchline. Keep it under 5 MB.
+- `assets/audio/jhapad.mp3` — the same soundtrack for warnings without video.
+  Keep it under 500 KB.
 
-- `assets/media/slap_video_1.mp4`, `_2`, `_3` — portrait (9:16), under 5 MB each
-- `assets/audio/slap_sfx_1.mp3`, `_2`, `_3` — under 500 KB each, start on impact
-
-The warning screen degrades gracefully if media is missing or corrupt, always
-shows its buttons within ~3 seconds, and mutes video audio so the SFX never
-overlaps. Reduced-motion users get the static gradient and a shorter delay.
+The warning actions appear within about three seconds even if the clip fails
+to load. Reduced motion uses a static backdrop and a shorter delay. Turning
+off Warning sound mutes both versions.
 
 ## Release build
 

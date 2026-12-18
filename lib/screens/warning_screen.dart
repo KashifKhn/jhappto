@@ -19,17 +19,9 @@ class WarningScreen extends StatefulWidget {
 
 class _WarningScreenState extends State<WarningScreen>
     with TickerProviderStateMixin {
-  static const _videos = [
-    'assets/media/slap_video_1.mp4',
-    'assets/media/slap_video_2.mp4',
-    'assets/media/slap_video_3.mp4',
-  ];
-
-  static const _sfx = [
-    'audio/slap_sfx_1.mp3',
-    'audio/slap_sfx_2.mp3',
-    'audio/slap_sfx_3.mp3',
-  ];
+  static const _videoAsset = 'assets/media/jhapad.mp4';
+  static const _soundAsset = 'audio/jhapad.mp3';
+  static const _impactCue = Duration(milliseconds: 1000);
 
   static const _roasts = <String, String>{
     'com.global.foodpanda.android': 'The panda called. Mom hung up.',
@@ -55,7 +47,7 @@ class _WarningScreenState extends State<WarningScreen>
   AppSettings _settings = const AppSettings();
   String _appName = 'that food app';
   String _momLine = 'Mom disapproves of that food app';
-  bool _videoReady = false;
+  bool _impactPlayed = false;
   bool _showButtons = false;
   bool _dismissed = false;
   bool _isTest = false;
@@ -107,10 +99,6 @@ class _WarningScreenState extends State<WarningScreen>
     final appName = info['appName']?.trim();
     final packageName = info['packageName'] ?? '';
     final isTest = info['isTest'] == 'true';
-    final random = Random();
-    final video = _videos[random.nextInt(_videos.length)];
-    final sfx = _sfx[random.nextInt(_sfx.length)];
-
     if (!mounted) {
       return;
     }
@@ -122,14 +110,20 @@ class _WarningScreenState extends State<WarningScreen>
       _momLine = _lineFor(packageName, _appName, settings.roastPack);
     });
 
-    unawaited(_scheduleImpact());
-    if (settings.soundEnabled) {
-      unawaited(_playSfx(sfx));
-    }
     if (settings.videoEnabled &&
         settings.intensity == DeterrentIntensity.fullScreen &&
-        !_reduceMotion) {
-      await _initVideo(video);
+        !_reduceMotion &&
+        await _initVideo()) {
+      return;
+    }
+    if (!mounted || _dismissed) {
+      return;
+    }
+    if (!_reduceMotion) {
+      _impactTimer = Timer(_impactCue, _triggerImpact);
+    }
+    if (settings.soundEnabled) {
+      unawaited(_playSfx());
     }
   }
 
@@ -159,65 +153,47 @@ class _WarningScreenState extends State<WarningScreen>
     return lines[Random().nextInt(lines.length)];
   }
 
-  Future<void> _scheduleImpact() async {
-    if (_reduceMotion) {
+  void _triggerImpact() {
+    if (!mounted || _dismissed || _impactPlayed) {
       return;
     }
-    _impactTimer = Timer(const Duration(milliseconds: 700), () {
-      unawaited(HapticFeedback.heavyImpact());
-      if (mounted) {
-        _shakeCtrl.forward(from: 0);
-      }
-    });
+    _impactPlayed = true;
+    unawaited(HapticFeedback.heavyImpact());
+    _shakeCtrl.forward(from: 0);
   }
 
-  Future<void> _initVideo(String asset) async {
-    final controller = VideoPlayerController.asset(asset);
+  Future<bool> _initVideo() async {
+    final controller = VideoPlayerController.asset(
+      _videoAsset,
+      videoPlayerOptions:
+          VideoPlayerOptions(mixWithOthers: !_settings.soundEnabled),
+    );
     try {
       await controller.initialize();
-    } catch (_) {
-      await controller.dispose();
-      if (mounted) {
-        _revealButtons();
-      }
-      return;
-    }
-
-    if (!mounted) {
-      await controller.dispose();
-      return;
-    }
-
-    // The impact sound is played separately; keep the video silent so the two
-    // tracks never overlap.
-    try {
-      await controller.setVolume(0);
-      controller.addListener(_onVideoUpdate);
-      if (!mounted) {
+      // Use the embedded soundtrack so the slap and punchline stay in sync.
+      await controller.setVolume(_settings.soundEnabled ? 1.0 : 0.0);
+      if (!mounted || _dismissed) {
         await controller.dispose();
-        return;
+        return false;
       }
-      setState(() {
-        _video = controller;
-        _videoReady = true;
-      });
+      setState(() => _video = controller);
+      controller.addListener(_onVideoUpdate);
       await controller.play();
+      return true;
     } catch (_) {
       controller.removeListener(_onVideoUpdate);
-      await controller.dispose();
       if (mounted) {
-        setState(() {
-          if (identical(_video, controller)) {
-            _video = null;
-            _videoReady = false;
-          }
-        });
+        if (identical(_video, controller)) {
+          setState(() => _video = null);
+        }
         _revealButtons();
       }
+      await controller.dispose();
+      return false;
     }
   }
 
-  Future<void> _playSfx(String asset) async {
+  Future<void> _playSfx() async {
     try {
       // Alarm usage keeps the SFX loud without mutating the user's media
       // volume; transient focus pauses their music and lets it resume.
@@ -230,8 +206,11 @@ class _WarningScreenState extends State<WarningScreen>
           ),
         ),
       );
+      if (!mounted || _dismissed) {
+        return;
+      }
       _audio.onPlayerComplete.listen((_) => WarningService.notifySfxComplete());
-      await _audio.play(AssetSource(asset));
+      await _audio.play(AssetSource(_soundAsset));
     } catch (_) {
       await WarningService.notifySfxComplete();
     }
@@ -254,6 +233,9 @@ class _WarningScreenState extends State<WarningScreen>
     final pos = controller.value.position;
     final duration = controller.value.duration;
 
+    if (pos >= _impactCue) {
+      _triggerImpact();
+    }
     if (!_showButtons &&
         duration.inMilliseconds > 0 &&
         (duration - pos).inMilliseconds < 500) {
@@ -294,21 +276,15 @@ class _WarningScreenState extends State<WarningScreen>
 
   @override
   Widget build(BuildContext context) {
-    final size = MediaQuery.of(context).size;
     final video = _video;
-    final showVideo = _videoReady &&
-        video != null &&
-        _settings.videoEnabled &&
-        _settings.intensity == DeterrentIntensity.fullScreen &&
-        !_reduceMotion;
 
     return Scaffold(
-      backgroundColor: Colors.black,
+      backgroundColor: const Color(0xFF1A0A08),
       body: Stack(
         fit: StackFit.expand,
         children: [
-          if (showVideo)
-            _VideoFill(controller: video, size: size)
+          if (video != null)
+            _VideoFill(controller: video)
           else
             const _FallbackBackdrop(),
           Positioned.fill(
@@ -499,29 +475,17 @@ class _FallbackBackdrop extends StatelessWidget {
 
 class _VideoFill extends StatelessWidget {
   final VideoPlayerController controller;
-  final Size size;
 
-  const _VideoFill({required this.controller, required this.size});
+  const _VideoFill({required this.controller});
 
   @override
   Widget build(BuildContext context) {
-    final vAspect = controller.value.aspectRatio;
-    final sAspect = size.width / size.height;
-
-    double scale;
-    if (vAspect > sAspect) {
-      scale = size.height / (size.width / vAspect);
-    } else {
-      scale = size.width / (size.height * vAspect);
-    }
-
-    return Transform.scale(
-      scale: scale,
-      child: Center(
-        child: AspectRatio(
-          aspectRatio: vAspect,
-          child: VideoPlayer(controller),
-        ),
+    // Center the whole frame instead of cover-cropping it; the warning overlay
+    // uses the same fit so preview and real intercepts look identical.
+    return Center(
+      child: AspectRatio(
+        aspectRatio: controller.value.aspectRatio,
+        child: VideoPlayer(controller),
       ),
     );
   }
@@ -538,10 +502,10 @@ class _InterceptPill extends StatelessWidget {
     return Container(
       padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 7),
       decoration: BoxDecoration(
-        color: const Color(0xFFE84B2B).withValues(alpha: 0.15),
+        color: const Color(0xCC000000),
         borderRadius: BorderRadius.circular(20),
         border:
-            Border.all(color: const Color(0xFFE84B2B).withValues(alpha: 0.4)),
+            Border.all(color: const Color(0x66E84B2B)),
       ),
       child: Row(
         mainAxisSize: MainAxisSize.min,

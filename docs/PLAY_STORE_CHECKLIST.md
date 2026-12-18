@@ -63,9 +63,9 @@ Suggested short description:
 
 ## Final media
 
-The committed video/SFX are generated placeholders (three graded 9:16 clips
-and three impact tones). Replace them with final art before publishing. Keep
-each `assets/media/slap_video_*.mp4` under 5 MB and the SFX under 500 KB.
+- [ ] Verify that the cartoon slap lands in sync with the sound and the Urdu
+  punchline finishes in the warning preview on a physical device.
+- [ ] Verify the sound toggle mutes the clip and the audio-only fallback.
 
 ## Build and test
 
