@@ -83,6 +83,7 @@
       "@id": "https://jhappto.kashifkhan.dev/#author",
       "name": "KashifKhn",
       "jobTitle": "Android developer and creator of jhappto",
+      "knowsAbout": [ "Android development", "Kotlin", "Flutter", "AccessibilityService", "self-control apps" ],
       "url": "https://github.com/KashifKhn",
       "sameAs": [ "https://github.com/KashifKhn", "https://github.com/KashifKhn/jhappto" ]
     },
@@ -98,6 +99,18 @@
       "downloadUrl": "https://github.com/KashifKhn/jhappto/releases",
       "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" },
       "author": { "@id": "https://jhappto.kashifkhan.dev/#author" },
+      "publisher": { "@id": "https://jhappto.kashifkhan.dev/#organization" }
+    },
+    {
+      "@type": "VideoObject",
+      "@id": "https://jhappto.kashifkhan.dev/#warning-video",
+      "name": "jhappto warning clip — Cook it yourself!",
+      "description": "A 3-second cartoon warning clip: a hand slaps the phone while a voice says “Chal nalle, khud bana le” (Roman Urdu for “Come on, make it yourself”).",
+      "thumbnailUrl": "https://jhappto.kashifkhan.dev/media/jhapad-poster.jpg",
+      "contentUrl": "https://jhappto.kashifkhan.dev/media/jhapad.mp4",
+      "uploadDate": "2026-12-18",
+      "duration": "PT3S",
+      "transcript": "Chal nalle, khud bana le. Translation: Come on, make it yourself.",
       "publisher": { "@id": "https://jhappto.kashifkhan.dev/#organization" }
     },
     {
@@ -164,7 +177,8 @@
         Need help with jhappto, the free Android app built to stop food delivery
         apps? Contact the project through the public GitHub issue tracker. Include
         your Android version, phone model, and the delivery app you were guarding,
-        and we will look at the problem without asking for personal data.
+        and we will look at the problem without asking for personal data. We
+        answer in public so other users can learn too.
       </p>
       <div class="answer-meta">
         By <a href="https://github.com/KashifKhn" rel="author">KashifKhn</a>,
@@ -187,7 +201,7 @@
       </nav>
 
       <figure class="clip-figure">
-        <img src="/media/jhapad-poster.webp" width="720" height="1280" loading="lazy" decoding="async" alt="jhappto warning clip poster: cartoon hand slaps the phone with the line Chal nalle, khud bana le — support to stop food delivery apps on Android">
+        <img src="/media/jhapad-poster.webp" width="720" height="1280" decoding="async" alt="jhappto warning clip poster: cartoon hand slaps the phone with the line Chal nalle, khud bana le — support to stop food delivery apps on Android">
         <figcaption>If you are reporting a warning or overlay issue, mention what you see on screen and whether the clip and sound play.</figcaption>
       </figure>
     </div>
@@ -196,7 +210,7 @@
   <section class="section section-alt" id="summary">
     <div class="wrap wrap-narrow">
       <h2>Key takeaways</h2>
-      <p>Use GitHub Issues for support, because it keeps answers public and searchable for other Android users.</p>
+      <p>Use GitHub Issues for support if you need help to stop food delivery apps, because it keeps answers public and searchable for other Android users.</p>
       <ul class="takeaways">
         <li><strong>Best contact:</strong> open an issue at <a href="https://github.com/KashifKhn/jhappto/issues">github.com/KashifKhn/jhappto/issues</a>.</li>
         <li><strong>Include:</strong> phone model, Android version, the guarded delivery app, and the exact step where something went wrong.</li>
@@ -204,6 +218,18 @@
         <li><strong>Privacy:</strong> the Android app has no account and no server, so there is no account data to request or delete.</li>
         <li><strong>Coverage:</strong> 57 built-in package entries cover 46 brands across 8 regions; we can help with manual package entry too.</li>
       </ul>
+
+      <p class="citation-passage reveal">
+        Contact jhappto through its public GitHub issue tracker if you need help
+        to stop food delivery apps on Android. The project is a free, offline
+        Android app that interrupts a guarded delivery app with a 3-second
+        warning, sound, and two honest choices: cook something, or take a
+        deliberate bypass. Because the Android app has no account, no server, and
+        no internet permission, there is no account data to request or delete.
+        When you open an issue, include your phone model, Android version, and the
+        delivery app you were guarding, but never include passwords or payment
+        details. The source code and signed APK releases are public on GitHub.
+      </p>
 
       <dl class="facts">
         <div><dt>Support channel</dt><dd>GitHub Issues</dd></div>
@@ -223,9 +249,12 @@
         the bypass options are 5, 15, 30, or 60 minutes. The warning clip is 3
         seconds long, and our 46 listed brands split into 24 delivery platforms
         (52%), 15 fast-food and coffee brands (33%), and 7 grocery and
-        quick-commerce brands (15%) across 8 regions. Android 7.0 maps to API
-        level 24 according to the
-        <a href="https://developer.android.com/guide/topics/manifest/uses-sdk-element">Android developer documentation</a>.
+        quick-commerce brands (15%) across 8 regions. The app declares 2 core
+        permissions and 0 bytes uploaded, with 4 bypass choices and 0 internet
+        permissions. Android 7.0 maps to API level 24 according to the
+        <a href="https://developer.android.com/guide/topics/manifest/uses-sdk-element">Android developer documentation</a>
+        and the
+        <a href="https://source.android.com/docs/setup/about/build-numbers">Android platform version documentation</a>.
       </p>
     </div>
   </section>
@@ -234,7 +263,7 @@
     <div class="wrap wrap-narrow">
       <article class="privacy-sheet">
         <h2>How do you contact jhappto?</h2>
-        <p>Open a public issue on GitHub, because it is the only official support channel for the project.</p>
+        <p>Open a public issue on GitHub, because it is the only official support channel for people who want to stop food delivery apps.</p>
 
         <h3>Steps for a useful report</h3>
         <ol>
@@ -247,7 +276,7 @@
 
         <p>You should include the exact wording of any error you see. However, you should not include passwords, payment details, or message contents. On the other hand, screenshots of the warning screen are fine if they do not show personal information.</p>
 
-        <blockquote>
+        <blockquote cite="https://github.com/KashifKhn/jhappto#contact">
           “Open an issue at github.com/KashifKhn/jhappto/issues.”
           <cite>— <a href="https://github.com/KashifKhn/jhappto">jhappto README, Contact</a></cite>
         </blockquote>
@@ -259,7 +288,7 @@
     <div class="wrap wrap-narrow">
       <article class="privacy-sheet">
         <h2>What can you get help with?</h2>
-        <p>We can help with setup, overlay problems, package names, privacy questions, and bug reports for the Android app.</p>
+        <p>We can help with setup, overlay problems, package names, privacy questions, and bug reports for the Android app built to stop food delivery apps.</p>
 
         <h3>Common support topics</h3>
         <ul>
@@ -312,7 +341,7 @@
     <div class="wrap wrap-narrow">
       <article class="privacy-sheet">
         <h2>Example: writing a useful bug report</h2>
-        <p>For example, instead of writing “it does not work”, write “On a Pixel 8 running Android 15, opening Swiggy does not show the warning, but the Accessibility service is on and the preview works.”</p>
+        <p>For example, instead of writing “it does not work”, write “On a Pixel 8 running Android 15, opening Swiggy does not show the warning, but the Accessibility service is on and the preview works.” That helps us improve the app for everyone trying to stop food delivery apps.</p>
 
         <p>That sentence gives us three useful facts: the device, the guarded app, and whether the in-app preview works. Therefore, we can narrow down whether the problem is detection, the overlay permission, or a specific OEM battery setting.</p>
 
