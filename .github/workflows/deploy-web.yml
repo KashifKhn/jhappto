@@ -37,16 +37,37 @@ jobs:
           ET.parse('web/sitemap.xml')
           print('sitemap.xml valid')
           PY
+          node - <<'NODE'
+          const fs = require('fs');
+          for (const file of ['web/index.html', 'web/privacy.html']) {
+            const html = fs.readFileSync(file, 'utf8');
+            const blocks = [...html.matchAll(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/g)];
+            if (!blocks.length) throw new Error(`No JSON-LD found in ${file}`);
+            for (const block of blocks) JSON.parse(block[1]);
+            console.log(`${file}: ${blocks.length} JSON-LD block(s) valid`);
+          }
+          NODE
           test -s web/index.html
           test -s web/privacy.html
           test -s web/robots.txt
           test -s web/llms.txt
+          test -s web/llms-full.txt
+          test -s web/ce1b5e34b75b927c089c62da926f2250.txt
           grep -q 'https://jhappto.kashifkhan.dev/' web/index.html
           grep -q 'https://jhappto.kashifkhan.dev/privacy' web/privacy.html
           tr -d '[:space:]' < web/VERSION | grep -Eq '^[0-9]+\.[0-9]+\.[0-9]+$'
 
       - name: Wait for Vercel deployment
         run: node scripts/verify-web-deploy.mjs
+
+      - name: Submit URLs to IndexNow (Bing, Yandex)
+        continue-on-error: true
+        env:
+          INDEXNOW_KEY: ce1b5e34b75b927c089c62da926f2250
+        run: |
+          curl -sS --fail-with-body -X POST "https://api.indexnow.org/indexnow" \
+            -H "Content-Type: application/json; charset=utf-8" \
+            --data "{\"host\":\"jhappto.kashifkhan.dev\",\"key\":\"${INDEXNOW_KEY}\",\"keyLocation\":\"https://jhappto.kashifkhan.dev/${INDEXNOW_KEY}.txt\",\"urlList\":[\"https://jhappto.kashifkhan.dev/\",\"https://jhappto.kashifkhan.dev/privacy\"]}"
 
       - name: Read version
         id: version
@@ -73,7 +94,7 @@ jobs:
           - **Live:** https://jhappto.kashifkhan.dev
           - **Commit:** \`${{ github.sha }}\`
           - **Source:** https://github.com/${{ github.repository }}/tree/main/web
-          - **SEO/AEO:** canonical + Open Graph + Twitter, JSON-LD, sitemap, robots, llms.txt, web manifest
+          - **SEO/GEO/AEO:** canonical + Open Graph + Twitter, JSON-LD (MobileApplication, FAQPage, HowTo, ItemList), video sitemap, robots, llms.txt, llms-full.txt, IndexNow ping, web manifest
           - **Checks:** static validation plus a live deployment hash comparison
 
           ### Bundle

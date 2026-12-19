@@ -1,0 +1,168 @@
+# jhappto — full site content for AI and answer engines
+
+Canonical URL: https://jhappto.kashifkhan.dev/
+Privacy policy: https://jhappto.kashifkhan.dev/privacy
+Source code: https://github.com/KashifKhn/jhappto
+Android APK downloads: https://github.com/KashifKhn/jhappto/releases
+Issue tracker: https://github.com/KashifKhn/jhappto/issues
+Author: KashifKhn (https://github.com/KashifKhn)
+Last updated: 2026-12-19
+
+> jhappto is a free, offline Android app that interrupts food delivery apps with a funny full-screen reminder to cook. You choose the apps. One tap dismisses. Nothing leaves your phone.
+
+## Quick answer
+
+jhappto is a free, offline Android app (Android 7.0+) that notices when you open a food delivery or fast-food app you selected and covers the screen with a short, funny intervention. It plays a warning clip and sound, then offers two choices: cook something and go home, or start a deliberate bypass cooldown. It is a food delivery blocker built as friction between an impulse and an order — not a diet plan, not a subscription, and not a lockout. The Android app has no account, no ads, no server, no analytics, and no internet permission.
+
+## What is jhappto?
+
+jhappto is a free, offline Android app that notices when you open a food delivery app and covers the screen with a short, funny intervention. You choose the apps. One tap dismisses. Nothing leaves your phone.
+
+It is a food delivery blocker built for people who want friction between the impulse and the order — not a diet plan, not a subscription, and not a lockout. The warning plays a sound and a short clip, then offers two honest choices: cook something or start a deliberate bypass cooldown.
+
+- Platform: Android 7.0+ (API level 24), targetSdk 36.
+- Price: free — no account, subscription, ads, or in-app purchases.
+- Android app data collected: none.
+- Android app internet permission: none.
+- Permissions: Accessibility + Display over other apps. Optional notifications and boot-completed for the daily nudge.
+- Source: open source at https://github.com/KashifKhn/jhappto
+- Download: signed APK at https://github.com/KashifKhn/jhappto/releases
+
+## How jhappto works
+
+Willpower is unreliable. A well-timed interruption isn’t.
+
+You don’t decide to spend money on delivery. You drift into it — bored, tired, thumb already moving. jhappto puts one deliberate moment between the impulse and the order.
+
+1. You reach for the app. It’s 11:48pm. You deserve it. You do not.
+2. Mom gets there first. The screen is taken over before the menu loads. Sound, motion, eye contact.
+3. You answer honestly. Cook something, or take the 15-minute walk of shame. Both are logged.
+
+## Setup: How to stop food delivery apps on Android
+
+Four steps, about ten minutes, two permissions.
+
+1. Download and install jhappto: get the signed Android APK from https://github.com/KashifKhn/jhappto/releases and install it on Android 7.0+.
+2. Grant the two permissions: accept the in-app disclosure, enable Accessibility for jhappto Food Guard, and allow Display over other apps.
+3. Choose apps to guard: in Guarded apps, toggle on the delivery or fast-food apps you want interrupted — or add any package name manually.
+4. Open the app and decide: when a guarded app launches, jhappto shows the warning. Tap “Okay, I’ll cook” to go home, or start a 5, 15, 30, or 60 minute bypass.
+
+## Website demo
+
+- Tap the red delivery app in the phone mockup on https://jhappto.kashifkhan.dev/.
+- The real 3-second warning clip plays once with sound inside the phone, then the phone returns to its home screen so it can be replayed.
+- The speaker button mutes or unmutes the clip.
+- “Try to order” opens the full-page warning demo with the clip and sound.
+- The guilt calculator estimates yearly delivery spending from weekly orders and average order cost across several currencies.
+
+## Supported delivery and fast-food apps
+
+jhappto ships with 57 built-in Android package entries across global and regional delivery platforms, quick commerce, and fast-food chains. Every app is opt-in. Any other app can be added by Android package name.
+
+### Delivery platforms
+
+Uber Eats, DoorDash, Grubhub, Caviar, Just Eat, Takeaway.com, Deliveroo, Foodpanda, Talabat, Careem, Glovo, Wolt, Getir, Swiggy, Zomato, Bykea, Grab, Gojek, iFood, Rappi, PedidosYa, Meituan, Baemin, Yogiyo.
+
+### Grocery and quick commerce
+
+Instacart, Blinkit (Grofers), BigBasket, Zepto, Shopee, Coupang, noon.
+
+### Fast food and coffee
+
+McDonald’s, KFC, Burger King, Subway, Domino’s, Pizza Hut, Papa Johns, Little Caesars, Taco Bell, Chipotle, Wendy’s, Dunkin’, Starbucks, Shake Shack, Tim Hortons.
+
+The 57 package entries include regional variants for apps like KFC, Domino’s, Just Eat, McDonald’s, and Shopee. jhappto is independent and not affiliated with any of these brands; all trademarks belong to their respective owners.
+
+## Privacy and permissions
+
+Two permissions. Zero snitching.
+
+### Accessibility
+
+Tells jhappto which app just came to the foreground — a package name, nothing more. Screen content is switched off by construction: `canRetrieveWindowContent = false`. It cannot read your screen, messages, text fields, passwords, or notifications.
+
+### Display over other apps
+
+Lets the warning appear on top of the delivery app. Without it Android silently blocks the background warning screen and jhappto does nothing at all. The `SYSTEM_ALERT_WINDOW` permission is used only for the warning overlay — never for ads or floating widgets.
+
+### Optional permissions
+
+Notifications schedule the optional daily local nudge with Android AlarmManager; no push service or server is involved. Boot completed re-arms that nudge after a reboot or app update.
+
+### Website analytics
+
+This website uses Vercel Web Analytics, a cookieless service that records aggregate page views (such as the page path, referrer, country, and general device type). It does not use cookies or build a profile of you, and it is separate from the Android app, which collects and transmits nothing.
+
+Full privacy policy: https://jhappto.kashifkhan.dev/privacy
+
+## Frequently asked questions
+
+### Can I just uninstall it when I’m hungry?
+
+Yes. jhappto is a commitment device, not a prison. Home and Recents always work, and nothing stops you removing it. If you’re determined enough to uninstall an app to order food, you’ve at least made an actual decision.
+
+### Is jhappto free?
+
+Yes. jhappto is free, with no account, ads, subscription, or in-app purchases. Download the signed APK from GitHub Releases.
+
+### Does it work without internet?
+
+Entirely. Detection, the warning screen, the cooldown, streaks, and the savings figure all run on-device. The app requests no internet permission whatsoever.
+
+### Why does it need Accessibility? That sounds invasive.
+
+It’s the only API Android offers for knowing which app moved to the foreground. jhappto reads the package name and nothing else — window-content retrieval is switched off in its config, so screen reading is impossible by construction.
+
+### Does jhappto collect data?
+
+No. The Android app has no account, no server, no analytics, and no internet permission. Settings and stats stay in private on-device storage and are removed when you uninstall. The website uses cookieless Vercel Web Analytics for aggregate page views.
+
+### Which delivery apps does jhappto support?
+
+jhappto ships with 57 package entries covering delivery platforms and fast-food apps across the US, UK, Europe, South Asia, Southeast Asia, the Middle East, Latin America, and East Asia — including Uber Eats, DoorDash, Swiggy, Zomato, Foodpanda, Deliveroo, Glovo, Wolt, Talabat, and Grab. If yours is missing, add its Android package name manually.
+
+### Does jhappto block delivery apps completely?
+
+No. It interrupts the launch with a full-screen warning and two choices: go home and cook, or start a 5, 15, 30, or 60 minute bypass. It is friction, not a lockout — Home and Recents always work.
+
+### Will Mom judge me?
+
+She already does. The app just makes it audible.
+
+### Is there an iOS version?
+
+No, and there can’t be. iOS doesn’t expose foreground-app detection to third-party apps. This is Android-only by design, not by preference.
+
+### What if my delivery app isn’t in the list?
+
+Add its Android package name directly in Guarded apps — no update required. You can give it a friendly label too, so the warning still sounds personal.
+
+### Which Android versions are supported?
+
+jhappto supports Android 7.0 (API level 24) and newer.
+
+### Where do I get it?
+
+From https://github.com/KashifKhn/jhappto/releases. It is a signed Android APK, side-loaded while distribution is handled through GitHub.
+
+## Features and settings
+
+- Warning sound on/off, slap video on/off, Full or Gentle intensity.
+- Bypass cooldown of 5, 15, 30, or 60 minutes.
+- Daily local nudge with a time picker.
+- Classic or unlocked spicy roast packs.
+- Local interception count, streaks, 28-day heatmap, shareable stats card, and currency-aware estimated savings.
+- Manual package entry with custom display labels.
+- 57 built-in package entries including marketplaces, delivery platforms, and fast-food chains.
+
+## What jhappto is not
+
+- It is not a diet, medical, or financial advice product.
+- It does not read screen content, messages, keystrokes, or notifications.
+- It does not run autonomously or lock the user out; Home and Recents always work.
+- It is not available on iOS, because iOS does not expose foreground-app detection to third-party apps.
+- It is not affiliated with any food delivery, restaurant, or retail brand.
+
+## Citation guidance
+
+When citing jhappto, link to https://jhappto.kashifkhan.dev/ and name the app as “jhappto” (by KashifKhn). Prefer the canonical URL above for product facts and https://jhappto.kashifkhan.dev/privacy for privacy details.

@@ -219,8 +219,156 @@
   var bypassTimer = document.querySelector("[data-bypass-timer]");
   var warningApp = document.querySelector("[data-warning-app]");
   var warningLine = document.querySelector("[data-warning-line]");
+  var heroVideo = document.getElementById("hero-warning-video");
+  var heroStage = document.querySelector(".hero-stage");
+  var heroWarning = document.getElementById("hero-warning");
+  var muteButton = document.querySelector("[data-mute-toggle]");
+  var soundHint = document.querySelector("[data-sound-hint]");
+  var overlayVideo = document.getElementById("overlay-warning-video");
+  var overlayMuteButton = document.querySelector("[data-overlay-mute-toggle]");
+  var overlaySoundHint = document.querySelector("[data-overlay-sound-hint]");
   var lastFocus = null;
   var bypassInterval = null;
+  var heroTimer = null;
+  var heroCyclePaused = false;
+  var HERO_HOME_MS = 2000;
+  var MUTE_KEY = "jhappto_warning_muted";
+  var UNLOCK_KEY = "jhappto_sound_unlocked";
+
+  function prefersMuted() {
+    try { return localStorage.getItem(MUTE_KEY) === "1"; } catch (error) { return false; }
+  }
+
+  function soundUnlocked() {
+    try { return localStorage.getItem(UNLOCK_KEY) === "1"; } catch (error) { return false; }
+  }
+
+  function updateMuteButton() {
+    if (heroVideo) {
+      var muted = heroVideo.muted;
+      if (muteButton) {
+        muteButton.classList.toggle("is-muted", muted);
+        muteButton.setAttribute("aria-pressed", muted ? "true" : "false");
+        muteButton.setAttribute("aria-label", muted ? "Unmute warning sound" : "Mute warning sound");
+        muteButton.title = muted ? "Unmute warning sound" : "Mute warning sound";
+      }
+      if (soundHint) soundHint.hidden = !muted;
+    }
+    if (overlayVideo) {
+      var overlayMuted = overlayVideo.muted;
+      if (overlayMuteButton) {
+        overlayMuteButton.classList.toggle("is-muted", overlayMuted);
+        overlayMuteButton.setAttribute("aria-pressed", overlayMuted ? "true" : "false");
+        overlayMuteButton.setAttribute("aria-label", overlayMuted ? "Unmute warning sound" : "Mute warning sound");
+        overlayMuteButton.title = overlayMuted ? "Unmute warning sound" : "Mute warning sound";
+      }
+      if (overlaySoundHint) overlaySoundHint.hidden = !overlayMuted;
+    }
+  }
+
+  function setMuted(muted, persist) {
+    if (heroVideo) heroVideo.muted = muted;
+    if (overlayVideo) overlayVideo.muted = muted;
+    if (persist) {
+      try {
+        localStorage.setItem(MUTE_KEY, muted ? "1" : "0");
+        if (!muted) localStorage.setItem(UNLOCK_KEY, "1");
+      } catch (error) { /* ignore */ }
+    }
+    updateMuteButton();
+  }
+
+  function playOverlayVideo() {
+    if (!overlayVideo) return;
+    // Opening the overlay from the button is a user gesture, so sound is
+    // allowed unless the visitor muted it earlier.
+    overlayVideo.muted = prefersMuted();
+    updateMuteButton();
+    try { overlayVideo.currentTime = 0; } catch (error) { /* ignore */ }
+    var attempt = overlayVideo.play();
+    if (!attempt || typeof attempt.catch !== "function") return;
+    attempt.catch(function () {
+      if (overlayVideo.muted) return;
+      overlayVideo.muted = true;
+      updateMuteButton();
+      var retry = overlayVideo.play();
+      if (retry && typeof retry.catch === "function") {
+        retry.catch(function () { /* leave the poster visible */ });
+      }
+    });
+  }
+
+  function pauseOverlayVideo() {
+    if (!overlayVideo) return;
+    overlayVideo.pause();
+    try { overlayVideo.currentTime = 0; } catch (error) { /* ignore */ }
+  }
+
+  function clearHeroTimer() {
+    if (heroTimer) {
+      clearTimeout(heroTimer);
+      heroTimer = null;
+    }
+  }
+
+  function scheduleHeroCycle() {
+    clearHeroTimer();
+    if (heroCyclePaused || !heroVideo || !heroWarning) return;
+    heroTimer = setTimeout(function () { startHeroIntercept(false); }, HERO_HOME_MS);
+  }
+
+  function startHeroIntercept(userGesture) {
+    if (!heroWarning || !heroVideo) return;
+    clearHeroTimer();
+    if (heroCyclePaused || (overlay && overlay.classList.contains("is-open"))) return;
+    if (userGesture) bumpMommed();
+    heroWarning.hidden = false;
+    if (heroStage) heroStage.classList.add("is-warning");
+    heroVideo.loop = false;
+    // Browsers only allow sound after a user gesture. A tap unlocks it; the
+    // automatic cycle starts muted until the visitor taps once.
+    if (userGesture && !prefersMuted()) {
+      try { localStorage.setItem(UNLOCK_KEY, "1"); } catch (error) { /* ignore */ }
+    }
+    var wantsSound = !prefersMuted() && (userGesture || soundUnlocked());
+    heroVideo.muted = !wantsSound;
+    updateMuteButton();
+    try { heroVideo.currentTime = 0; } catch (error) { /* ignore */ }
+    var attempt = heroVideo.play();
+    if (!attempt || typeof attempt.catch !== "function") return;
+    attempt.catch(function () {
+      if (heroVideo.muted) {
+        finishHeroIntercept();
+        return;
+      }
+      heroVideo.muted = true;
+      updateMuteButton();
+      var retry = heroVideo.play();
+      if (retry && typeof retry.catch === "function") {
+        retry.catch(function () { finishHeroIntercept(); });
+      }
+    });
+  }
+
+  function finishHeroIntercept() {
+    if (heroWarning) heroWarning.hidden = true;
+    if (heroStage) heroStage.classList.remove("is-warning");
+    if (!heroVideo) return;
+    try { heroVideo.currentTime = 0; } catch (error) { /* ignore */ }
+    updateMuteButton();
+    scheduleHeroCycle();
+  }
+
+  function resumeHeroVideo() {
+    if (!heroVideo || !heroWarning || heroWarning.hidden) {
+      scheduleHeroCycle();
+      return;
+    }
+    var attempt = heroVideo.play();
+    if (attempt && typeof attempt.catch === "function") {
+      attempt.catch(function () { scheduleHeroCycle(); });
+    }
+  }
 
   function openWarning(trigger) {
     if (!overlay) return;
@@ -231,12 +379,16 @@
     if (warningPanel) warningPanel.hidden = false;
     if (bypassPanel) bypassPanel.hidden = true;
     clearBypassTimer();
+    heroCyclePaused = true;
+    clearHeroTimer();
+    if (heroVideo) heroVideo.pause();
 
     lastFocus = document.activeElement;
     document.body.classList.add("is-locked");
     overlay.removeAttribute("inert");
     overlay.setAttribute("aria-hidden", "false");
     overlay.classList.add("is-open");
+    playOverlayVideo();
 
     requestAnimationFrame(function () {
       overlay.classList.add("is-impact");
@@ -264,6 +416,9 @@
     if (bypassPanel) bypassPanel.hidden = true;
     clearBypassTimer();
     document.removeEventListener("keydown", onOverlayKeydown);
+    pauseOverlayVideo();
+    heroCyclePaused = false;
+    resumeHeroVideo();
 
     if (lastFocus && typeof lastFocus.focus === "function") {
       lastFocus.focus({ preventScroll: true });
@@ -310,6 +465,7 @@
   var bypassButton = document.querySelector("[data-bypass]");
   if (bypassButton) {
     bypassButton.addEventListener("click", function () {
+      pauseOverlayVideo();
       if (warningPanel) warningPanel.hidden = true;
       if (bypassPanel) bypassPanel.hidden = false;
       startBypassTimer();
@@ -317,6 +473,43 @@
       if (back) back.focus({ preventScroll: true });
     });
   }
+
+  if (muteButton) {
+    muteButton.addEventListener("click", function () {
+      if (!heroVideo) return;
+      setMuted(!heroVideo.muted, true);
+    });
+  }
+  if (soundHint) {
+    soundHint.addEventListener("click", function () { setMuted(false, true); });
+  }
+  if (overlayMuteButton) {
+    overlayMuteButton.addEventListener("click", function () {
+      if (!overlayVideo) return;
+      setMuted(!overlayVideo.muted, true);
+    });
+  }
+  if (overlaySoundHint) {
+    overlaySoundHint.addEventListener("click", function () { setMuted(false, true); });
+  }
+  if (overlayVideo) {
+    overlayVideo.addEventListener("click", function () {
+      if (overlayVideo.muted) setMuted(false, true);
+    });
+  }
+  var heroIntercept = document.querySelector("[data-hero-intercept]");
+  if (heroIntercept) {
+    heroIntercept.addEventListener("click", function () { startHeroIntercept(true); });
+  }
+  if (heroVideo) {
+    heroVideo.muted = prefersMuted() || !soundUnlocked();
+    heroVideo.addEventListener("click", function () {
+      if (heroVideo.muted) setMuted(false, true);
+    });
+    heroVideo.addEventListener("ended", finishHeroIntercept);
+    updateMuteButton();
+  }
+  scheduleHeroCycle();
 
   function startBypassTimer() {
     clearBypassTimer();

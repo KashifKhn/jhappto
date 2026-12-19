@@ -1,20 +1,32 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset
   xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"
-  xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">
+  xmlns:image="http://www.google.com/schemas/sitemap-image/1.1"
+  xmlns:video="http://www.google.com/schemas/sitemap-video/1.1">
   <url>
     <loc>https://jhappto.kashifkhan.dev/</loc>
-    <lastmod>2026-12-07</lastmod>
-    <changefreq>monthly</changefreq>
+    <lastmod>2026-12-19</lastmod>
+    <changefreq>weekly</changefreq>
     <priority>1.0</priority>
     <image:image>
       <image:loc>https://jhappto.kashifkhan.dev/og-image.png</image:loc>
       <image:title>jhappto — Cook it yourself!</image:title>
+      <image:caption>jhappto is a free, offline Android app that interrupts food delivery apps with a full-screen reminder to cook.</image:caption>
     </image:image>
+    <video:video>
+      <video:thumbnail_loc>https://jhappto.kashifkhan.dev/media/jhapad-poster.jpg</video:thumbnail_loc>
+      <video:title>jhappto warning clip — Cook it yourself!</video:title>
+      <video:description>A cartoon hand slaps the phone and says “Chal nalle, khud bana le” — the warning clip jhappto shows when a guarded food delivery app opens.</video:description>
+      <video:content_loc>https://jhappto.kashifkhan.dev/media/jhapad.mp4</video:content_loc>
+      <video:duration>3</video:duration>
+      <video:family_friendly>yes</video:family_friendly>
+      <video:requires_subscription>no</video:requires_subscription>
+      <video:live>no</video:live>
+    </video:video>
   </url>
   <url>
     <loc>https://jhappto.kashifkhan.dev/privacy</loc>
-    <lastmod>2026-12-07</lastmod>
+    <lastmod>2026-12-19</lastmod>
     <changefreq>yearly</changefreq>
     <priority>0.4</priority>
   </url>

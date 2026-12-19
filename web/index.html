@@ -3,11 +3,12 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>jhappto — stop food delivery apps. Cook instead.</title>
-<meta name="description" content="jhappto is a free, offline Android app that interrupts food delivery apps with a full-screen reminder to cook. Two permissions. No account. No tracking.">
-<meta name="keywords" content="food delivery blocker, stop food delivery apps, cook at home app, self-control app Android, accessibility service app, offline habit app, jhappto">
+<title>jhappto — Stop Food Delivery Apps on Android. Cook Instead.</title>
+<meta name="description" content="jhappto is a free, offline Android app that interrupts food delivery apps with a funny full-screen reminder to cook. No account, no ads, no tracking.">
+<meta name="keywords" content="stop food delivery apps, block food delivery apps Android, food delivery blocker, self-control app Android, habit app Android, offline habit app, accessibility service app, Uber Eats blocker, DoorDash blocker, Swiggy blocker, Zomato blocker, Foodpanda blocker, jhappto">
 <meta name="author" content="KashifKhn">
 <meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large, max-video-preview:-1">
+<meta name="referrer" content="strict-origin-when-cross-origin">
 <meta name="application-name" content="jhappto">
 <meta name="apple-mobile-web-app-title" content="jhappto">
 <meta name="theme-color" content="#0B0B0B">
@@ -15,12 +16,14 @@
 <link rel="canonical" href="https://jhappto.kashifkhan.dev/">
 <link rel="alternate" hreflang="en" href="https://jhappto.kashifkhan.dev/">
 <link rel="alternate" hreflang="x-default" href="https://jhappto.kashifkhan.dev/">
+<link rel="author" href="https://github.com/KashifKhn">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <link rel="icon" type="image/png" sizes="192x192" href="/icon-192.png">
 <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
 <link rel="manifest" href="/site.webmanifest">
 <link rel="sitemap" type="application/xml" title="Sitemap" href="/sitemap.xml">
 <link rel="alternate" type="text/plain" href="/llms.txt" title="LLM site summary">
+<link rel="alternate" type="text/plain" href="/llms-full.txt" title="LLM full site content">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=Caveat:wght@500;600;700&family=IBM+Plex+Mono:wght@400;500;600&family=Instrument+Sans:ital,wght@0,400;0,500;0,600;0,700;1,400&display=swap" rel="stylesheet">
@@ -29,7 +32,7 @@
 
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="jhappto">
-<meta property="og:title" content="jhappto — stop food delivery apps. Cook instead.">
+<meta property="og:title" content="jhappto — Stop Food Delivery Apps on Android. Cook Instead.">
 <meta property="og:description" content="A free, offline Android app that intercepts delivery apps with a full-screen reality check. You choose the apps. One tap dismisses. Nothing leaves your phone.">
 <meta property="og:url" content="https://jhappto.kashifkhan.dev/">
 <meta property="og:locale" content="en_US">
@@ -39,7 +42,7 @@
 <meta property="og:image:height" content="630">
 <meta property="og:image:alt" content="jhappto — Cook it yourself! Android, offline, mom-approved.">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="jhappto — stop food delivery apps. Cook instead.">
+<meta name="twitter:title" content="jhappto — Stop Food Delivery Apps on Android. Cook Instead.">
 <meta name="twitter:description" content="A free, offline Android app that intercepts delivery apps with a full-screen reality check. Cook it yourself.">
 <meta name="twitter:image" content="https://jhappto.kashifkhan.dev/og-image.png">
 <meta name="twitter:image:alt" content="jhappto — Cook it yourself! Android, offline, mom-approved.">
@@ -53,22 +56,40 @@
       "@id": "https://jhappto.kashifkhan.dev/#website",
       "url": "https://jhappto.kashifkhan.dev/",
       "name": "jhappto",
+      "alternateName": "jhappto Food Guard",
       "description": "A free, offline Android app that interrupts food delivery apps with a full-screen reminder to cook.",
       "inLanguage": "en",
-      "publisher": { "@id": "https://jhappto.kashifkhan.dev/#organization" }
+      "publisher": { "@id": "https://jhappto.kashifkhan.dev/#organization" },
+      "copyrightHolder": { "@id": "https://jhappto.kashifkhan.dev/#organization" },
+      "copyrightYear": 2026
     },
     {
       "@type": "Organization",
       "@id": "https://jhappto.kashifkhan.dev/#organization",
       "name": "jhappto",
       "url": "https://jhappto.kashifkhan.dev/",
+      "description": "Open-source Android self-control app that interrupts food delivery apps with a full-screen reminder to cook.",
       "sameAs": [ "https://github.com/KashifKhn/jhappto" ],
+      "contactPoint": {
+        "@type": "ContactPoint",
+        "url": "https://github.com/KashifKhn/jhappto/issues",
+        "contactType": "customer support"
+      },
       "logo": {
         "@type": "ImageObject",
+        "@id": "https://jhappto.kashifkhan.dev/#logo",
         "url": "https://jhappto.kashifkhan.dev/icon-512.png",
         "width": 512,
-        "height": 512
+        "height": 512,
+        "caption": "jhappto app icon"
       }
+    },
+    {
+      "@type": "Person",
+      "@id": "https://jhappto.kashifkhan.dev/#author",
+      "name": "KashifKhn",
+      "url": "https://github.com/KashifKhn",
+      "sameAs": [ "https://github.com/KashifKhn" ]
     },
     {
       "@type": "MobileApplication",
@@ -80,30 +101,94 @@
       "downloadUrl": "https://github.com/KashifKhn/jhappto/releases",
       "installUrl": "https://github.com/KashifKhn/jhappto/releases",
       "operatingSystem": "Android 7.0+",
+      "softwareRequirements": "Android 7.0 (API level 24) or later",
       "applicationCategory": "HealthApplication",
       "applicationSubCategory": "Habit and self-control",
       "softwareVersion": "1.0.0",
+      "datePublished": "2026-12-06",
+      "dateModified": "2026-12-19",
       "isAccessibleForFree": true,
+      "inLanguage": "en",
       "offers": {
         "@type": "Offer",
         "price": "0",
         "priceCurrency": "USD",
-        "availability": "https://schema.org/InStock"
+        "availability": "https://schema.org/InStock",
+        "url": "https://github.com/KashifKhn/jhappto/releases"
       },
       "privacyPolicy": "https://jhappto.kashifkhan.dev/privacy",
+      "author": { "@id": "https://jhappto.kashifkhan.dev/#author" },
       "publisher": { "@id": "https://jhappto.kashifkhan.dev/#organization" },
       "sameAs": [ "https://github.com/KashifKhn/jhappto" ],
+      "permissions": "Accessibility (foreground package name only), Display over other apps, optional notifications and boot-completed receiver",
       "featureList": [
-        "Intercepts selected food delivery apps on Android",
+        "Interrupts selected food delivery and fast-food apps on Android",
         "Full-screen warning with video, sound, and haptic feedback",
+        "57 built-in package entries plus manual package entry with custom labels",
         "Configurable 5, 15, 30, or 60 minute bypass cooldown",
-        "Offline operation with no account and no internet permission",
+        "Offline operation with no account, no ads, and no internet permission",
         "Local streaks, 28-day heatmap, and currency-aware savings estimate",
         "Optional daily local notification",
-        "Manual package entry with custom display labels"
+        "Open source on GitHub"
       ],
       "screenshot": "https://jhappto.kashifkhan.dev/og-image.png",
       "image": "https://jhappto.kashifkhan.dev/og-image.png"
+    },
+    {
+      "@type": "ItemList",
+      "@id": "https://jhappto.kashifkhan.dev/#supported-apps",
+      "name": "Food delivery and fast-food apps supported by jhappto",
+      "description": "jhappto ships with 57 built-in Android package entries across global and regional delivery platforms and fast-food chains. Any other app can be added by package name.",
+      "numberOfItems": 46,
+      "itemListOrder": "https://schema.org/ItemListUnordered",
+      "itemListElement": [
+        { "@type": "ListItem", "position": 1, "name": "Uber Eats" },
+        { "@type": "ListItem", "position": 2, "name": "DoorDash" },
+        { "@type": "ListItem", "position": 3, "name": "Grubhub" },
+        { "@type": "ListItem", "position": 4, "name": "Caviar" },
+        { "@type": "ListItem", "position": 5, "name": "Instacart" },
+        { "@type": "ListItem", "position": 6, "name": "Just Eat" },
+        { "@type": "ListItem", "position": 7, "name": "Takeaway.com" },
+        { "@type": "ListItem", "position": 8, "name": "Deliveroo" },
+        { "@type": "ListItem", "position": 9, "name": "Foodpanda" },
+        { "@type": "ListItem", "position": 10, "name": "Talabat" },
+        { "@type": "ListItem", "position": 11, "name": "Careem" },
+        { "@type": "ListItem", "position": 12, "name": "noon" },
+        { "@type": "ListItem", "position": 13, "name": "Glovo" },
+        { "@type": "ListItem", "position": 14, "name": "Wolt" },
+        { "@type": "ListItem", "position": 15, "name": "Getir" },
+        { "@type": "ListItem", "position": 16, "name": "Swiggy" },
+        { "@type": "ListItem", "position": 17, "name": "Zomato" },
+        { "@type": "ListItem", "position": 18, "name": "Blinkit (Grofers)" },
+        { "@type": "ListItem", "position": 19, "name": "BigBasket" },
+        { "@type": "ListItem", "position": 20, "name": "Zepto" },
+        { "@type": "ListItem", "position": 21, "name": "Bykea" },
+        { "@type": "ListItem", "position": 22, "name": "Grab" },
+        { "@type": "ListItem", "position": 23, "name": "Gojek" },
+        { "@type": "ListItem", "position": 24, "name": "Shopee" },
+        { "@type": "ListItem", "position": 25, "name": "iFood" },
+        { "@type": "ListItem", "position": 26, "name": "Rappi" },
+        { "@type": "ListItem", "position": 27, "name": "PedidosYa" },
+        { "@type": "ListItem", "position": 28, "name": "Meituan" },
+        { "@type": "ListItem", "position": 29, "name": "Baemin" },
+        { "@type": "ListItem", "position": 30, "name": "Yogiyo" },
+        { "@type": "ListItem", "position": 31, "name": "Coupang" },
+        { "@type": "ListItem", "position": 32, "name": "McDonald's" },
+        { "@type": "ListItem", "position": 33, "name": "KFC" },
+        { "@type": "ListItem", "position": 34, "name": "Burger King" },
+        { "@type": "ListItem", "position": 35, "name": "Subway" },
+        { "@type": "ListItem", "position": 36, "name": "Domino's" },
+        { "@type": "ListItem", "position": 37, "name": "Pizza Hut" },
+        { "@type": "ListItem", "position": 38, "name": "Papa Johns" },
+        { "@type": "ListItem", "position": 39, "name": "Little Caesars" },
+        { "@type": "ListItem", "position": 40, "name": "Taco Bell" },
+        { "@type": "ListItem", "position": 41, "name": "Chipotle" },
+        { "@type": "ListItem", "position": 42, "name": "Wendy's" },
+        { "@type": "ListItem", "position": 43, "name": "Dunkin'" },
+        { "@type": "ListItem", "position": 44, "name": "Starbucks" },
+        { "@type": "ListItem", "position": 45, "name": "Shake Shack" },
+        { "@type": "ListItem", "position": 46, "name": "Tim Hortons" }
+      ]
     },
     {
       "@type": "FAQPage",
@@ -111,50 +196,34 @@
       "mainEntity": [
         {
           "@type": "Question",
-          "name": "Can I uninstall jhappto when I am hungry?",
+          "name": "Can I just uninstall it when I’m hungry?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Yes. jhappto is a commitment device, not a prison. Home and Recents always work, and you can uninstall it at any time. The friction is the point, not force."
+            "text": "Yes. jhappto is a commitment device, not a prison. Home and Recents always work, and nothing stops you removing it. If you’re determined enough to uninstall an app to order food, you’ve at least made an actual decision."
           }
         },
         {
           "@type": "Question",
-          "name": "Does jhappto work without internet?",
+          "name": "Is jhappto free?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Yes. Detection, the warning screen, the cooldown, streaks, and the savings estimate all run on-device. The app requests no internet permission."
+            "text": "Yes. jhappto is free, with no account, ads, subscription, or in-app purchases. Download the signed APK from GitHub Releases."
           }
         },
         {
           "@type": "Question",
-          "name": "Why does jhappto need Accessibility?",
+          "name": "Does it work without internet?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Android exposes the foreground app package name through the Accessibility API. jhappto reads only the package name. Window-content retrieval is disabled, so it cannot read your screen, messages, passwords, or notifications."
+            "text": "Entirely. Detection, the warning screen, the cooldown, streaks, and the savings figure all run on-device. The app requests no internet permission whatsoever."
           }
         },
         {
           "@type": "Question",
-          "name": "Is there an iOS version?",
+          "name": "Why does it need Accessibility? That sounds invasive.",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "No. iOS does not expose foreground-app detection to third-party apps, so jhappto is Android-only by design."
-          }
-        },
-        {
-          "@type": "Question",
-          "name": "What if my delivery app is not in the list?",
-          "acceptedAnswer": {
-            "@type": "Answer",
-            "text": "Add its Android package name directly in Guarded apps, and optionally give it a display label. No app update is required."
-          }
-        },
-        {
-          "@type": "Question",
-          "name": "Where can I download jhappto?",
-          "acceptedAnswer": {
-            "@type": "Answer",
-            "text": "Download the signed Android APK from the jhappto GitHub releases page. The project is open source at github.com/KashifKhn/jhappto."
+            "text": "It’s the only API Android offers for knowing which app moved to the foreground. jhappto reads the package name and nothing else — window-content retrieval is switched off in its config, so screen reading is impossible by construction."
           }
         },
         {
@@ -162,35 +231,112 @@
           "name": "Does jhappto collect data?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "No. jhappto has no account, no server, no analytics, and no internet permission. Settings and stats stay in private on-device storage."
+            "text": "No. The Android app has no account, no server, no analytics, and no internet permission. Settings and stats stay in private on-device storage and are removed when you uninstall."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Which delivery apps does jhappto support?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "jhappto ships with 57 package entries covering delivery platforms and fast-food apps across the US, UK, Europe, South Asia, Southeast Asia, the Middle East, Latin America, and East Asia — including Uber Eats, DoorDash, Swiggy, Zomato, Foodpanda, Deliveroo, Glovo, Wolt, Talabat, and Grab. If yours is missing, add its Android package name manually."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Does jhappto block delivery apps completely?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "No. It interrupts the launch with a full-screen warning and two choices: go home and cook, or start a 5, 15, 30, or 60 minute bypass. It is friction, not a lockout — Home and Recents always work."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Will Mom judge me?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "She already does. The app just makes it audible."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Is there an iOS version?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "No, and there can’t be. iOS doesn’t expose foreground-app detection to third-party apps. This is Android-only by design, not by preference."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "What if my delivery app isn’t in the list?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Add its Android package name directly in Guarded apps — no update required. You can give it a friendly label too, so the warning still sounds personal."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Which Android versions are supported?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "jhappto supports Android 7.0 (API level 24) and newer."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Where do I get it?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "From the GitHub releases page. It is a signed Android APK, side-loaded while distribution is handled through GitHub. Mom is patient. Mom is not that patient."
           }
         }
       ]
     },
     {
       "@type": "HowTo",
-      "@id": "https://jhappto.kashifkhan.dev/#howto",
-      "name": "How jhappto interrupts a food delivery app",
-      "description": "Install jhappto, choose the delivery apps to guard, and let the app create one deliberate moment before you order.",
+      "@id": "https://jhappto.kashifkhan.dev/#setup",
+      "name": "How to stop food delivery apps on Android with jhappto",
+      "description": "Install jhappto, grant its two permissions, choose the delivery apps to guard, and let it interrupt the next launch.",
       "totalTime": "PT10M",
+      "estimatedCost": {
+        "@type": "MonetaryAmount",
+        "currency": "USD",
+        "value": "0"
+      },
+      "tool": [
+        {
+          "@type": "HowToTool",
+          "name": "Android phone running Android 7.0 or newer"
+        }
+      ],
       "step": [
         {
           "@type": "HowToStep",
           "position": 1,
-          "name": "Choose your delivery apps",
-          "text": "Install jhappto, accept the in-app disclosure, and enable Accessibility plus Display over other apps."
+          "name": "Download and install jhappto",
+          "text": "Download the signed Android APK from the jhappto GitHub releases page and install it on an Android 7.0+ device.",
+          "url": "https://jhappto.kashifkhan.dev/#setup"
         },
         {
           "@type": "HowToStep",
           "position": 2,
-          "name": "Open a guarded app",
-          "text": "When you open a selected food delivery app, jhappto detects the foreground package name and opens a full-screen warning."
+          "name": "Grant Accessibility and Display over other apps",
+          "text": "Accept the in-app disclosure, enable Accessibility for jhappto Food Guard, and allow Display over other apps so the warning can appear on top of the delivery app.",
+          "url": "https://jhappto.kashifkhan.dev/#setup"
         },
         {
           "@type": "HowToStep",
           "position": 3,
-          "name": "Cook or take a bypass",
-          "text": "Tap Okay, I will cook to go home, or start a configurable bypass cooldown."
+          "name": "Choose the delivery apps to guard",
+          "text": "Open Guarded apps and toggle on the delivery or fast-food apps you want to interrupt. Choose from 57 built-in package entries or add any Android package name manually.",
+          "url": "https://jhappto.kashifkhan.dev/#setup"
+        },
+        {
+          "@type": "HowToStep",
+          "position": 4,
+          "name": "Open a guarded app and decide",
+          "text": "When a guarded app opens, jhappto shows the warning. Tap Okay, I’ll cook to go home, or start a 5, 15, 30, or 60 minute bypass.",
+          "url": "https://jhappto.kashifkhan.dev/#setup"
         }
       ]
     },
@@ -198,9 +344,15 @@
       "@type": "WebPage",
       "@id": "https://jhappto.kashifkhan.dev/#webpage",
       "url": "https://jhappto.kashifkhan.dev/",
-      "name": "jhappto — stop food delivery apps. Cook instead.",
+      "name": "jhappto — Stop Food Delivery Apps on Android. Cook Instead.",
+      "description": "jhappto is a free, offline Android app that interrupts food delivery apps with a funny full-screen reminder to cook. No account, no ads, no tracking.",
       "isPartOf": { "@id": "https://jhappto.kashifkhan.dev/#website" },
       "about": { "@id": "https://jhappto.kashifkhan.dev/#app" },
+      "mainEntity": { "@id": "https://jhappto.kashifkhan.dev/#app" },
+      "mentions": { "@id": "https://jhappto.kashifkhan.dev/#supported-apps" },
+      "author": { "@id": "https://jhappto.kashifkhan.dev/#author" },
+      "publisher": { "@id": "https://jhappto.kashifkhan.dev/#organization" },
+      "keywords": "jhappto, stop food delivery apps, block food delivery apps Android, food delivery blocker, self-control app Android, offline habit app",
       "primaryImageOfPage": {
         "@type": "ImageObject",
         "url": "https://jhappto.kashifkhan.dev/og-image.png",
@@ -208,16 +360,33 @@
         "height": 630
       },
       "datePublished": "2026-12-06",
-      "dateModified": "2026-12-07",
+      "dateModified": "2026-12-19",
       "inLanguage": "en",
+      "breadcrumb": { "@id": "https://jhappto.kashifkhan.dev/#breadcrumb" },
       "speakable": {
         "@type": "SpeakableSpecification",
         "cssSelector": [ ".answer-lede", ".facts" ]
       }
+    },
+    {
+      "@type": "BreadcrumbList",
+      "@id": "https://jhappto.kashifkhan.dev/#breadcrumb",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Home",
+          "item": "https://jhappto.kashifkhan.dev/"
+        }
+      ]
     }
   ]
 }
 </script>
+<script>
+  window.va = window.va || function () { (window.vaq = window.vaq || []).push(arguments); };
+</script>
+<script defer src="/_vercel/insights/script.js"></script>
 </head>
 <body>
 
@@ -233,9 +402,10 @@
       jhappto
     </a>
     <nav class="nav-links" aria-label="Main">
-      <a href="#how">The bit</a>
-      <a href="#roast">Talk to Mom</a>
-      <a href="#calc">The damage</a>
+      <a href="#how">How it works</a>
+      <a href="#setup">Setup</a>
+      <a href="#apps">Supported apps</a>
+      <a href="#calc">Savings</a>
       <a href="#faq">FAQ</a>
     </nav>
     <a class="nav-cta" href="https://github.com/KashifKhn/jhappto/releases">GitHub</a>
@@ -250,8 +420,9 @@
       <p class="eyebrow"><span class="dot"></span> Android · offline · mom-approved</p>
       <h1>Your thumb<br>reaches for<br><span class="strike">takeaway</span><br><em>Mom reaches back.</em></h1>
       <p class="lede">
-        jhappto waits until you open a delivery app, then takes over the screen
-        with a slap, a sound, and a question you have to answer.
+        jhappto is an Android app that waits until you open a food delivery app,
+        then takes over the screen with a slap, a sound, and a question you have
+        to answer.
       </p>
       <div class="cta-row">
         <button class="btn btn-primary" type="button" data-open-warning>Try to order <span aria-hidden="true">→</span></button>
@@ -265,29 +436,98 @@
     </div>
 
     <div class="hero-stage">
-      <div class="phone" aria-label="A phone home screen. The red delivery app is the trap.">
+      <div class="phone" aria-label="A phone home screen. Tap the red delivery app to trigger the warning.">
         <div class="phone-screen">
           <div class="statusbar">
             <span>9:41</span>
-            <span class="status-icons" aria-hidden="true"><i></i><i></i><i></i></span>
+            <span class="status-icons" aria-hidden="true">
+              <svg class="status-signal" viewBox="0 0 16 12" width="14" height="11" fill="currentColor"><rect x="0" y="8" width="2.5" height="4" rx="1"/><rect x="4.5" y="5.5" width="2.5" height="6.5" rx="1"/><rect x="9" y="3" width="2.5" height="9" rx="1"/><rect x="13" y="0" width="2.5" height="12" rx="1"/></svg>
+              <svg class="status-wifi" viewBox="0 0 16 12" width="14" height="11" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><path d="M1.5 4.5a9 9 0 0 1 13 0"/><path d="M4 7a5.5 5.5 0 0 1 8 0"/><circle cx="8" cy="10" r="1.1" fill="currentColor" stroke="none"/></svg>
+              <svg class="status-battery" viewBox="0 0 24 12" width="20" height="11" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="1" y="1.5" width="19" height="9" rx="2.5"/><rect x="3" y="3.5" width="13" height="5" rx="1.2" fill="currentColor" stroke="none"/><path d="M22 4.5v3" stroke-linecap="round"/></svg>
+            </span>
           </div>
-          <div class="apps" aria-hidden="true">
-            <span class="app-tile" data-emoji="🍔"></span>
-            <span class="app-tile" data-emoji="🍕"></span>
-            <span class="app-tile" data-emoji="🍣"></span>
-            <span class="app-tile" data-emoji="🍩"></span>
-            <button class="app-tile app-tile--target" type="button" data-open-warning data-app="Delivery App" aria-label="Open a delivery app and trigger the warning">
-              <span class="app-emoji">🛵</span>
-              <span class="app-ring" aria-hidden="true"></span>
-            </button>
-            <span class="app-tile" data-emoji="🥡"></span>
-            <span class="app-tile" data-emoji="🍜"></span>
-            <span class="app-tile" data-emoji="🧋"></span>
-            <span class="app-tile" data-emoji="🍗"></span>
+          <div class="apps">
+            <div class="app">
+              <span class="app-tile" data-emoji="🍔"></span>
+              <span class="app-label">Food</span>
+            </div>
+            <div class="app">
+              <span class="app-tile" data-emoji="🍕"></span>
+              <span class="app-label">Pizza</span>
+            </div>
+            <div class="app">
+              <span class="app-tile" data-emoji="🍣"></span>
+              <span class="app-label">Sushi</span>
+            </div>
+            <div class="app">
+              <span class="app-tile" data-emoji="🍩"></span>
+              <span class="app-label">Treats</span>
+            </div>
+            <div class="app">
+              <button class="app-tile app-tile--target" type="button" data-hero-intercept aria-label="Open the delivery app and show the warning">
+                <span class="app-emoji">🛵</span>
+                <span class="app-ring" aria-hidden="true"></span>
+              </button>
+              <span class="app-label app-label--target">Delivery</span>
+            </div>
+            <div class="app">
+              <span class="app-tile" data-emoji="🥡"></span>
+              <span class="app-label">Takeaway</span>
+            </div>
+            <div class="app">
+              <span class="app-tile" data-emoji="🍜"></span>
+              <span class="app-label">Noodles</span>
+            </div>
+            <div class="app">
+              <span class="app-tile" data-emoji="🧋"></span>
+              <span class="app-label">Boba</span>
+            </div>
+            <div class="app">
+              <span class="app-tile" data-emoji="🍗"></span>
+              <span class="app-label">Chicken</span>
+            </div>
           </div>
           <p class="phone-caption">Tap the red one.<br>We dare you.</p>
+
+          <div class="hero-warning" id="hero-warning" hidden>
+            <video class="hero-video" id="hero-warning-video" muted playsinline preload="metadata" poster="media/jhapad-poster.jpg" aria-label="Cartoon hand slaps a phone and says: Chal nalle, khud bana le">
+              <source src="media/jhapad.mp4" type="video/mp4">
+            </video>
+            <div class="hero-video-scrim" aria-hidden="true"></div>
+
+            <div class="statusbar">
+              <span>9:41</span>
+              <span class="status-icons" aria-hidden="true">
+                <svg class="status-signal" viewBox="0 0 16 12" width="14" height="11" fill="currentColor"><rect x="0" y="8" width="2.5" height="4" rx="1"/><rect x="4.5" y="5.5" width="2.5" height="6.5" rx="1"/><rect x="9" y="3" width="2.5" height="9" rx="1"/><rect x="13" y="0" width="2.5" height="12" rx="1"/></svg>
+                <svg class="status-wifi" viewBox="0 0 16 12" width="14" height="11" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><path d="M1.5 4.5a9 9 0 0 1 13 0"/><path d="M4 7a5.5 5.5 0 0 1 8 0"/><circle cx="8" cy="10" r="1.1" fill="currentColor" stroke="none"/></svg>
+                <svg class="status-battery" viewBox="0 0 24 12" width="20" height="11" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="1" y="1.5" width="19" height="9" rx="2.5"/><rect x="3" y="3.5" width="13" height="5" rx="1.2" fill="currentColor" stroke="none"/><path d="M22 4.5v3" stroke-linecap="round"/></svg>
+              </span>
+            </div>
+
+            <button class="mute-toggle is-muted" type="button" data-mute-toggle aria-label="Unmute warning sound" aria-pressed="true" title="Unmute warning sound">
+              <svg class="mute-on" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M11 5 6 9H2v6h4l5 4V5Z"/>
+                <path d="M15.54 8.46a5 5 0 0 1 0 7.07"/>
+                <path d="M19.07 4.93a10 10 0 0 1 0 14.14"/>
+              </svg>
+              <svg class="mute-off" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M11 5 6 9H2v6h4l5 4V5Z"/>
+                <path d="m22 9-6 6"/>
+                <path d="m16 9 6 6"/>
+              </svg>
+            </button>
+            <button class="sound-hint" type="button" data-sound-hint hidden>Tap for sound</button>
+
+            <div class="hero-video-copy">
+              <p class="hero-video-title">Cook it<br>yourself!</p>
+              <p class="hero-video-sub">The actual warning clip.</p>
+            </div>
+            </div>
+          </div>
+          <span class="phone-glare" aria-hidden="true"></span>
+          <span class="phone-island" aria-hidden="true"></span>
+          <span class="phone-home-bar" aria-hidden="true"></span>
         </div>
-      </div>
 
       <div class="sticky-note" aria-hidden="true">
         “I’m not angry.<br>I’m just calculating.”
@@ -327,13 +567,18 @@
         choose the apps. One tap dismisses. Nothing leaves your phone.
       </p>
       <p class="answer-body">
-        It is built for people who want friction between the impulse and the
-        order — not a diet plan, not a blocklist, and not a subscription. The
-        warning plays a sound and a short clip, then offers two honest choices:
-        cook something or start a deliberate bypass cooldown.
+        It is a food delivery blocker built for people who want friction between
+        the impulse and the order — not a diet plan, not a subscription, and not
+        a lockout. The warning plays a sound and a short clip, then offers two
+        honest choices: cook something or start a deliberate bypass cooldown.
+      </p>
+      <p class="answer-meta">
+        By <a href="https://github.com/KashifKhn" rel="author">KashifKhn</a>
+        · Updated <time datetime="2026-12-19">19 December 2026</time>
       </p>
       <p class="answer-links">
         <a href="#how">See how it works</a>
+        <a href="#setup">Setup in four steps</a>
         <a href="https://github.com/KashifKhn/jhappto/releases">Download the APK</a>
       </p>
     </div>
@@ -353,7 +598,7 @@
 <section class="section" id="how">
   <div class="wrap">
     <div class="section-head reveal">
-      <p class="eyebrow">The bit</p>
+      <p class="eyebrow">How it works</p>
       <h2 class="h2">Willpower is unreliable.<br>A well-timed interruption isn’t.</h2>
       <p class="section-lede">
         You don’t decide to spend money on delivery. You drift into it — bored,
@@ -377,6 +622,42 @@
         <span class="step-n">03</span>
         <h3>You answer honestly</h3>
         <p>Cook something, or take the 15-minute walk of shame. Both are logged.</p>
+      </li>
+    </ol>
+  </div>
+</section>
+
+<section class="section" id="setup" aria-labelledby="setup-title">
+  <div class="wrap">
+    <div class="section-head reveal">
+      <p class="eyebrow">Setup</p>
+      <h2 class="h2" id="setup-title">How to stop food delivery apps on Android</h2>
+      <p class="section-lede">
+        Four steps, about ten minutes, two permissions. jhappto is free, offline,
+        and works on Android 7.0 and newer.
+      </p>
+    </div>
+
+    <ol class="steps steps--four">
+      <li class="step reveal">
+        <span class="step-n">01</span>
+        <h3>Download and install jhappto</h3>
+        <p>Get the signed Android APK from <a href="https://github.com/KashifKhn/jhappto/releases">GitHub Releases</a> and install it on Android 7.0+.</p>
+      </li>
+      <li class="step reveal">
+        <span class="step-n">02</span>
+        <h3>Grant the two permissions</h3>
+        <p>Accept the in-app disclosure, enable Accessibility for jhappto Food Guard, and allow Display over other apps.</p>
+      </li>
+      <li class="step reveal">
+        <span class="step-n">03</span>
+        <h3>Choose apps to guard</h3>
+        <p>In Guarded apps, toggle on the delivery or fast-food apps you want interrupted — or add any package name manually.</p>
+      </li>
+      <li class="step reveal">
+        <span class="step-n">04</span>
+        <h3>Open the app and decide</h3>
+        <p>When a guarded app launches, jhappto shows the warning. Tap Okay, I’ll cook to go home, or start a 5, 15, 30, or 60 minute bypass.</p>
       </li>
     </ol>
   </div>
@@ -484,11 +765,13 @@
 <section class="section section-alt" id="apps">
   <div class="wrap">
     <div class="section-head reveal">
-      <p class="eyebrow">The usual suspects</p>
-      <h2 class="h2">57 verified targets.<br>One very determined mom.</h2>
+      <p class="eyebrow">Supported apps</p>
+      <h2 class="h2">57 built-in package entries.<br>One very determined mom.</h2>
       <p class="section-lede">
-        From delivery platforms to fast-food chains — every app is opt-in. If
-        yours is missing, add its package name manually.
+        Food delivery platforms, regional apps, and fast-food chains across the
+        US, UK, Europe, South Asia, Southeast Asia, the Middle East, Latin
+        America, and East Asia. Every app is opt-in. If yours is missing, add
+        its Android package name manually.
       </p>
     </div>
   </div>
@@ -498,6 +781,83 @@
       <span>Delivery apps</span><span>Uber Eats</span><span>DoorDash</span><span>Swiggy</span><span>Zomato</span><span>Talabat</span><span>Deliveroo</span><span>Glovo</span><span>Wolt</span><span>Grab</span><span>Gojek</span><span>Rappi</span><span>Meituan</span><span>Baemin</span><span>Careem</span><span>Grubhub</span>
       <span>Delivery apps</span><span>Uber Eats</span><span>DoorDash</span><span>Swiggy</span><span>Zomato</span><span>Talabat</span><span>Deliveroo</span><span>Glovo</span><span>Wolt</span><span>Grab</span><span>Gojek</span><span>Rappi</span><span>Meituan</span><span>Baemin</span><span>Careem</span><span>Grubhub</span>
     </div>
+  </div>
+
+  <div class="wrap">
+    <div class="app-groups">
+      <article class="app-group reveal">
+        <h3>Delivery platforms</h3>
+        <ul>
+          <li>Uber Eats</li>
+          <li>DoorDash</li>
+          <li>Grubhub</li>
+          <li>Caviar</li>
+          <li>Just Eat</li>
+          <li>Takeaway.com</li>
+          <li>Deliveroo</li>
+          <li>Foodpanda</li>
+          <li>Talabat</li>
+          <li>Careem</li>
+          <li>Glovo</li>
+          <li>Wolt</li>
+          <li>Getir</li>
+          <li>Swiggy</li>
+          <li>Zomato</li>
+          <li>Bykea</li>
+          <li>Grab</li>
+          <li>Gojek</li>
+          <li>iFood</li>
+          <li>Rappi</li>
+          <li>PedidosYa</li>
+          <li>Meituan</li>
+          <li>Baemin</li>
+          <li>Yogiyo</li>
+        </ul>
+      </article>
+
+      <article class="app-group reveal">
+        <h3>Grocery &amp; quick commerce</h3>
+        <ul>
+          <li>Instacart</li>
+          <li>Blinkit (Grofers)</li>
+          <li>BigBasket</li>
+          <li>Zepto</li>
+          <li>Shopee</li>
+          <li>Coupang</li>
+          <li>noon</li>
+        </ul>
+      </article>
+
+      <article class="app-group reveal">
+        <h3>Fast food &amp; coffee</h3>
+        <ul>
+          <li>McDonald’s</li>
+          <li>KFC</li>
+          <li>Burger King</li>
+          <li>Subway</li>
+          <li>Domino’s</li>
+          <li>Pizza Hut</li>
+          <li>Papa Johns</li>
+          <li>Little Caesars</li>
+          <li>Taco Bell</li>
+          <li>Chipotle</li>
+          <li>Wendy’s</li>
+          <li>Dunkin’</li>
+          <li>Starbucks</li>
+          <li>Shake Shack</li>
+          <li>Tim Hortons</li>
+        </ul>
+      </article>
+    </div>
+
+    <p class="app-note">
+      The 57 built-in package entries include regional variants for apps like
+      KFC, Domino’s, Just Eat, McDonald’s, and Shopee. Need another? Add its
+      Android package name directly in Guarded apps.
+      <a href="https://github.com/KashifKhn/jhappto/blob/main/android/app/src/main/AndroidManifest.xml">See the package list on GitHub</a>.
+      jhappto is independent and not affiliated with any of these brands; all
+      trademarks belong to their respective owners.
+    </p>
   </div>
 </section>
 
@@ -538,46 +898,66 @@
   <div class="wrap wrap-narrow">
     <div class="section-head reveal">
       <p class="eyebrow">Questions you’re about to ask</p>
-      <h2 class="h2">Go on. Ask.</h2>
+      <h2 class="h2">Frequently asked questions</h2>
     </div>
 
     <details class="reveal">
-      <summary>Can I just uninstall it when I’m hungry?</summary>
+      <summary><h3>Can I just uninstall it when I’m hungry?</h3></summary>
       <p>Yes. jhappto is a commitment device, not a prison. Home and Recents always work, and nothing stops you removing it. If you’re determined enough to uninstall an app to order food, you’ve at least made an actual decision.</p>
     </details>
 
     <details class="reveal">
-      <summary>Does it work without internet?</summary>
+      <summary><h3>Is jhappto free?</h3></summary>
+      <p>Yes. jhappto is free, with no account, ads, subscription, or in-app purchases. Download the signed APK from GitHub Releases.</p>
+    </details>
+
+    <details class="reveal">
+      <summary><h3>Does it work without internet?</h3></summary>
       <p>Entirely. Detection, the warning screen, the cooldown, streaks, and the savings figure all run on-device. The app requests no internet permission whatsoever.</p>
     </details>
 
     <details class="reveal">
-      <summary>Why does it need Accessibility? That sounds invasive.</summary>
+      <summary><h3>Why does it need Accessibility? That sounds invasive.</h3></summary>
       <p>It’s the only API Android offers for knowing which app moved to the foreground. jhappto reads the package name and nothing else — window-content retrieval is switched off in its config, so screen reading is impossible by construction.</p>
     </details>
 
     <details class="reveal">
-      <summary>Does jhappto collect data?</summary>
-      <p>No. There is no account, no server, no analytics, and no internet permission. Settings and stats stay in private on-device storage and are removed when you uninstall.</p>
+      <summary><h3>Does jhappto collect data?</h3></summary>
+      <p>No. The Android app has no account, no server, no analytics, and no internet permission. Settings and stats stay in private on-device storage and are removed when you uninstall.</p>
     </details>
 
     <details class="reveal">
-      <summary>Will Mom judge me?</summary>
+      <summary><h3>Which delivery apps does jhappto support?</h3></summary>
+      <p>jhappto ships with 57 package entries covering delivery platforms and fast-food apps across the US, UK, Europe, South Asia, Southeast Asia, the Middle East, Latin America, and East Asia — including Uber Eats, DoorDash, Swiggy, Zomato, Foodpanda, Deliveroo, Glovo, Wolt, Talabat, and Grab. If yours is missing, add its Android package name manually.</p>
+    </details>
+
+    <details class="reveal">
+      <summary><h3>Does jhappto block delivery apps completely?</h3></summary>
+      <p>No. It interrupts the launch with a full-screen warning and two choices: go home and cook, or start a 5, 15, 30, or 60 minute bypass. It is friction, not a lockout — Home and Recents always work.</p>
+    </details>
+
+    <details class="reveal">
+      <summary><h3>Will Mom judge me?</h3></summary>
       <p>She already does. The app just makes it audible.</p>
     </details>
 
     <details class="reveal">
-      <summary>Is there an iOS version?</summary>
+      <summary><h3>Is there an iOS version?</h3></summary>
       <p>No, and there can’t be. iOS doesn’t expose foreground-app detection to third-party apps. This is Android-only by design, not by preference.</p>
     </details>
 
     <details class="reveal">
-      <summary>What if my delivery app isn’t in the list?</summary>
+      <summary><h3>What if my delivery app isn’t in the list?</h3></summary>
       <p>Add its Android package name directly in Guarded apps — no update required. You can give it a friendly label too, so the warning still sounds personal.</p>
     </details>
 
     <details class="reveal">
-      <summary>Where do I get it?</summary>
+      <summary><h3>Which Android versions are supported?</h3></summary>
+      <p>jhappto supports Android 7.0 (API level 24) and newer.</p>
+    </details>
+
+    <details class="reveal">
+      <summary><h3>Where do I get it?</h3></summary>
       <p>From the GitHub releases page. It is a signed Android APK, side-loaded while distribution is handled through GitHub. Mom is patient. Mom is not <em>that</em> patient.</p>
     </details>
   </div>
@@ -591,7 +971,7 @@
       <a class="btn btn-primary" href="https://github.com/KashifKhn/jhappto/releases">Get it on GitHub</a>
       <button class="btn btn-ghost" type="button" data-open-warning>One more warning</button>
     </div>
-    <p class="fineprint cta-fineprint">No account. No analytics. No mercy.</p>
+    <p class="fineprint cta-fineprint">No account. No ads. No mercy.</p>
   </div>
 </section>
 
@@ -599,8 +979,11 @@
 
 <footer class="site-foot">
   <div class="wrap foot-inner">
-    <span>jhappto — Android only. Built for people who own a stove.</span>
+    <span>jhappto — Android only. Built for people who own a stove. © 2026 KashifKhn.</span>
     <span class="foot-links">
+      <a href="#how">How it works</a>
+      <a href="#setup">Setup</a>
+      <a href="#apps">Supported apps</a>
       <a href="/privacy">Privacy</a>
       <a href="https://github.com/KashifKhn/jhappto/releases">Releases</a>
       <a href="https://github.com/KashifKhn/jhappto">GitHub</a>
@@ -616,21 +999,23 @@
     <div class="warning-panel" id="warning-panel">
       <p class="warning-pill"><span class="warning-block" aria-hidden="true">⊘</span> Intercepted: <b data-warning-app>Delivery App</b></p>
 
-      <div class="pan-wrap" aria-hidden="true">
-        <svg class="pan" viewBox="0 0 200 160">
-          <ellipse cx="86" cy="84" rx="56" ry="52" fill="none" stroke="#2A2A2A" stroke-width="7"/>
-          <ellipse cx="86" cy="84" rx="42" ry="39" fill="#141414"/>
-          <rect x="136" y="76" width="58" height="12" rx="6" fill="#2A2A2A" transform="rotate(-24 136 82)"/>
-          <circle cx="78" cy="80" r="14" fill="#F5A623"/>
-        </svg>
-        <span class="impact-line"></span>
-        <span class="impact-line"></span>
-        <span class="impact-line"></span>
-        <span class="impact-line"></span>
-        <span class="impact-line"></span>
-        <span class="impact-line"></span>
-        <span class="impact-line"></span>
-        <span class="impact-line"></span>
+      <div class="warning-media">
+        <video class="warning-video" id="overlay-warning-video" muted playsinline preload="metadata" poster="media/jhapad-poster.jpg" aria-label="Cartoon hand slaps a phone and says: Chal nalle, khud bana le">
+          <source src="media/jhapad.mp4" type="video/mp4">
+        </video>
+        <button class="mute-toggle is-muted" type="button" data-overlay-mute-toggle aria-label="Unmute warning sound" aria-pressed="true" title="Unmute warning sound">
+          <svg class="mute-on" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M11 5 6 9H2v6h4l5 4V5Z"/>
+            <path d="M15.54 8.46a5 5 0 0 1 0 7.07"/>
+            <path d="M19.07 4.93a10 10 0 0 1 0 14.14"/>
+          </svg>
+          <svg class="mute-off" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M11 5 6 9H2v6h4l5 4V5Z"/>
+            <path d="m22 9-6 6"/>
+            <path d="m16 9 6 6"/>
+          </svg>
+        </button>
+        <button class="sound-hint" type="button" data-overlay-sound-hint hidden>Tap for sound</button>
       </div>
 
       <h2 class="warning-title" id="warning-title">Cook it<br>yourself!</h2>

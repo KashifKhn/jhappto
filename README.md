@@ -44,9 +44,14 @@ Android and shows a full-screen deterrent flow (video + sound + cooldown).
 - `store/` — 512 icon and 1024×500 feature graphic
 - `web/` — static marketing site with a playable warning demo, roast generator,
   guilt calculator, and privacy page (deployed separately; not part of the APK)
-  - SEO/AEO: canonical + Open Graph + Twitter cards, JSON-LD (`WebSite`,
-    `Organization`, `MobileApplication`, `FAQPage`, `HowTo`), `sitemap.xml`,
-    `robots.txt`, `llms.txt`, web manifest, and a playful `404.html`
+  - SEO/GEO/AEO: keyword-focused title/description, canonical + Open Graph +
+    Twitter cards, JSON-LD (`WebSite`, `Organization`, `Person`,
+    `MobileApplication`, `ItemList`, `FAQPage`, `HowTo`, `WebPage`,
+    `BreadcrumbList`), visible setup steps and supported-apps list,
+    `sitemap.xml` with image/video extensions, `robots.txt`, `llms.txt`,
+    `llms-full.txt`, web manifest, IndexNow key + ping, and a playful `404.html`
+  - Privacy policy discloses the Android app's zero collection and the
+    website's cookieless Vercel Web Analytics separately
   - Canonical domain: `https://jhappto.kashifkhan.dev`
 
 ## Web deployment
@@ -56,8 +61,8 @@ Android and shows a full-screen deterrent flow (video + sound + cooldown).
 - Vercel Git integration is connected to `KashifKhn/jhappto`; pushes that
   touch `web/` trigger a production deployment.
 - `.github/workflows/deploy-web.yml` waits until the live files match the
-  commit, validates SEO/AEO assets, packages a production-only zip, and creates
-  or updates a GitHub release.
+  commit, validates SEO/GEO/AEO assets and JSON-LD, packages a production-only
+  zip, pings IndexNow, and creates or updates a GitHub release.
 - Web version lives in `web/VERSION`; release tag is `web-v<version>`.
 - Release assets: `jhappto-web-<version>.zip` and `SHA256SUMS.txt`.
 - Set the optional `REPO_ADMIN_TOKEN` repository secret if CI should also
