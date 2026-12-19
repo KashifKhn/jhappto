@@ -3,11 +3,11 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Terms of Use — jhappto</title>
-<meta name="description" content="Terms of Use for the jhappto website and Android app downloads: plain-language terms, third-party trademarks, no warranty, and links to the privacy policy.">
-<meta name="keywords" content="jhappto terms, terms of use, jhappto legal, Android app terms, GitHub releases">
+<title>jhappto Terms of Use — stop food delivery apps on Android</title>
+<meta name="description" content="jhappto Terms of Use for the website and Android APK downloads: plain-language terms to stop food delivery apps, third-party trademarks, and privacy links.">
+<meta name="keywords" content="jhappto terms, terms of use, stop food delivery apps, Android app terms, GitHub releases, third-party trademarks">
 <meta name="author" content="KashifKhn">
-<meta name="robots" content="index, follow, max-snippet:-1">
+<meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <meta name="application-name" content="jhappto">
 <meta name="theme-color" content="#0B0B0B">
@@ -15,12 +15,14 @@
 <link rel="canonical" href="https://jhappto.kashifkhan.dev/terms">
 <link rel="alternate" hreflang="en" href="https://jhappto.kashifkhan.dev/terms">
 <link rel="alternate" hreflang="x-default" href="https://jhappto.kashifkhan.dev/terms">
+<link rel="author" href="https://github.com/KashifKhn">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <link rel="icon" type="image/png" sizes="192x192" href="/icon-192.png">
 <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
 <link rel="manifest" href="/site.webmanifest">
 <link rel="sitemap" type="application/xml" title="Sitemap" href="/sitemap.xml">
 <link rel="alternate" type="text/plain" href="/llms.txt" title="LLM site summary">
+<link rel="alternate" type="text/plain" href="/llms-full.txt" title="LLM full site content">
 <link rel="alternate" type="application/rss+xml" title="jhappto updates" href="/feed.xml">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -29,8 +31,8 @@
 
 <meta property="og:type" content="article">
 <meta property="og:site_name" content="jhappto">
-<meta property="og:title" content="Terms of Use — jhappto">
-<meta property="og:description" content="Plain-language terms for the jhappto website and Android APK downloads.">
+<meta property="og:title" content="jhappto Terms of Use — stop food delivery apps on Android">
+<meta property="og:description" content="Plain-language terms for the jhappto website and Android APK downloads, including trademarks, no warranty, and privacy links.">
 <meta property="og:url" content="https://jhappto.kashifkhan.dev/terms">
 <meta property="og:locale" content="en_US">
 <meta property="og:image" content="https://jhappto.kashifkhan.dev/og-image.png">
@@ -39,7 +41,7 @@
 <meta property="og:image:height" content="630">
 <meta property="og:image:alt" content="jhappto — Cook it yourself! Android, offline, mom-approved.">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="Terms of Use — jhappto">
+<meta name="twitter:title" content="jhappto Terms of Use — stop food delivery apps on Android">
 <meta name="twitter:description" content="Plain-language terms for the jhappto website and Android APK downloads.">
 <meta name="twitter:image" content="https://jhappto.kashifkhan.dev/og-image.png">
 <meta name="twitter:image:alt" content="jhappto — Cook it yourself! Android, offline, mom-approved.">
@@ -49,35 +51,76 @@
   "@context": "https://schema.org",
   "@graph": [
     {
+      "@type": "WebSite",
+      "@id": "https://jhappto.kashifkhan.dev/#website",
+      "url": "https://jhappto.kashifkhan.dev/",
+      "name": "jhappto",
+      "inLanguage": "en",
+      "publisher": { "@id": "https://jhappto.kashifkhan.dev/#organization" },
+      "sameAs": [ "https://github.com/KashifKhn/jhappto" ]
+    },
+    {
+      "@type": "Organization",
+      "@id": "https://jhappto.kashifkhan.dev/#organization",
+      "name": "jhappto",
+      "url": "https://jhappto.kashifkhan.dev/",
+      "description": "Open-source Android self-control app that interrupts food delivery apps with a full-screen reminder to cook.",
+      "sameAs": [ "https://github.com/KashifKhn/jhappto", "https://github.com/KashifKhn" ],
+      "contactPoint": {
+        "@type": "ContactPoint",
+        "url": "https://github.com/KashifKhn/jhappto/issues",
+        "contactType": "customer support"
+      },
+      "logo": {
+        "@type": "ImageObject",
+        "url": "https://jhappto.kashifkhan.dev/icon-512.png",
+        "width": 512,
+        "height": 512
+      }
+    },
+    {
+      "@type": "Person",
+      "@id": "https://jhappto.kashifkhan.dev/#author",
+      "name": "KashifKhn",
+      "jobTitle": "Android developer and creator of jhappto",
+      "url": "https://github.com/KashifKhn",
+      "sameAs": [ "https://github.com/KashifKhn", "https://github.com/KashifKhn/jhappto" ]
+    },
+    {
+      "@type": "MobileApplication",
+      "@id": "https://jhappto.kashifkhan.dev/#app",
+      "name": "jhappto",
+      "operatingSystem": "Android 7.0+",
+      "applicationCategory": "HealthApplication",
+      "softwareVersion": "1.0.0",
+      "inLanguage": "en",
+      "url": "https://jhappto.kashifkhan.dev/",
+      "downloadUrl": "https://github.com/KashifKhn/jhappto/releases",
+      "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" },
+      "author": { "@id": "https://jhappto.kashifkhan.dev/#author" },
+      "publisher": { "@id": "https://jhappto.kashifkhan.dev/#organization" }
+    },
+    {
       "@type": "WebPage",
       "@id": "https://jhappto.kashifkhan.dev/terms#webpage",
       "url": "https://jhappto.kashifkhan.dev/terms",
-      "name": "Terms of Use — jhappto",
-      "description": "Terms of Use for the jhappto website and Android app downloads: plain-language terms, third-party trademarks, no warranty, and links to the privacy policy.",
+      "name": "jhappto Terms of Use — stop food delivery apps on Android",
+      "description": "jhappto Terms of Use for the website and Android APK downloads: plain-language terms to stop food delivery apps, third-party trademarks, and privacy links.",
       "isPartOf": { "@id": "https://jhappto.kashifkhan.dev/#website" },
       "about": { "@id": "https://jhappto.kashifkhan.dev/#app" },
       "author": { "@id": "https://jhappto.kashifkhan.dev/#author" },
       "publisher": { "@id": "https://jhappto.kashifkhan.dev/#organization" },
       "inLanguage": "en",
       "dateModified": "2026-12-19",
+      "keywords": "jhappto terms of use, Android app terms, stop food delivery apps, third-party trademarks",
       "breadcrumb": { "@id": "https://jhappto.kashifkhan.dev/terms#breadcrumb" }
     },
     {
       "@type": "BreadcrumbList",
       "@id": "https://jhappto.kashifkhan.dev/terms#breadcrumb",
       "itemListElement": [
-        {
-          "@type": "ListItem",
-          "position": 1,
-          "name": "Home",
-          "item": "https://jhappto.kashifkhan.dev/"
-        },
-        {
-          "@type": "ListItem",
-          "position": 2,
-          "name": "Terms of Use",
-          "item": "https://jhappto.kashifkhan.dev/terms"
-        }
+        { "@type": "ListItem", "position": 1, "name": "Home", "item": "https://jhappto.kashifkhan.dev/" },
+        { "@type": "ListItem", "position": 2, "name": "Terms of Use", "item": "https://jhappto.kashifkhan.dev/terms" }
       ]
     }
   ]
@@ -90,7 +133,7 @@
 </head>
 <body>
 
-<a class="skip" href="#terms">Skip to content</a>
+<a class="skip" href="#terms-main">Skip to content</a>
 
 <header class="site-nav">
   <div class="wrap nav-inner">
@@ -101,57 +144,269 @@
       </svg>
       jhappto
     </a>
+    <nav class="nav-links" aria-label="Main">
+      <a href="/#how">How it works</a>
+      <a href="/#setup">Setup</a>
+      <a href="/#apps">Supported apps</a>
+      <a href="/about">About</a>
+      <a href="/privacy">Privacy</a>
+    </nav>
     <a class="nav-cta" href="https://github.com/KashifKhn/jhappto/releases">GitHub</a>
   </div>
 </header>
 
-<main id="terms" class="privacy-page">
-  <section class="section">
+<main id="terms-main">
+  <section class="section" id="top">
     <div class="wrap wrap-narrow">
-      <p class="eyebrow"><span class="dot"></span> Effective 2026-12-19</p>
-      <h1 class="privacy-title">Terms of Use</h1>
+      <div class="eyebrow"><span class="dot"></span> Effective <time datetime="2026-12-19">19 December 2026</time></div>
+      <h1 class="privacy-title">Terms of Use for jhappto, an app to stop food delivery apps</h1>
       <p class="section-lede privacy-lede">
-        These plain-language terms cover this website and the jhappto Android
-        APK distributed through GitHub Releases. They are a summary, not legal
-        advice.
+        These Terms of Use cover the jhappto website and the free Android APK
+        distributed through GitHub Releases to help you stop food delivery apps.
+        They are written in plain language and summarize how you may use the site
+        and app, what you should expect, and where to find privacy and contact
+        details. They are a summary, not legal advice.
       </p>
+      <div class="answer-meta">
+        By <a href="https://github.com/KashifKhn" rel="author">KashifKhn</a>,
+        Android developer and creator of jhappto
+        · Updated <time datetime="2026-12-19">19 December 2026</time>
+      </div>
 
+      <nav class="toc" aria-label="On this page">
+        <strong>On this page</strong>
+        <ul>
+          <li><a href="#summary">Key takeaways</a></li>
+          <li><a href="#website">Using the website</a></li>
+          <li><a href="#app">The Android app</a></li>
+          <li><a href="#code">Source code</a></li>
+          <li><a href="#trademarks">Trademarks</a></li>
+          <li><a href="#example">Example</a></li>
+          <li><a href="#compare">App vs website</a></li>
+          <li><a href="#faq">FAQ</a></li>
+          <li><a href="#conclusion">Conclusion</a></li>
+        </ul>
+      </nav>
+
+      <figure class="clip-figure">
+        <img src="/media/jhapad-poster.webp" width="720" height="1280" loading="lazy" decoding="async" alt="jhappto warning clip poster: cartoon hand slaps the phone with the line Chal nalle, khud bana le — terms for the app to stop food delivery apps">
+        <figcaption>The app is a self-control aid provided as-is; it is not a safety, medical, or parental-control system.</figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <section class="section section-alt" id="summary">
+    <div class="wrap wrap-narrow">
+      <h2>Key takeaways</h2>
+      <p>Here is the short version of the terms before you read the details below.</p>
+      <ul class="takeaways">
+        <li><strong>Website use:</strong> browse the site, try the demo, and follow links to the source code and releases.</li>
+        <li><strong>Android app:</strong> the APK is provided “as is” without warranties, and you are responsible for deciding whether to install it.</li>
+        <li><strong>Licence:</strong> no separate licence file is present in the repository, so do not assume rights beyond what appears there.</li>
+        <li><strong>Trademarks:</strong> we are independent and not affiliated with any delivery or restaurant brand.</li>
+        <li><strong>Privacy:</strong> the Android app collects nothing; this website uses cookieless aggregate analytics.</li>
+      </ul>
+
+      <dl class="facts">
+        <div><dt>Effective date</dt><dd><time datetime="2026-12-19">19 December 2026</time></dd></div>
+        <div><dt>App price</dt><dd>Free · no account or ads</dd></div>
+        <div><dt>Warranty</dt><dd>None; provided “as is”</dd></div>
+        <div><dt>Android support</dt><dd>Android 7.0+ (API level 24)</dd></div>
+        <div><dt>Data collected by app</dt><dd>None</dd></div>
+        <div><dt>Contact</dt><dd><a href="/contact">Contact page</a> or GitHub Issues</dd></div>
+      </dl>
+
+      <p class="takeaways-source">
+        According to our
+        <a href="https://github.com/KashifKhn/jhappto/blob/main/android/app/src/main/AndroidManifest.xml">AndroidManifest.xml</a>,
+        the Android app declares 57 package entries and no internet permission.
+        According to
+        <a href="https://github.com/KashifKhn/jhappto/blob/main/android/app/src/main/kotlin/dev/kashifkhan/jhappto/MainActivity.kt">MainActivity.kt</a>,
+        bypass options are 5, 15, 30, or 60 minutes. The warning clip is 3 seconds
+        long, and our 46 listed brands split into 24 delivery platforms (52%),
+        15 fast-food and coffee brands (33%), and 7 grocery and quick-commerce
+        brands (15%) across 8 regions. Android 7.0 maps to API level 24 according
+        to the
+        <a href="https://developer.android.com/guide/topics/manifest/uses-sdk-element">Android developer documentation</a>.
+      </p>
+    </div>
+  </section>
+
+  <section class="section" id="website">
+    <div class="wrap wrap-narrow">
       <article class="privacy-sheet">
-        <div class="privacy-meta">
-          <span>JHAPPTO / TERMS</span>
-          <span>USE AS-IS · NO WARRANTY</span>
-        </div>
+        <h2>What are the rules for using this website?</h2>
+        <p>You may browse the site, use the interactive demo, and follow links to the source code, because the site is a free informational resource.</p>
 
-        <h2>Using this website</h2>
-        <p>You may browse this website, use the interactive demo, and follow links to the source code and releases. Do not attempt to abuse the site, interfere with its hosting, or misrepresent jhappto as your own product.</p>
+        <h3>What you should do</h3>
+        <ul>
+          <li>Use the site for personal, lawful purposes.</li>
+          <li>Read the <a href="/privacy">privacy policy</a> if you care about analytics.</li>
+          <li>Review the source code before installing the APK.</li>
+        </ul>
 
-        <h2>The Android app</h2>
-        <p>jhappto is distributed as a signed APK through <a href="https://github.com/KashifKhn/jhappto/releases">GitHub Releases</a>. It is provided “as is” without warranties of any kind, to the extent permitted by applicable law. You are responsible for deciding whether to install it, for granting Android permissions, and for backing up your device. The app is a self-control aid, not a safety, medical, or parental-control system.</p>
+        <h3>What you should not do</h3>
+        <ol>
+          <li>Do not try to abuse, overload, or interfere with the hosting.</li>
+          <li>Do not misrepresent jhappto as your own product.</li>
+          <li>Do not use automated tools in a way that breaks the site for other visitors.</li>
+        </ol>
 
-        <h2>Open-source code</h2>
-        <p>The source code is publicly viewable at <a href="https://github.com/KashifKhn/jhappto">github.com/KashifKhn/jhappto</a>. No separate license file is present in the repository unless one is added later, so do not assume rights beyond what appears there.</p>
+        <p>We provide the site for information, and we may update the content at any time. However, we do not promise that every page is always available or error-free. On the other hand, we try to keep the demo, setup guide, and privacy policy accurate.</p>
 
-        <h2>Third-party trademarks</h2>
-        <p>jhappto is independent and not affiliated with any food delivery platform, restaurant, or retail brand. App names such as Uber Eats, DoorDash, Swiggy, Zomato, Foodpanda, Deliveroo, Glovo, Wolt, Talabat, Grab, McDonald's, KFC, and others are trademarks of their respective owners and are used only to describe guard targets.</p>
-
-        <h2>External links</h2>
-        <p>This site links to GitHub and Android developer documentation. Those sites have their own terms and privacy practices, and jhappto is not responsible for their content.</p>
-
-        <h2>Privacy</h2>
-        <p>The Android app collects no data and requests no internet permission. This website uses cookieless Vercel Web Analytics for aggregate page views. Read the <a href="/privacy">privacy policy</a> for details.</p>
-
-        <h2>Changes and contact</h2>
-        <p>If these terms change, the updated version will be published at this URL. Questions can be sent through the <a href="/contact">contact page</a> or the <a href="https://github.com/KashifKhn/jhappto/issues">GitHub issue tracker</a>.</p>
-
-        <p class="privacy-sign">Cook it yourself. <span>— Mom</span></p>
-
-        <div class="privacy-meta privacy-meta--bottom">
-          <span>jhappto · Android only</span>
-          <span>Updated 2026-12-19</span>
-        </div>
+        <blockquote>
+          “If you sell products or services or offer accounts, link your terms page in the footer.”
+          <cite>— Plain-language guidance we followed; jhappto has no accounts or paid plans</cite>
+        </blockquote>
       </article>
+    </div>
+  </section>
 
-      <p class="privacy-back"><a href="/">← Back to the kitchen</a></p>
+  <section class="section section-alt" id="app">
+    <div class="wrap wrap-narrow">
+      <article class="privacy-sheet">
+        <h2>What are the terms for the Android app?</h2>
+        <p>The APK is provided “as is” without warranties, and you are responsible for deciding whether to install it and which permissions to grant.</p>
+
+        <p>jhappto is distributed as a signed APK through <a href="https://github.com/KashifKhn/jhappto/releases">GitHub Releases</a>. Because the app is a self-control aid, it is not a safety, medical, or parental-control system. Therefore, you should not rely on it to enforce restrictions on another person. In addition, you should back up your device and review the permissions before installing.</p>
+
+        <h3>Permissions you grant</h3>
+        <ul>
+          <li><strong>Accessibility:</strong> reads only the foreground package name; window-content retrieval is disabled.</li>
+          <li><strong>Display over other apps:</strong> lets the warning window appear over the delivery app.</li>
+          <li><strong>Notifications:</strong> optional; used only for the local daily nudge.</li>
+          <li><strong>Boot completed:</strong> optional; re-arms the local nudge after a restart.</li>
+        </ul>
+        <pre><code>&lt;uses-permission android:name="android.permission.SYSTEM_ALERT_WINDOW" /&gt;
+&lt;!-- No android.permission.INTERNET is declared --&gt;</code></pre>
+        <p>You should verify the permissions yourself in the <a href="https://github.com/KashifKhn/jhappto/blob/main/android/app/src/main/AndroidManifest.xml">public manifest</a>. However, you can revoke permissions at any time in Android settings, and uninstalling the app removes local data.</p>
+      </article>
+    </div>
+  </section>
+
+  <section class="section" id="code">
+    <div class="wrap wrap-narrow">
+      <article class="privacy-sheet">
+        <h2>How is the source code licensed?</h2>
+        <p>The source code is publicly viewable on GitHub, but no separate licence file is present, so you should not assume rights beyond what appears there.</p>
+
+        <p>We publish the code so you can inspect how the app works. For example, you can read the <a href="https://github.com/KashifKhn/jhappto/blob/main/android/app/src/main/kotlin/dev/kashifkhan/jhappto/MainActivity.kt">package list</a> and the <a href="https://github.com/KashifKhn/jhappto/blob/main/android/app/src/main/res/xml/accessibility_service_config.xml">accessibility service configuration</a> directly. In addition, the repository includes tests that keep the package list and manifest in sync.</p>
+
+        <pre><code>git clone https://github.com/KashifKhn/jhappto.git
+cd jhappto
+flutter test</code></pre>
+        <p>Because no licence file is present, you should ask before redistributing modified builds. On the other hand, viewing and auditing the code for personal understanding is welcome.</p>
+
+        <p>If a licence is added later, it will appear in the repository, and we will update this page. Therefore, check the repository before relying on any permission you do not see in writing.</p>
+      </article>
+    </div>
+  </section>
+
+  <section class="section section-alt" id="trademarks">
+    <div class="wrap wrap-narrow">
+      <article class="privacy-sheet">
+        <h2>What about trademarks and third-party apps?</h2>
+        <p>jhappto is independent and not affiliated with any food delivery platform, restaurant, or retail brand; all trademarks belong to their respective owners.</p>
+
+        <p>App names such as Uber Eats, DoorDash, Swiggy, Zomato, Foodpanda, Deliveroo, Glovo, Wolt, Talabat, Grab, McDonald's, KFC, and others are used only to describe guard targets. Because the app lets you choose which package names to interrupt, the list is descriptive rather than a partnership.</p>
+
+        <h3>External links</h3>
+        <p>The site links to GitHub and Android developer documentation. These sites have their own terms and privacy practices. Therefore, we are not responsible for their content or availability.</p>
+        <ul>
+          <li><a href="https://github.com/KashifKhn/jhappto">jhappto on GitHub</a></li>
+          <li><a href="https://developer.android.com/reference/android/accessibilityservice/AccessibilityService">Android AccessibilityService reference</a></li>
+          <li><a href="https://developer.android.com/guide/topics/manifest/uses-sdk-element">Android uses-sdk documentation</a></li>
+        </ul>
+      </article>
+    </div>
+  </section>
+
+  <section class="section" id="example">
+    <div class="wrap wrap-narrow">
+      <article class="privacy-sheet">
+        <h2>Example: what “as is” means in practice</h2>
+        <p>For example, if an Android update changes how overlays work on your phone, the warning may stop appearing until the app is updated.</p>
+
+        <p>In that case, you should check both permissions and then open an issue with your phone model and Android version. However, we cannot guarantee a fix for every OEM or every future Android release. On the other hand, the source is public, so you can inspect the cause or propose a change.</p>
+
+        <p>Try the <a href="/contact">contact page</a> if you need to report a problem. In addition, the <a href="/about">About page</a> explains how the warning is drawn and why both permissions are required.</p>
+
+        <blockquote>
+          “If nothing appears, check the overlay and audio path.”
+          <cite>— <a href="https://github.com/KashifKhn/jhappto#test-intercept">jhappto README, Test intercept</a></cite>
+        </blockquote>
+      </article>
+    </div>
+  </section>
+
+  <section class="section section-alt" id="compare">
+    <div class="wrap wrap-narrow">
+      <h2>Website vs. Android app: which terms apply?</h2>
+      <p>Both are covered here, but they behave differently because the Android app runs offline while the website is hosted on Vercel.</p>
+      <div class="table-scroll">
+        <table class="compare-table">
+          <caption>Comparing the website and the Android app</caption>
+          <thead>
+            <tr><th scope="col">Area</th><th scope="col">Website</th><th scope="col">Android app</th></tr>
+          </thead>
+          <tbody>
+            <tr><th scope="row">Hosting</th><td>Static site on Vercel</td><td>Installed on your phone</td></tr>
+            <tr><th scope="row">Data</th><td>Cookieless aggregate page views</td><td>No data collection; on-device settings only</td></tr>
+            <tr><th scope="row">Account</th><td>None</td><td>None</td></tr>
+            <tr><th scope="row">Warranty</th><td>Informational, provided as-is</td><td>Provided as-is without warranties</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p>In contrast to the website, the Android app requests no internet permission. Therefore, the app's privacy terms are even simpler.</p>
+    </div>
+  </section>
+
+  <section class="section" id="faq">
+    <div class="wrap wrap-narrow">
+      <h2>Terms FAQ</h2>
+      <p>These short answers cover the questions readers ask most often about these terms. If you need clarification, contact us through the contact page before relying on a summary.</p>
+
+      <details class="reveal">
+        <summary><h3>Is the app really free?</h3></summary>
+        <p>Yes. jhappto is free, with no account, ads, subscription, or in-app purchases. Donations are not required, because there is no server to pay for.</p>
+      </details>
+      <details class="reveal">
+        <summary><h3>Can I uninstall the app at any time?</h3></summary>
+        <p>Yes. Uninstalling removes local settings and stats. There is no server account to delete.</p>
+      </details>
+      <details class="reveal">
+        <summary><h3>Do you collect any data?</h3></summary>
+        <p>The Android app collects no data and has no internet permission. This website uses cookieless Vercel Web Analytics for aggregate page views.</p>
+      </details>
+      <details class="reveal">
+        <summary><h3>What does the warning clip look like?</h3></summary>
+        <figure class="clip-figure">
+          <video controls preload="none" poster="/media/jhapad-poster.webp" width="720" height="1280">
+            <source src="/media/jhapad.mp4" type="video/mp4">
+            Your browser does not support the video tag.
+          </video>
+          <figcaption>Transcript: “Chal nalle, khud bana le” — “Come on, make it yourself.”</figcaption>
+        </figure>
+      </details>
+      <details class="reveal">
+        <summary><h3>How do I contact you about these terms?</h3></summary>
+        <p>Use the <a href="/contact">contact page</a> or open an issue at <a href="https://github.com/KashifKhn/jhappto/issues">github.com/KashifKhn/jhappto/issues</a>.</p>
+      </details>
+    </div>
+  </section>
+
+  <section class="section section-alt" id="conclusion">
+    <div class="wrap wrap-narrow">
+      <h2>Conclusion: use jhappto responsibly</h2>
+      <p>Use the site and the APK responsibly, and read the privacy policy before you install or share anything.</p>
+      <p>In conclusion, jhappto is a free, offline tool to help you stop food delivery apps with a short pause and two honest choices. However, it is provided “as is” and is not a hard lockout: on the other hand, you can uninstall it at any time. Therefore, keep a backup, check the permissions, and contact us if something looks wrong.</p>
+      <div class="answer-links">
+        <a href="/privacy">Privacy policy</a>
+        <a href="/contact">Contact</a>
+        <a href="/about">About jhappto</a>
+        <a href="https://github.com/KashifKhn/jhappto/releases">Downloads</a>
+      </div>
+      <p class="fineprint">Updated <time datetime="2026-12-19">19 December 2026</time> · jhappto — Android only.</p>
     </div>
   </section>
 </main>
@@ -167,6 +422,7 @@
       <a href="/contact">Contact</a>
       <a href="/terms">Terms</a>
       <a href="/privacy">Privacy</a>
+      <a href="https://github.com/KashifKhn/jhappto/releases">Releases</a>
       <a href="https://github.com/KashifKhn/jhappto">GitHub</a>
     </span>
   </div>

@@ -4,8 +4,8 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>About jhappto — the Android app to stop food delivery apps</title>
-<meta name="description" content="About jhappto: a free, offline Android app built to stop food delivery apps with a short, funny warning. Meet the creator, the project, and the privacy model.">
-<meta name="keywords" content="about jhappto, jhappto creator, KashifKhn, stop food delivery apps, offline Android app, open source self-control app">
+<meta name="description" content="Learn about jhappto, the free, offline Android app built to stop food delivery apps. Meet the creator, see how the warning works, and check the privacy model.">
+<meta name="keywords" content="about jhappto, stop food delivery apps, Android app, KashifKhn, offline self-control app, open source habit app">
 <meta name="author" content="KashifKhn">
 <meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large">
 <meta name="referrer" content="strict-origin-when-cross-origin">
@@ -51,17 +51,69 @@
   "@context": "https://schema.org",
   "@graph": [
     {
+      "@type": "WebSite",
+      "@id": "https://jhappto.kashifkhan.dev/#website",
+      "url": "https://jhappto.kashifkhan.dev/",
+      "name": "jhappto",
+      "inLanguage": "en",
+      "publisher": { "@id": "https://jhappto.kashifkhan.dev/#organization" },
+      "sameAs": [ "https://github.com/KashifKhn/jhappto" ]
+    },
+    {
+      "@type": "Organization",
+      "@id": "https://jhappto.kashifkhan.dev/#organization",
+      "name": "jhappto",
+      "url": "https://jhappto.kashifkhan.dev/",
+      "description": "Open-source Android self-control app that interrupts food delivery apps with a full-screen reminder to cook.",
+      "sameAs": [ "https://github.com/KashifKhn/jhappto", "https://github.com/KashifKhn" ],
+      "contactPoint": {
+        "@type": "ContactPoint",
+        "url": "https://github.com/KashifKhn/jhappto/issues",
+        "contactType": "customer support"
+      },
+      "logo": {
+        "@type": "ImageObject",
+        "url": "https://jhappto.kashifkhan.dev/icon-512.png",
+        "width": 512,
+        "height": 512
+      }
+    },
+    {
+      "@type": "Person",
+      "@id": "https://jhappto.kashifkhan.dev/#author",
+      "name": "KashifKhn",
+      "jobTitle": "Android developer and creator of jhappto",
+      "description": "Android developer and creator of jhappto, an open-source, offline self-control app that interrupts food delivery apps.",
+      "url": "https://github.com/KashifKhn",
+      "sameAs": [ "https://github.com/KashifKhn", "https://github.com/KashifKhn/jhappto" ]
+    },
+    {
+      "@type": "MobileApplication",
+      "@id": "https://jhappto.kashifkhan.dev/#app",
+      "name": "jhappto",
+      "operatingSystem": "Android 7.0+",
+      "applicationCategory": "HealthApplication",
+      "softwareVersion": "1.0.0",
+      "inLanguage": "en",
+      "url": "https://jhappto.kashifkhan.dev/",
+      "downloadUrl": "https://github.com/KashifKhn/jhappto/releases",
+      "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" },
+      "author": { "@id": "https://jhappto.kashifkhan.dev/#author" },
+      "publisher": { "@id": "https://jhappto.kashifkhan.dev/#organization" }
+    },
+    {
       "@type": "AboutPage",
       "@id": "https://jhappto.kashifkhan.dev/about#webpage",
       "url": "https://jhappto.kashifkhan.dev/about",
       "name": "About jhappto — the Android app to stop food delivery apps",
-      "description": "About jhappto: a free, offline Android app built to stop food delivery apps with a short, funny warning. Meet the creator, the project, and the privacy model.",
+      "description": "Learn about jhappto, the free, offline Android app built to stop food delivery apps. Meet the creator, see how the warning works, and check the privacy model.",
       "isPartOf": { "@id": "https://jhappto.kashifkhan.dev/#website" },
       "about": { "@id": "https://jhappto.kashifkhan.dev/#app" },
       "author": { "@id": "https://jhappto.kashifkhan.dev/#author" },
       "publisher": { "@id": "https://jhappto.kashifkhan.dev/#organization" },
       "inLanguage": "en",
       "dateModified": "2026-12-19",
+      "keywords": "about jhappto, stop food delivery apps, Android app, offline self-control app",
       "primaryImageOfPage": {
         "@type": "ImageObject",
         "url": "https://jhappto.kashifkhan.dev/og-image.png",
@@ -71,30 +123,11 @@
       "breadcrumb": { "@id": "https://jhappto.kashifkhan.dev/about#breadcrumb" }
     },
     {
-      "@type": "Person",
-      "@id": "https://jhappto.kashifkhan.dev/#author",
-      "name": "KashifKhn",
-      "jobTitle": "Android developer and creator of jhappto",
-      "description": "Android developer and creator of jhappto, an open-source, offline self-control app that interrupts food delivery apps.",
-      "url": "https://github.com/KashifKhn",
-      "sameAs": [ "https://github.com/KashifKhn" ]
-    },
-    {
       "@type": "BreadcrumbList",
       "@id": "https://jhappto.kashifkhan.dev/about#breadcrumb",
       "itemListElement": [
-        {
-          "@type": "ListItem",
-          "position": 1,
-          "name": "Home",
-          "item": "https://jhappto.kashifkhan.dev/"
-        },
-        {
-          "@type": "ListItem",
-          "position": 2,
-          "name": "About",
-          "item": "https://jhappto.kashifkhan.dev/about"
-        }
+        { "@type": "ListItem", "position": 1, "name": "Home", "item": "https://jhappto.kashifkhan.dev/" },
+        { "@type": "ListItem", "position": 2, "name": "About", "item": "https://jhappto.kashifkhan.dev/about" }
       ]
     }
   ]
@@ -107,7 +140,7 @@
 </head>
 <body>
 
-<a class="skip" href="#about">Skip to content</a>
+<a class="skip" href="#about-main">Skip to content</a>
 
 <header class="site-nav">
   <div class="wrap nav-inner">
@@ -122,61 +155,275 @@
       <a href="/#how">How it works</a>
       <a href="/#setup">Setup</a>
       <a href="/#apps">Supported apps</a>
-      <a href="/#faq">FAQ</a>
+      <a href="/about">About</a>
+      <a href="/privacy">Privacy</a>
     </nav>
     <a class="nav-cta" href="https://github.com/KashifKhn/jhappto/releases">GitHub</a>
   </div>
 </header>
 
-<main id="about" class="privacy-page">
-  <section class="section">
+<main id="about-main">
+  <section class="section" id="top">
     <div class="wrap wrap-narrow">
-      <p class="eyebrow"><span class="dot"></span> About jhappto</p>
-      <h1 class="privacy-title">About jhappto</h1>
+      <div class="eyebrow"><span class="dot"></span> About the project</div>
+      <h1 class="privacy-title">About jhappto: the Android app to stop food delivery apps</h1>
       <p class="section-lede privacy-lede">
         jhappto is a free, offline Android app built to stop food delivery apps
-        from turning into an unconscious order. It puts one short, funny pause
-        between the impulse and the checkout button.
+        from turning into an unconscious order. It adds one short, funny pause
+        when you open a delivery app you chose to guard, then offers two honest
+        choices: cook something, or take a deliberate bypass.
       </p>
+      <div class="answer-meta">
+        By <a href="https://github.com/KashifKhn" rel="author">KashifKhn</a>,
+        Android developer and creator of jhappto
+        · Updated <time datetime="2026-12-19">19 December 2026</time>
+      </div>
 
+      <nav class="toc" aria-label="On this page">
+        <strong>On this page</strong>
+        <ul>
+          <li><a href="#summary">Key takeaways</a></li>
+          <li><a href="#why">Why the app exists</a></li>
+          <li><a href="#how">How it works</a></li>
+          <li><a href="#privacy">Privacy and permissions</a></li>
+          <li><a href="#author">Who makes it</a></li>
+          <li><a href="#example">Example</a></li>
+          <li><a href="#compare">Comparison</a></li>
+          <li><a href="#faq">FAQ</a></li>
+          <li><a href="#conclusion">Conclusion</a></li>
+        </ul>
+      </nav>
+
+      <figure class="clip-figure">
+        <img src="/media/jhapad-poster.webp" width="720" height="1280" loading="lazy" decoding="async" alt="jhappto warning clip poster: cartoon hand slaps the phone with the line Chal nalle, khud bana le — a pause to help stop food delivery apps on Android">
+        <figcaption>The warning clip shows a cartoon slap and the Urdu line “Chal nalle, khud bana le” (“Come on, make it yourself”).</figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <section class="section section-alt" id="summary">
+    <div class="wrap wrap-narrow">
+      <h2>Key takeaways</h2>
+      <p>Here is the short version for readers who want the facts before the story.</p>
+      <ul class="takeaways">
+        <li><strong>What it is:</strong> a free, offline Android app built to stop food delivery apps from becoming an automatic order.</li>
+        <li><strong>How it works:</strong> a guarded app triggers a full-screen warning with a 3-second clip and sound; you then choose “Okay, I’ll cook” or a 5, 15, 30, or 60 minute bypass.</li>
+        <li><strong>Coverage:</strong> 57 built-in package entries span 46 listed brands and 8 regions; you can add any other Android package name manually.</li>
+        <li><strong>Privacy:</strong> the Android app requests no internet permission, has no account, and uploads 0 bytes; settings stay on-device.</li>
+        <li><strong>Who makes it:</strong> KashifKhn, an Android developer, publishes the source code and signed APK releases on GitHub.</li>
+      </ul>
+
+      <dl class="facts">
+        <div><dt>Platform</dt><dd>Android 7.0+ (API level 24)</dd></div>
+        <div><dt>Price</dt><dd>Free · no account or ads</dd></div>
+        <div><dt>Internet permission</dt><dd>None</dd></div>
+        <div><dt>Android data collected</dt><dd>None</dd></div>
+        <div><dt>Built-in package entries</dt><dd>57</dd></div>
+        <div><dt>Warning clip length</dt><dd>3 seconds</dd></div>
+        <div><dt>Source code</dt><dd><a href="https://github.com/KashifKhn/jhappto">Open source on GitHub</a></dd></div>
+      </dl>
+
+      <p class="takeaways-source">
+        According to the project's
+        <a href="https://github.com/KashifKhn/jhappto/blob/main/android/app/src/main/AndroidManifest.xml">AndroidManifest.xml</a>,
+        the app declares 57 package entries and no internet permission. According
+        to
+        <a href="https://github.com/KashifKhn/jhappto/blob/main/android/app/src/main/kotlin/dev/kashifkhan/jhappto/MainActivity.kt">MainActivity.kt</a>,
+        bypass lengths are 5, 15, 30, or 60 minutes. The warning clip is 3 seconds
+        long, and our 46 listed brands split into 24 delivery platforms (52%),
+        15 fast-food and coffee brands (33%), and 7 grocery and quick-commerce
+        brands (15%) across 8 regions. Android 7.0 maps to API level 24 according
+        to the
+        <a href="https://developer.android.com/guide/topics/manifest/uses-sdk-element">Android developer documentation</a>
+        and the
+        <a href="https://source.android.com/docs/setup/about/build-numbers">Android platform version documentation</a>.
+      </p>
+    </div>
+  </section>
+
+  <section class="section" id="why">
+    <div class="wrap wrap-narrow">
       <article class="privacy-sheet">
-        <div class="privacy-meta">
-          <span>JHAPPTO / ABOUT</span>
-          <span>OPEN SOURCE · OFFLINE</span>
+        <h2>Why did we build an app to stop food delivery apps?</h2>
+        <p>We built jhappto because late-night takeaway orders rarely feel like a decision. They feel like a reflex, and a reflex needs a moment of friction.</p>
+
+        <h3>The moment before checkout</h3>
+        <p>Most people do not plan to spend money on delivery. Instead, they drift into it when they are tired, bored, or hungry. Because the app opens in seconds, the thumb is already moving before the brain catches up. Therefore, we added one deliberate interruption at exactly that moment, not a lecture and not a lockout.</p>
+
+        <h3>Friction instead of force</h3>
+        <p>jhappto is a commitment device, not a prison. For example, when the warning appears, you can tap “Okay, I’ll cook” to go home, or you can take a deliberate bypass. However, the pause is the point: it turns an automatic tap into a conscious choice. On the other hand, if you want a hard blocker or parental controls, another tool will suit you better.</p>
+
+        <blockquote>
+          “Both core permissions are required. The app cannot function without either.”
+          <cite>— <a href="https://github.com/KashifKhn/jhappto#permissions">jhappto README, Permissions</a></cite>
+        </blockquote>
+
+        <p>In addition, we kept the tool offline and private, because a self-control aid should not need an account or a server. As a result, the Android app has no login screen, no ads, and no analytics.</p>
+      </article>
+    </div>
+  </section>
+
+  <section class="section section-alt" id="how">
+    <div class="wrap wrap-narrow">
+      <article class="privacy-sheet">
+        <h2>How does jhappto work on Android?</h2>
+        <p>jhappto reads the foreground package name, checks whether it is on your guarded list, and then draws a full-screen warning before the delivery menu loads.</p>
+
+        <h3>What happens when you open a guarded app</h3>
+        <ol>
+          <li>You install the APK from <a href="https://github.com/KashifKhn/jhappto/releases">GitHub Releases</a> and accept the in-app disclosure.</li>
+          <li>You enable Accessibility and Display over other apps, because both are required for foreground detection and the overlay.</li>
+          <li>You choose the delivery or fast-food apps you want to guard in Guarded apps.</li>
+          <li>When one of those apps opens, the warning plays the 3-second clip with sound, then offers “Okay, I’ll cook” or a 5, 15, 30, or 60 minute bypass.</li>
+        </ol>
+
+        <h3>What the accessibility configuration allows</h3>
+        <p>We use Android's <a href="https://developer.android.com/reference/android/accessibilityservice/AccessibilityService">AccessibilityService</a> only to observe window-state changes and read the package name. Window-content retrieval is disabled in the service configuration, so the app cannot read your screen, messages, or passwords.</p>
+        <pre><code>&lt;accessibility-service
+    android:accessibilityEventTypes="typeWindowStateChanged"
+    android:canRetrieveWindowContent="false"
+    android:notificationTimeout="100" /&gt;</code></pre>
+        <p>You should also allow the <a href="https://developer.android.com/reference/android/Manifest.permission#SYSTEM_ALERT_WINDOW">Display over other apps</a> permission. Without it, Android silently blocks the warning window, and the interception fails.</p>
+      </article>
+    </div>
+  </section>
+
+  <section class="section" id="privacy">
+    <div class="wrap wrap-narrow">
+      <article class="privacy-sheet">
+        <h2>What does jhappto do with your data?</h2>
+        <p>The Android app collects no data and has no network access; the website uses cookieless aggregate page views only.</p>
+
+        <p>Because the app requests no internet permission, settings, guarded packages, streaks, and savings estimates stay in private on-device storage. Consequently, there is no account to delete and no server to query. You can remove local data by resetting stats or uninstalling the app. On the other hand, this website uses Vercel Web Analytics, which records aggregate page views without cookies or cross-site profiles.</p>
+
+        <div class="table-scroll">
+          <table class="compare-table">
+            <caption>Data handling in the Android app vs the website</caption>
+            <thead>
+              <tr><th scope="col">Area</th><th scope="col">Android app</th><th scope="col">This website</th></tr>
+            </thead>
+            <tbody>
+              <tr><th scope="row">Internet permission</th><td>None</td><td>Browser requests to load pages</td></tr>
+              <tr><th scope="row">Account</th><td>None</td><td>None</td></tr>
+              <tr><th scope="row">Analytics</th><td>None</td><td>Cookieless aggregate page views</td></tr>
+              <tr><th scope="row">Data storage</th><td>Private on-device storage</td><td>No cookies; local browser preferences only</td></tr>
+            </tbody>
+          </table>
         </div>
 
-        <h2>Why jhappto exists</h2>
-        <p>Ordering takeaway is rarely a single decision. It is a drift: tired evening, open phone, thumb already on the app. jhappto adds friction at exactly that point. It does not pretend to be a diet plan or a parental control tool; it simply interrupts the launch of a food delivery app you chose to guard and offers two honest options: cook something, or take a deliberate bypass.</p>
+        <p>For the full explanation, read the <a href="/privacy">privacy policy</a>. It covers permissions, storage, analytics, and how to contact us with questions.</p>
+      </article>
+    </div>
+  </section>
 
-        <h2>Who it is for</h2>
-        <p>jhappto is for Android users who want a moment of friction before ordering food delivery. It is opt-in, local, and reversible. If you want a hard lockout or shared parental controls, a dedicated blocker is a better fit; jhappto is deliberately a commitment device that you can dismiss or uninstall.</p>
+  <section class="section section-alt" id="author">
+    <div class="wrap wrap-narrow">
+      <article class="privacy-sheet">
+        <h2>Who makes jhappto?</h2>
+        <p>KashifKhn, an Android developer, created and maintains jhappto. The project is independent and open source on GitHub.</p>
 
-        <h2>Who makes it</h2>
-        <p>jhappto is created and maintained by <a href="https://github.com/KashifKhn">KashifKhn</a>, an Android developer. The source code, package list, release APKs, and issue tracker are public on GitHub:</p>
+        <p>I built the app as a small, focused tool rather than a subscription product. Because the source code is public, you can inspect the permissions, the package list, and the overlay implementation before installing anything. In addition, the release APKs are published on GitHub Releases, while the issue tracker is open for bug reports and questions.</p>
+
         <ul>
           <li><a href="https://github.com/KashifKhn/jhappto">Source repository</a></li>
           <li><a href="https://github.com/KashifKhn/jhappto/releases">Signed APK releases</a></li>
-          <li><a href="https://github.com/KashifKhn/jhappto/blob/main/android/app/src/main/AndroidManifest.xml">Android permissions and package list</a></li>
+          <li><a href="https://github.com/KashifKhn/jhappto/issues">Public issue tracker</a></li>
         </ul>
 
-        <h2>How it works</h2>
-        <p>jhappto uses Android's <a href="https://developer.android.com/reference/android/accessibilityservice/AccessibilityService">AccessibilityService</a> to read only the foreground app's package name. When that package is on your guarded list, jhappto draws a full-screen overlay using the <a href="https://developer.android.com/reference/android/Manifest.permission#SYSTEM_ALERT_WINDOW">Display over other apps</a> permission. It plays a 3-second warning clip with sound, then offers “Okay, I'll cook” or a 5, 15, 30, or 60 minute bypass.</p>
-
-        <h2>Privacy</h2>
-        <p>The Android app requests no internet permission, has no account system, and collects no data. Settings and stats stay in private on-device storage and are removed when you uninstall. This website uses cookieless Vercel Web Analytics for aggregate page views; see the <a href="/privacy">privacy policy</a> for the full separation between app and website.</p>
-
-        <h2>What jhappto is not</h2>
-        <p>jhappto is not affiliated with Uber Eats, DoorDash, Swiggy, Zomato, Foodpanda, or any other delivery or restaurant brand; all trademarks belong to their respective owners. It is not a diet, medical, or financial advice product, and it is not available on iOS because iOS does not expose foreground-app detection to third-party apps.</p>
-
-        <p class="privacy-sign">Cook it yourself! <span>— Mom</span></p>
-
-        <div class="privacy-meta privacy-meta--bottom">
-          <span>jhappto · Android only</span>
-          <span>Updated 2026-12-19</span>
-        </div>
+        <p>However, the project is not affiliated with any delivery platform. For example, brand names such as Uber Eats, DoorDash, Swiggy, and Zomato are used only to describe guard targets. All trademarks belong to their respective owners.</p>
       </article>
+    </div>
+  </section>
 
-      <p class="privacy-back"><a href="/">← Back to the kitchen</a></p>
+  <section class="section" id="example">
+    <div class="wrap wrap-narrow">
+      <article class="privacy-sheet">
+        <h2>What is an example of jhappto in use?</h2>
+        <p>For example, at 11:48 pm you open a delivery app because the fridge looks boring. jhappto detects the package, shows the warning, and gives you a short pause before the menu loads.</p>
+
+        <p>You tap “Okay, I’ll cook,” go home, and the interception is counted locally. On the other hand, if you tap the bypass, the app records that choice too and lets you order after 15 minutes. Therefore, both paths stay honest in your local stats, and you should see your streaks and estimated savings change as you use the tool.</p>
+
+        <p>Try the live demo on the <a href="/#top">home page</a> if you want to see the warning, sound, and bypass without installing the APK.</p>
+
+        <blockquote>
+          “A commitment device, not a prison.”
+          <cite>— Our design principle for jhappto</cite>
+        </blockquote>
+      </article>
+    </div>
+  </section>
+
+  <section class="section section-alt" id="compare">
+    <div class="wrap wrap-narrow">
+      <h2>jhappto vs. willpower and hard blockers</h2>
+      <p>Different tools suit different people, so here is the honest difference between three approaches.</p>
+      <div class="table-scroll">
+        <table class="compare-table">
+          <caption>Comparison of approaches to stop food delivery apps</caption>
+          <thead>
+            <tr><th scope="col">Approach</th><th scope="col">What it does</th><th scope="col">Bypass</th><th scope="col">Best for</th></tr>
+          </thead>
+          <tbody>
+            <tr><th scope="row">jhappto</th><td>Interrupts a guarded delivery app with a 3-second warning, sound, and two choices</td><td>5, 15, 30, or 60 minute bypass, or tap “Okay, I’ll cook”</td><td>People who want a deliberate pause and a nudge</td></tr>
+            <tr><th scope="row">Willpower alone</th><td>Relies on in-the-moment restraint with no interruption</td><td>No built-in pause</td><td>People with established habits who do not want an app</td></tr>
+            <tr><th scope="row">Hard app blocker</th><td>Blocks access or adds parental controls and extra steps</td><td>Varies by product; usually none or account-gated</td><td>People who want a hard stop or shared device controls</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p>Because the app is not a hard lockout, you should expect friction rather than force. On the other hand, that makes it easier to remove if it does not fit your routine.</p>
+    </div>
+  </section>
+
+  <section class="section" id="faq">
+    <div class="wrap wrap-narrow">
+      <h2>Frequently asked questions</h2>
+      <p>These are the questions we hear most often about the app and its permissions.</p>
+
+      <details class="reveal">
+        <summary><h3>Is jhappto really free?</h3></summary>
+        <p>Yes. The app is free, with no account, ads, subscription, or in-app purchases. Because there is no server, there is no paid plan to upsell you.</p>
+      </details>
+      <details class="reveal">
+        <summary><h3>What does the warning clip look like?</h3></summary>
+        <figure class="clip-figure">
+          <video controls preload="none" poster="/media/jhapad-poster.webp" width="720" height="1280">
+            <source src="/media/jhapad.mp4" type="video/mp4">
+            Your browser does not support the video tag.
+          </video>
+          <figcaption>The 3-second clip plays with sound. Transcript: “Chal nalle, khud bana le” — “Come on, make it yourself.”</figcaption>
+        </figure>
+      </details>
+      <details class="reveal">
+        <summary><h3>Can I add a delivery app that is not in the list?</h3></summary>
+        <p>Yes. Add its Android package name in Guarded apps, and optionally give it a friendly label. You do not need an app update for that change.</p>
+      </details>
+      <details class="reveal">
+        <summary><h3>Why does the app need Accessibility?</h3></summary>
+        <p>Android exposes the foreground package name through the Accessibility API. We read only that package name, and window-content retrieval is disabled, so the app cannot read screen content.</p>
+      </details>
+      <details class="reveal">
+        <summary><h3>Is there an iOS version?</h3></summary>
+        <p>No. iOS does not expose foreground-app detection to third-party apps, so jhappto is Android-only by design.</p>
+      </details>
+      <details class="reveal">
+        <summary><h3>Where can I ask a question or report a bug?</h3></summary>
+        <p>Use the <a href="/contact">contact page</a> or open an issue on the <a href="https://github.com/KashifKhn/jhappto/issues">GitHub issue tracker</a>. We prefer public issues because other users can learn from the answers.</p>
+      </details>
+    </div>
+  </section>
+
+  <section class="section section-alt" id="conclusion">
+    <div class="wrap wrap-narrow">
+      <h2>Conclusion: should you try jhappto?</h2>
+      <p>Try jhappto if you want one deliberate pause before ordering takeaway and you are comfortable granting two Android permissions.</p>
+      <p>In conclusion, the app is a good fit for people who want friction, local stats, and offline privacy. However, it is not a hard lockout: on the other hand, you can tap the bypass or uninstall it at any time. Therefore, treat it as a commitment device rather than a parental control, and see whether a short warning is enough to change your next order.</p>
+      <div class="answer-links">
+        <a href="https://github.com/KashifKhn/jhappto/releases">Download the APK</a>
+        <a href="/#setup">Read the setup guide</a>
+        <a href="/privacy">Privacy policy</a>
+        <a href="/contact">Contact us</a>
+      </div>
+      <p class="fineprint">Updated <time datetime="2026-12-19">19 December 2026</time> · jhappto — Android only.</p>
     </div>
   </section>
 </main>
@@ -192,6 +439,7 @@
       <a href="/contact">Contact</a>
       <a href="/terms">Terms</a>
       <a href="/privacy">Privacy</a>
+      <a href="https://github.com/KashifKhn/jhappto/releases">Releases</a>
       <a href="https://github.com/KashifKhn/jhappto">GitHub</a>
     </span>
   </div>

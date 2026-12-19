@@ -753,6 +753,34 @@ h1 em { font-style: normal; color: var(--brand); }
 }
 .author-bio strong { color: var(--ink); }
 .author-bio a { color: var(--brand); }
+.toc {
+  margin: 24px 0 0;
+  padding: 18px 20px;
+  background: var(--surface-2);
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  color: var(--muted);
+  font-size: 13.5px;
+}
+.toc strong {
+  display: block;
+  color: var(--ink);
+  font-family: var(--font-mono);
+  font-size: 10.5px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  margin-bottom: 10px;
+}
+.toc ul {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 18px;
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+.toc a { color: var(--brand); text-decoration: none; }
+.toc a:hover { border-bottom: 1px solid var(--brand); }
 .facts {
   margin: 0;
   padding: 8px 22px;
@@ -1270,7 +1298,8 @@ h1 em { font-style: normal; color: var(--brand); }
   letter-spacing: -0.05em;
   margin-bottom: 16px;
 }
-.privacy-lede { max-width: 60ch; }
+.privacy-lede { max-width: 60ch; margin-bottom: 16px; }
+.privacy-lede + .answer-meta { margin-top: 4px; }
 .privacy-sheet {
   margin-top: 34px;
   padding: clamp(24px, 4vw, 42px);
@@ -1310,8 +1339,58 @@ h1 em { font-style: normal; color: var(--brand); }
   font-size: 14.5px;
   line-height: 1.7;
 }
+.privacy-sheet ol {
+  margin: 12px 0 0;
+  padding-left: 1.35em;
+  color: var(--muted);
+  font-size: 14.5px;
+  line-height: 1.7;
+}
 .privacy-sheet li + li { margin-top: 4px; }
 .privacy-sheet li a { color: var(--brand); }
+.privacy-sheet blockquote {
+  margin: 18px 0;
+  padding: 16px 18px;
+  border-left: 3px solid var(--brand);
+  border-radius: 0 10px 10px 0;
+  background: var(--bg);
+  color: var(--ink);
+  font-size: 14.5px;
+  line-height: 1.65;
+}
+.privacy-sheet blockquote cite {
+  display: block;
+  margin-top: 8px;
+  color: var(--muted-2);
+  font-style: normal;
+  font-size: 12px;
+}
+.privacy-sheet blockquote cite a { color: var(--brand); }
+.privacy-sheet pre {
+  margin: 16px 0;
+  padding: 14px 16px;
+  overflow-x: auto;
+  background: var(--bg);
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  color: var(--ink);
+  font-family: var(--font-mono);
+  font-size: 12px;
+  line-height: 1.6;
+}
+.privacy-sheet pre code { background: none; border: 0; padding: 0; }
+.privacy-sheet .table-scroll { margin: 18px 0 0; }
+.privacy-sheet details { margin-top: 8px; }
+.privacy-sheet details summary h3 { font-size: 16px; }
+.clip-figure video {
+  flex: none;
+  width: 74px;
+  height: auto;
+  border-radius: 10px;
+  border: 1px solid var(--line);
+  display: block;
+  background: #1a0a08;
+}
 .privacy-sheet p {
   margin-bottom: 12px;
   color: var(--muted);
