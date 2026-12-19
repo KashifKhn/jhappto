@@ -737,6 +737,13 @@ h1 em { font-style: normal; color: var(--brand); }
   max-width: 72ch;
 }
 .takeaways-source a { color: var(--brand); }
+.citation-passage {
+  margin-top: 26px;
+  max-width: 74ch;
+  color: var(--muted);
+  font-size: 15px;
+  line-height: 1.7;
+}
 .facts {
   margin: 0;
   padding: 8px 22px;
@@ -1722,7 +1729,7 @@ body.is-locked { overflow: hidden; }
   padding: 20px 0;
 }
 .bypass-panel[hidden] { display: none; }
-.bypass-panel h2 {
+.bypass-panel .bypass-title {
   font-family: var(--font-display);
   font-size: clamp(46px, 9vw, 78px);
   letter-spacing: -0.05em;

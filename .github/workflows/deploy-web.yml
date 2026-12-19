@@ -35,7 +35,8 @@ jobs:
           python3 - <<'PY'
           import xml.etree.ElementTree as ET
           ET.parse('web/sitemap.xml')
-          print('sitemap.xml valid')
+          ET.parse('web/feed.xml')
+          print('sitemap.xml and feed.xml valid')
           PY
           node - <<'NODE'
           const fs = require('fs');
@@ -55,6 +56,7 @@ jobs:
           test -s web/robots.txt
           test -s web/llms.txt
           test -s web/llms-full.txt
+          test -s web/feed.xml
           test -s web/ce1b5e34b75b927c089c62da926f2250.txt
           test -s web/.well-known/ai.txt
           python3 -m json.tool web/ai/summary.json > /dev/null

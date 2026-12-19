@@ -26,6 +26,7 @@
 <link rel="alternate" type="text/plain" href="/llms-full.txt" title="LLM full site content">
 <link rel="alternate" type="application/json" href="/ai/summary.json" title="AI site summary">
 <link rel="alternate" type="application/json" href="/ai/faq.json" title="AI FAQ data">
+<link rel="alternate" type="application/rss+xml" title="jhappto updates" href="/feed.xml">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=Caveat:wght@500;600;700&family=IBM+Plex+Mono:wght@400;500;600&family=Instrument+Sans:ital,wght@0,400;0,500;0,600;0,700;1,400&display=swap" rel="stylesheet">
@@ -91,7 +92,7 @@
       "@type": "Person",
       "@id": "https://jhappto.kashifkhan.dev/#author",
       "name": "KashifKhn",
-      "jobTitle": "Creator and maintainer of jhappto",
+      "jobTitle": "Android developer and creator of jhappto",
       "description": "Android developer and creator of jhappto, an open-source, offline self-control app that interrupts food delivery apps.",
       "url": "https://github.com/KashifKhn",
       "sameAs": [ "https://github.com/KashifKhn" ]
@@ -387,7 +388,7 @@
 <section class="hero" id="top">
   <div class="wrap hero-grid">
     <div class="hero-copy">
-      <p class="eyebrow"><span class="dot"></span> Android · offline · mom-approved</p>
+      <div class="eyebrow"><span class="dot"></span> Android · offline · mom-approved</div>
       <h1>Stop food delivery apps.<br><em>Mom reaches back.</em></h1>
       <p class="lede">
         jhappto is a free, offline Android app built to stop food delivery apps
@@ -400,11 +401,11 @@
         <button class="btn btn-primary" type="button" data-open-warning>Try to order <span aria-hidden="true">→</span></button>
         <a class="btn btn-ghost" href="https://github.com/KashifKhn/jhappto/releases">Download from GitHub</a>
       </div>
-      <p class="fineprint">You choose the apps. One tap dismisses. Nothing leaves your phone.</p>
-      <p class="mommed-stamp" data-mommed hidden>
+      <div class="fineprint">You choose the apps. One tap dismisses. Nothing leaves your phone.</div>
+      <div class="mommed-stamp" data-mommed hidden>
         <span>MOM-INTERCEPTED</span>
         <b><span data-mommed-count>0</span> <span data-mommed-unit>times</span></b>
-      </p>
+      </div>
     </div>
 
     <div class="hero-stage">
@@ -459,7 +460,7 @@
               <span class="app-label">Chicken</span>
             </div>
           </div>
-          <p class="phone-caption">Tap the red one.<br>We dare you.</p>
+          <div class="phone-caption">Tap the red one.<br>We dare you.</div>
 
           <div class="hero-warning" id="hero-warning" hidden>
             <video class="hero-video" id="hero-warning-video" muted playsinline preload="metadata" poster="media/jhapad-poster.jpg" aria-label="Cartoon hand slaps a phone and says: Chal nalle, khud bana le">
@@ -491,8 +492,8 @@
             <button class="sound-hint" type="button" data-sound-hint hidden>Tap for sound</button>
 
             <div class="hero-video-copy">
-              <p class="hero-video-title">Cook it<br>yourself!</p>
-              <p class="hero-video-sub">The actual warning clip.</p>
+              <div class="hero-video-title">Cook it<br>yourself!</div>
+              <div class="hero-video-sub">The actual warning clip.</div>
             </div>
             </div>
           </div>
@@ -507,13 +508,13 @@
       </div>
 
       <div class="hero-receipt" aria-hidden="true">
-        <p class="receipt-kicker">JHAPPTO / GUILT RECEIPT</p>
-        <p class="receipt-line"><span>1 × biryani</span><span>$12.00</span></p>
-        <p class="receipt-line"><span>delivery fee</span><span>$3.50</span></p>
-        <p class="receipt-line"><span>“treat yourself”</span><span>$0.00</span></p>
-        <p class="receipt-line"><span>mom’s disappointment</span><span>FREE</span></p>
-        <p class="receipt-total"><span>TOTAL</span><span>COOK IT</span></p>
-        <p class="receipt-void">VOID IF TEMPTED</p>
+        <div class="receipt-kicker">JHAPPTO / GUILT RECEIPT</div>
+        <div class="receipt-line"><span>1 × biryani</span><span>$12.00</span></div>
+        <div class="receipt-line"><span>delivery fee</span><span>$3.50</span></div>
+        <div class="receipt-line"><span>“treat yourself”</span><span>$0.00</span></div>
+        <div class="receipt-line"><span>mom’s disappointment</span><span>FREE</span></div>
+        <div class="receipt-total"><span>TOTAL</span><span>COOK IT</span></div>
+        <div class="receipt-void">VOID IF TEMPTED</div>
       </div>
     </div>
   </div>
@@ -531,7 +532,7 @@
 <section class="section answer" id="what-is-jhappto" aria-labelledby="answer-title">
   <div class="wrap answer-grid">
     <div class="answer-copy reveal">
-      <p class="eyebrow">Plain answer</p>
+      <div class="eyebrow">Plain answer</div>
       <h2 class="h2" id="answer-title">What is jhappto?</h2>
       <p class="answer-lede">
         jhappto is a free, offline Android app that notices when you open a food
@@ -539,27 +540,28 @@
         choose the apps. One tap dismisses. Nothing leaves your phone.
       </p>
       <p class="answer-body">
-        It is a food delivery blocker built for people who want friction between
-        the impulse and the order — not a diet plan, not a subscription, and not
-        a lockout. The warning plays a sound and a short clip, then offers two
-        honest choices: cook something or start a deliberate bypass cooldown.
-        Because detection and the warning run entirely on your phone, the app
-        works offline and asks for no internet permission.
+        It is a food delivery blocker built to help you stop food delivery apps
+        with friction between the impulse and the order — not a diet plan, not a
+        subscription, and not a lockout. The warning plays a sound and a short
+        clip, then offers two honest choices: cook something or start a
+        deliberate bypass cooldown. Because detection and the warning run
+        entirely on your phone, the app works offline and asks for no internet
+        permission.
       </p>
-      <p class="answer-meta">
+      <div class="answer-meta">
         By <a href="https://github.com/KashifKhn" rel="author">KashifKhn</a>,
-        creator and maintainer of jhappto
+        Android developer and creator of jhappto
         · Updated <time datetime="2026-12-19">19 December 2026</time>
-      </p>
-      <p class="answer-links">
+      </div>
+      <div class="answer-links">
         <a href="#how">See how it works</a>
         <a href="#setup">Setup in four steps</a>
         <a href="/about">About jhappto</a>
         <a href="/privacy">Privacy policy</a>
         <a href="https://github.com/KashifKhn/jhappto/releases">Download the APK</a>
-      </p>
+      </div>
       <figure class="clip-figure">
-        <img src="media/jhapad-poster.jpg" width="720" height="1280" loading="lazy" decoding="async" alt="jhappto warning clip poster: a cartoon hand slaps the phone with the line Chal nalle, khud bana le — a pause to stop food delivery apps on Android">
+        <img src="media/jhapad-poster.webp" width="720" height="1280" loading="lazy" decoding="async" alt="jhappto warning clip poster: a cartoon hand slaps the phone with the line Chal nalle, khud bana le — a pause to stop food delivery apps on Android">
         <figcaption>The real 3-second warning clip: a cartoon slap and the Urdu line “Chal nalle, khud bana le” (“Come on, make it yourself”).</figcaption>
       </figure>
     </div>
@@ -579,7 +581,7 @@
 <section class="section section-alt" id="summary" aria-labelledby="summary-title">
   <div class="wrap wrap-narrow">
     <div class="section-head reveal">
-      <p class="eyebrow">Summary</p>
+      <div class="eyebrow">Summary</div>
       <h2 class="h2" id="summary-title">Key takeaways</h2>
     </div>
 
@@ -591,14 +593,34 @@
       <li><strong>Requirements:</strong> Android 7.0 (API level 24) or newer, Accessibility, and Display over other apps; the source code is public on GitHub.</li>
     </ul>
 
+    <p class="citation-passage reveal">
+      jhappto is a free, offline Android app built to stop food delivery apps
+      from turning into an unconscious order. It watches for the delivery apps
+      you choose to guard, shows a full-screen warning with sound and a 3-second
+      cartoon clip, and then offers two honest choices: tap “Okay, I’ll cook” to
+      go home, or take a deliberate bypass. Because detection, warnings, streaks,
+      and savings estimates all run on-device, the Android app needs no account
+      and requests no internet permission. The source code is public on GitHub,
+      the APK is distributed through GitHub Releases, and the whole tool is
+      designed as a commitment device rather than a hard lockout. It works on
+      Android 7.0 (API level 24) and newer, and its 57 built-in package entries
+      cover delivery platforms such as Uber Eats, DoorDash, Swiggy, Zomato,
+      Foodpanda, Deliveroo, Glovo, Wolt, Talabat, and Grab, plus fast-food
+      chains and quick-commerce apps.
+    </p>
+
     <p class="takeaways-source">
-      These figures come from the open-source repository:
-      <a href="https://github.com/KashifKhn/jhappto/blob/main/android/app/src/main/AndroidManifest.xml">AndroidManifest.xml</a>
-      (permissions and 57 package entries),
-      <a href="https://github.com/KashifKhn/jhappto/blob/main/android/app/src/main/kotlin/dev/kashifkhan/jhappto/MainActivity.kt">MainActivity.kt</a>
-      (target list and bypass settings), and the
-      <a href="https://developer.android.com/guide/topics/manifest/uses-sdk-element">Android API level documentation</a>
-      (Android 7.0 = API level 24).
+      According to the
+      <a href="https://developer.android.com/guide/topics/manifest/uses-sdk-element">Android developer documentation</a>
+      and the
+      <a href="https://source.android.com/docs/setup/about/build-numbers">Android Platform version documentation</a>,
+      Android 7.0 corresponds to API level 24. According to the project's
+      <a href="https://github.com/KashifKhn/jhappto/blob/main/android/app/src/main/AndroidManifest.xml">AndroidManifest.xml</a>,
+      jhappto declares 57 package entries and requests no internet permission;
+      according to
+      <a href="https://github.com/KashifKhn/jhappto/blob/main/android/app/src/main/kotlin/dev/kashifkhan/jhappto/MainActivity.kt">MainActivity.kt</a>,
+      the bypass options are 5, 15, 30, or 60 minutes. The warning clip runs for
+      3 seconds and covers 46 brands across 8 regions.
     </p>
   </div>
 </section>
@@ -606,7 +628,7 @@
 <section class="section" id="how">
   <div class="wrap">
     <div class="section-head reveal">
-      <p class="eyebrow">How it works</p>
+      <div class="eyebrow">How it works</div>
       <h2 class="h2">Willpower is unreliable.<br>A well-timed interruption isn’t.</h2>
       <p class="section-lede">
         You don’t decide to spend money on delivery. You drift into it — bored,
@@ -643,11 +665,12 @@
 <section class="section section-alt" id="setup" aria-labelledby="setup-title">
   <div class="wrap">
     <div class="section-head reveal">
-      <p class="eyebrow">Setup</p>
+      <div class="eyebrow">Setup</div>
       <h2 class="h2" id="setup-title">How to stop food delivery apps on Android</h2>
       <p class="section-lede">
-        Four steps, about ten minutes, two permissions. jhappto is free, offline,
-        and works on Android 7.0 and newer.
+        Four steps, about ten minutes, and two permissions — everything you need
+        to stop food delivery apps on Android. jhappto is free, offline, and
+        works on Android 7.0 and newer.
       </p>
     </div>
 
@@ -686,7 +709,7 @@
 <section class="section" id="compare" aria-labelledby="compare-title">
   <div class="wrap">
     <div class="section-head reveal">
-      <p class="eyebrow">Comparison</p>
+      <div class="eyebrow">Comparison</div>
       <h2 class="h2" id="compare-title">jhappto vs. willpower and hard blockers</h2>
       <p class="section-lede">
         Different tools suit different people. Here is the honest difference
@@ -737,7 +760,7 @@
 <section class="section section-alt" id="roast">
   <div class="wrap roast-grid">
     <div class="roast-copy reveal">
-      <p class="eyebrow">Talk to Mom</p>
+      <div class="eyebrow">Talk to Mom</div>
       <h2 class="h2">Tell her which app is calling.</h2>
       <p class="section-lede">
         She has opinions. They are not subtle. Type any delivery app and let
@@ -758,7 +781,7 @@
         </div>
       </form>
       <div class="roast-output" aria-live="polite">
-        <p class="hand-quote" data-roast-line>“That delivery app can wait. The stove cannot.”</p>
+        <div class="hand-quote" data-roast-line>“That delivery app can wait. The stove cannot.”</div>
         <div class="roast-actions">
           <button class="btn btn-mini" type="button" data-copy-roast>Copy the roast</button>
           <span class="copy-status" data-copy-status role="status"></span>
@@ -779,7 +802,7 @@
 <section class="section" id="calc">
   <div class="wrap calc-grid">
     <div class="calc-copy reveal">
-      <p class="eyebrow">The damage</p>
+      <div class="eyebrow">The damage</div>
       <h2 class="h2">Do the math.<br>Then ignore it.</h2>
       <p class="section-lede">
         One small scroll, four times a week, for a year. Mom ran the numbers so
@@ -820,7 +843,7 @@
             </select>
           </div>
         </div>
-        <p class="calc-hint">Estimate only. Mom’s math is emotional, not financial advice.</p>
+        <div class="calc-hint">Estimate only. Mom’s math is emotional, not financial advice.</div>
       </form>
     </div>
 
@@ -838,9 +861,9 @@
         <span>yearly damage</span>
         <b data-r-total>$1,664</b>
       </div>
-      <p class="receipt-aside" data-r-aside>That’s 416 pans. You need one.</p>
+      <div class="receipt-aside" data-r-aside>That’s 416 pans. You need one.</div>
       <div class="barcode" aria-hidden="true"></div>
-      <p class="receipt-thanks">THANK YOU FOR COOKING</p>
+      <div class="receipt-thanks">THANK YOU FOR COOKING</div>
       <div class="receipt-edge receipt-edge--bottom"></div>
     </aside>
   </div>
@@ -849,7 +872,7 @@
 <section class="section section-alt" id="apps">
   <div class="wrap">
     <div class="section-head reveal">
-      <p class="eyebrow">Supported apps</p>
+      <div class="eyebrow">Supported apps</div>
       <h2 class="h2">57 built-in package entries.<br>One very determined mom.</h2>
       <p class="section-lede">
         Food delivery platforms, regional apps, and fast-food chains across the
@@ -948,13 +971,13 @@
 <section class="section" id="privacy">
   <div class="wrap privacy-grid">
     <div class="privacy-copy reveal">
-      <p class="eyebrow">Privacy</p>
+      <div class="eyebrow">Privacy</div>
       <h2 class="h2">Two permissions.<br>Zero snitching.</h2>
       <p class="section-lede">
         Mom needs to know which app opened. She does not need to read your
         messages. Here is exactly what each permission does.
       </p>
-      <p class="mom-line">“I don’t want your data. I want you to eat properly.”</p>
+      <div class="mom-line">“I don’t want your data. I want you to eat properly.”</div>
     </div>
 
     <div class="perms">
@@ -981,7 +1004,7 @@
 <section class="section section-alt" id="faq">
   <div class="wrap wrap-narrow">
     <div class="section-head reveal">
-      <p class="eyebrow">Questions you’re about to ask</p>
+      <div class="eyebrow">Questions you’re about to ask</div>
       <h2 class="h2">Frequently asked questions</h2>
     </div>
 
@@ -1054,22 +1077,22 @@
 
 <section class="closer" id="conclusion" aria-labelledby="conclusion-title">
   <div class="wrap">
-    <p class="eyebrow">Conclusion</p>
+    <div class="eyebrow">Conclusion</div>
     <h2 id="conclusion-title">Still hungry?<br><span>Good. Go cook.</span></h2>
     <p class="closer-copy">
-      In conclusion, jhappto is a good fit if you want one deliberate pause
-      before ordering takeaway and you are willing to grant two Android
-      permissions. However, it is not a hard lockout: on the other hand, you can
-      tap the bypass or uninstall it at any time, so it works best as a
-      commitment device rather than a parental control. If that sounds useful,
-      install it from GitHub Releases, choose your apps, and let Mom handle the
-      next craving.
+      In conclusion, jhappto is a good fit if you want to stop food delivery
+      apps with one deliberate pause before ordering takeaway and you are willing
+      to grant two Android permissions. However, it is not a hard lockout: on
+      the other hand, you can tap the bypass or uninstall it at any time, so it
+      works best as a commitment device rather than a parental control. If that
+      sounds useful, install it from GitHub Releases, choose your apps, and let
+      Mom handle the next craving.
     </p>
     <div class="cta-row cta-center">
       <a class="btn btn-primary" href="https://github.com/KashifKhn/jhappto/releases">Get it on GitHub</a>
       <button class="btn btn-ghost" type="button" data-open-warning>One more warning</button>
     </div>
-    <p class="fineprint cta-fineprint">No account. No ads. No mercy.</p>
+    <div class="fineprint cta-fineprint">No account. No ads. No mercy.</div>
   </div>
 </section>
 
@@ -1119,24 +1142,24 @@
         <button class="sound-hint" type="button" data-overlay-sound-hint hidden>Tap for sound</button>
       </div>
 
-      <h2 class="warning-title" id="warning-title">Cook it<br>yourself!</h2>
-      <p class="warning-sub" data-warning-line>Mom disapproves of delivery apps</p>
+      <p class="warning-title" id="warning-title">Cook it<br>yourself!</p>
+      <div class="warning-sub" data-warning-line>Mom disapproves of delivery apps</div>
 
       <div class="warning-actions">
         <button class="btn btn-warning" type="button" data-dismiss>Okay, I’ll cook 🍳</button>
         <button class="btn btn-warning-ghost" type="button" data-bypass>I’m desperate 🥺 <small>(15-min bypass)</small></button>
       </div>
-      <p class="warning-foot">This is your phone’s problem now.</p>
+      <div class="warning-foot">This is your phone’s problem now.</div>
     </div>
 
     <div class="bypass-panel" id="bypass-panel" hidden>
-      <p class="eyebrow eyebrow--amber">Bypass granted</p>
-      <h2>Nice try.</h2>
-      <p class="bypass-copy">
+      <div class="eyebrow eyebrow--amber">Bypass granted</div>
+      <p class="bypass-title">Nice try.</p>
+      <div class="bypass-copy">
         This is a website, not your phone. In the real app you’d get 15 minutes
         of freedom. Here, Mom just gets smug.
-      </p>
-      <p class="bypass-timer" data-bypass-timer>15:00</p>
+      </div>
+      <div class="bypass-timer" data-bypass-timer>15:00</div>
       <div class="warning-actions warning-actions--single">
         <button class="btn btn-warning" type="button" data-dismiss>Fine, I’ll cook</button>
       </div>
