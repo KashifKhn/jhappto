@@ -236,8 +236,10 @@
         estimates all run on-device, the Android app needs no account and
         requests no internet permission. The source is public on GitHub, the APK
         is distributed through GitHub Releases, and the tool is designed as a
-        commitment device rather than a hard lockout. It supports Android 7.0
-        (API level 24) and newer.
+        commitment device rather than a hard lockout. It works on Android 7.0
+        (API level 24) and newer, covers 57 built-in package entries across 46
+        brands and 8 regions, and lets you add any other Android package name
+        manually.
       </p>
 
       <dl class="facts">
@@ -260,7 +262,10 @@
         long, and our 46 listed brands split into 24 delivery platforms (52%),
         15 fast-food and coffee brands (33%), and 7 grocery and quick-commerce
         brands (15%) across 8 regions. The app declares 2 core permissions and
-        0 bytes uploaded, with 4 bypass choices and 0 internet permissions. Android
+        0 bytes uploaded, with 4 bypass choices and 0 internet permissions. According
+        to our AndroidManifest.xml, 0% of app data is uploaded because no internet
+        permission is declared, and 100% of detection, warnings, streaks, and
+        savings estimates run on-device. Android
         7.0 maps to API level 24 according to the
         <a href="https://developer.android.com/guide/topics/manifest/uses-sdk-element">Android developer documentation</a>
         and the

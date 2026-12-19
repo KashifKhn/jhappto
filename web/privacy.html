@@ -241,7 +241,9 @@
         separate: it uses cookieless Vercel Web Analytics for aggregate page views
         without cookies or cross-site profiles. You can remove local app data by
         resetting stats or uninstalling the app, and you can block the analytics
-        script in your browser because the site works without JavaScript.
+        script in your browser because the site works without JavaScript. The app
+        works on Android 7.0 (API level 24) and newer and covers 57 built-in
+        package entries across 46 brands and 8 regions.
       </p>
 
       <dl class="facts">
@@ -265,7 +267,10 @@
         (52%), 15 fast-food and coffee brands (33%), and 7 grocery and
         quick-commerce brands (15%) across 8 regions. The app declares 2 core
         permissions and 0 bytes uploaded, with 4 bypass choices and 0 internet
-        permissions. Android 7.0 maps to API level 24 according to the
+        permissions. According to our AndroidManifest.xml, 0% of app data is
+        uploaded because no internet permission is declared, and 100% of
+        detection, warnings, streaks, and savings estimates run on-device. Android
+        7.0 maps to API level 24 according to the
         <a href="https://developer.android.com/guide/topics/manifest/uses-sdk-element">Android developer documentation</a>
         and the
         <a href="https://source.android.com/docs/setup/about/build-numbers">Android platform version documentation</a>.
