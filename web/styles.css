@@ -744,6 +744,15 @@ h1 em { font-style: normal; color: var(--brand); }
   font-size: 15px;
   line-height: 1.7;
 }
+.author-bio {
+  margin-top: 20px;
+  max-width: 52ch;
+  color: var(--muted);
+  font-size: 13px;
+  line-height: 1.6;
+}
+.author-bio strong { color: var(--ink); }
+.author-bio a { color: var(--brand); }
 .facts {
   margin: 0;
   padding: 8px 22px;
