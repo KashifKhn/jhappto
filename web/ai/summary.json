@@ -1,0 +1,125 @@
+{
+  "schema_version": "1",
+  "name": "jhappto",
+  "alternateName": "jhappto Food Guard",
+  "url": "https://jhappto.kashifkhan.dev/",
+  "description": "jhappto is a free, offline Android app built to stop food delivery apps from turning into an unconscious order. It detects when you open a delivery app you chose to guard and shows a short, funny full-screen warning with sound, then offers \"Okay, I'll cook\" or a 5, 15, 30, or 60 minute bypass.",
+  "category": "Android self-control and habit app",
+  "platform": "Android 7.0+ (API level 24)",
+  "targetSdk": 36,
+  "version": "1.0.0",
+  "price": {
+    "amount": 0,
+    "currency": "USD",
+    "model": "free",
+    "accountRequired": false,
+    "ads": false,
+    "subscription": false
+  },
+  "author": {
+    "name": "KashifKhn",
+    "role": "Creator and maintainer of jhappto",
+    "url": "https://github.com/KashifKhn"
+  },
+  "publisher": {
+    "name": "jhappto",
+    "url": "https://jhappto.kashifkhan.dev/",
+    "sameAs": [
+      "https://github.com/KashifKhn/jhappto"
+    ]
+  },
+  "download": {
+    "url": "https://github.com/KashifKhn/jhappto/releases",
+    "format": "Android APK"
+  },
+  "source": {
+    "url": "https://github.com/KashifKhn/jhappto",
+    "issues": "https://github.com/KashifKhn/jhappto/issues"
+  },
+  "permissions": [
+    "Accessibility (foreground package name only; canRetrieveWindowContent=false)",
+    "Display over other apps (SYSTEM_ALERT_WINDOW)",
+    "Optional notifications for the daily local nudge",
+    "Optional boot-completed receiver to re-arm the local nudge"
+  ],
+  "dataCollection": {
+    "androidApp": "none; no account, no server, no analytics, no network requests, no internet permission",
+    "website": "cookieless aggregate page views via Vercel Web Analytics"
+  },
+  "features": [
+    "Interrupts selected food delivery and fast-food apps on Android",
+    "Full-screen warning with a 3-second video, sound, and haptic feedback",
+    "57 built-in package entries plus manual package entry with custom labels",
+    "Configurable 5, 15, 30, or 60 minute bypass cooldown",
+    "Offline operation with no account, no ads, and no internet permission",
+    "Local streaks, 28-day heatmap, shareable stats card, and currency-aware savings estimate",
+    "Optional daily local notification",
+    "Open source on GitHub"
+  ],
+  "supportedBrands": [
+    "Uber Eats",
+    "DoorDash",
+    "Grubhub",
+    "Caviar",
+    "Just Eat",
+    "Takeaway.com",
+    "Deliveroo",
+    "Foodpanda",
+    "Talabat",
+    "Careem",
+    "Glovo",
+    "Wolt",
+    "Getir",
+    "Swiggy",
+    "Zomato",
+    "Bykea",
+    "Grab",
+    "Gojek",
+    "iFood",
+    "Rappi",
+    "PedidosYa",
+    "Meituan",
+    "Baemin",
+    "Yogiyo",
+    "Instacart",
+    "Blinkit (Grofers)",
+    "BigBasket",
+    "Zepto",
+    "Shopee",
+    "Coupang",
+    "noon",
+    "McDonald's",
+    "KFC",
+    "Burger King",
+    "Subway",
+    "Domino's",
+    "Pizza Hut",
+    "Papa Johns",
+    "Little Caesars",
+    "Taco Bell",
+    "Chipotle",
+    "Wendy's",
+    "Dunkin'",
+    "Starbucks",
+    "Shake Shack",
+    "Tim Hortons"
+  ],
+  "screenshots": [
+    "https://jhappto.kashifkhan.dev/og-image.png"
+  ],
+  "video": {
+    "name": "jhappto warning clip — Cook it yourself!",
+    "url": "https://jhappto.kashifkhan.dev/media/jhapad.mp4",
+    "thumbnailUrl": "https://jhappto.kashifkhan.dev/media/jhapad-poster.jpg",
+    "duration": "PT3S",
+    "transcript": "Chal nalle, khud bana le. Translation: Come on, make it yourself."
+  },
+  "sameAs": [
+    "https://github.com/KashifKhn/jhappto"
+  ],
+  "privacyPolicy": "https://jhappto.kashifkhan.dev/privacy",
+  "terms": "https://jhappto.kashifkhan.dev/terms",
+  "contact": "https://jhappto.kashifkhan.dev/contact",
+  "llms": "https://jhappto.kashifkhan.dev/llms.txt",
+  "lastUpdated": "2026-12-19"
+}

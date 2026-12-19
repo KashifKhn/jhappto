@@ -1,0 +1,61 @@
+{
+  "schema_version": "1",
+  "url": "https://jhappto.kashifkhan.dev/",
+  "name": "jhappto FAQ",
+  "description": "Frequently asked questions about jhappto, a free, offline Android app built to stop food delivery apps.",
+  "lastUpdated": "2026-12-19",
+  "faqs": [
+    {
+      "question": "How do I stop food delivery apps on Android?",
+      "answer": "Install jhappto from GitHub Releases, accept the in-app disclosure, enable Accessibility and Display over other apps, then choose the delivery apps to guard in Guarded apps. When a guarded app opens, jhappto shows the warning. The full four-step setup is on this page."
+    },
+    {
+      "question": "Can I just uninstall it when I’m hungry?",
+      "answer": "Yes. jhappto is a commitment device, not a prison. Home and Recents always work, and nothing stops you removing it. If you’re determined enough to uninstall an app to order food, you’ve at least made an actual decision."
+    },
+    {
+      "question": "Is jhappto free?",
+      "answer": "Yes. jhappto is free, with no account, ads, subscription, or in-app purchases. Download the signed APK from GitHub Releases."
+    },
+    {
+      "question": "Does it work without internet?",
+      "answer": "Entirely. Detection, the warning screen, the cooldown, streaks, and the savings figure all run on-device. The app requests no internet permission whatsoever."
+    },
+    {
+      "question": "Why does it need Accessibility? That sounds invasive.",
+      "answer": "It’s the only API Android offers for knowing which app moved to the foreground. jhappto reads the package name and nothing else — window-content retrieval is switched off in its config, so screen reading is impossible by construction."
+    },
+    {
+      "question": "Does jhappto collect data?",
+      "answer": "No. The Android app has no account, no server, no analytics, and no internet permission. Settings and stats stay in private on-device storage and are removed when you uninstall."
+    },
+    {
+      "question": "Which delivery apps does jhappto support?",
+      "answer": "jhappto ships with 57 package entries covering delivery platforms and fast-food apps across the US, UK, Europe, South Asia, Southeast Asia, the Middle East, Latin America, and East Asia — including Uber Eats, DoorDash, Swiggy, Zomato, Foodpanda, Deliveroo, Glovo, Wolt, Talabat, and Grab. If yours is missing, add its Android package name manually."
+    },
+    {
+      "question": "Does jhappto block delivery apps completely?",
+      "answer": "No. It interrupts the launch with a full-screen warning and two choices: go home and cook, or start a 5, 15, 30, or 60 minute bypass. It is friction, not a lockout — Home and Recents always work."
+    },
+    {
+      "question": "Will Mom judge me?",
+      "answer": "She already does. The app just makes it audible."
+    },
+    {
+      "question": "Is there an iOS version?",
+      "answer": "No, and there can’t be. iOS doesn’t expose foreground-app detection to third-party apps. This is Android-only by design, not by preference."
+    },
+    {
+      "question": "What if my delivery app isn’t in the list?",
+      "answer": "Add its Android package name directly in Guarded apps — no update required. You can give it a friendly label too, so the warning still sounds personal."
+    },
+    {
+      "question": "Which Android versions are supported?",
+      "answer": "jhappto supports Android 7.0 (API level 24) and newer."
+    },
+    {
+      "question": "Where do I get it?",
+      "answer": "From the GitHub releases page. It is a signed Android APK, side-loaded while distribution is handled through GitHub. Mom is patient. Mom is not that patient."
+    }
+  ]
+}

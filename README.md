@@ -46,10 +46,12 @@ Android and shows a full-screen deterrent flow (video + sound + cooldown).
   guilt calculator, and privacy page (deployed separately; not part of the APK)
   - SEO/GEO/AEO: keyword-focused title/description, canonical + Open Graph +
     Twitter cards, JSON-LD (`WebSite`, `Organization`, `Person`,
-    `MobileApplication`, `ItemList`, `FAQPage`, `HowTo`, `WebPage`,
-    `BreadcrumbList`), visible setup steps and supported-apps list,
-    `sitemap.xml` with image/video extensions, `robots.txt`, `llms.txt`,
-    `llms-full.txt`, web manifest, IndexNow key + ping, and a playful `404.html`
+    `MobileApplication`, `FAQPage`, `HowTo`, `VideoObject`, `WebPage`,
+    `BreadcrumbList`), key takeaways, comparison table, visible setup steps and
+    supported-apps list, About/Contact/Terms pages, `sitemap.xml` with
+    image/video extensions, `robots.txt`, `llms.txt`, `llms-full.txt`,
+    `.well-known/ai.txt`, `/ai/summary.json`, `/ai/faq.json`, web manifest,
+    IndexNow key + ping, and a playful `404.html`
   - Privacy policy discloses the Android app's zero collection and the
     website's cookieless Vercel Web Analytics separately
   - Canonical domain: `https://jhappto.kashifkhan.dev`

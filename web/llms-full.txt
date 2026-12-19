@@ -1,11 +1,14 @@
 # jhappto — full site content for AI and answer engines
 
 Canonical URL: https://jhappto.kashifkhan.dev/
+About: https://jhappto.kashifkhan.dev/about
 Privacy policy: https://jhappto.kashifkhan.dev/privacy
+Terms of Use: https://jhappto.kashifkhan.dev/terms
+Contact: https://jhappto.kashifkhan.dev/contact
 Source code: https://github.com/KashifKhn/jhappto
 Android APK downloads: https://github.com/KashifKhn/jhappto/releases
 Issue tracker: https://github.com/KashifKhn/jhappto/issues
-Author: KashifKhn (https://github.com/KashifKhn)
+Author: KashifKhn (https://github.com/KashifKhn), creator and maintainer of jhappto
 Last updated: 2026-12-19
 
 > jhappto is a free, offline Android app that interrupts food delivery apps with a funny full-screen reminder to cook. You choose the apps. One tap dismisses. Nothing leaves your phone.
@@ -13,6 +16,16 @@ Last updated: 2026-12-19
 ## Quick answer
 
 jhappto is a free, offline Android app (Android 7.0+) that notices when you open a food delivery or fast-food app you selected and covers the screen with a short, funny intervention. It plays a warning clip and sound, then offers two choices: cook something and go home, or start a deliberate bypass cooldown. It is a food delivery blocker built as friction between an impulse and an order — not a diet plan, not a subscription, and not a lockout. The Android app has no account, no ads, no server, no analytics, and no internet permission.
+
+## Key takeaways
+
+- **What it is:** jhappto is a free, offline Android app built to stop food delivery apps from turning into an unconscious order.
+- **How it works:** when you open a guarded delivery app, a full-screen warning plays a 3-second clip and sound, then offers “Okay, I’ll cook” or a 5, 15, 30, or 60 minute bypass.
+- **Coverage:** 57 built-in package entries span 46 recognized brands and 8 regions, plus manual Android package entry for anything missing.
+- **Privacy:** the Android app has no account, no ads, no analytics, no server, and no internet permission; settings and stats stay on-device.
+- **Requirements:** Android 7.0 (API level 24) or newer, Accessibility, and Display over other apps; the source code is public on GitHub.
+
+Sources for these figures: the project’s AndroidManifest.xml (permissions and 57 package entries), MainActivity.kt (target list and bypass settings), and Android’s uses-sdk documentation (Android 7.0 = API level 24).
 
 ## What is jhappto?
 
@@ -162,6 +175,22 @@ From https://github.com/KashifKhn/jhappto/releases. It is a signed Android APK, 
 - It does not run autonomously or lock the user out; Home and Recents always work.
 - It is not available on iOS, because iOS does not expose foreground-app detection to third-party apps.
 - It is not affiliated with any food delivery, restaurant, or retail brand.
+
+## Example: 11:48 pm on a Friday
+
+For example, you open a food delivery app because the fridge looks boring. jhappto detects the foreground package, shows the warning, and gives you a short pause before the menu loads. You tap “Okay, I’ll cook,” go home, and the interception is counted locally. On the other hand, if you tap the bypass, the app logs that choice too and lets you order after a 15-minute cooldown.
+
+## jhappto vs. willpower and hard blockers
+
+| Approach | What it does | Bypass | Account | Best for |
+| --- | --- | --- | --- | --- |
+| jhappto | Interrupts a guarded delivery app with a 3-second warning, sound, and two choices | 5, 15, 30, or 60 minute bypass, or tap “Okay, I’ll cook” | No account, offline, no internet permission | People who want a deliberate pause and a nudge |
+| Willpower alone | Relies on in-the-moment restraint with no interruption | No built-in pause | None | People with established habits who do not want an app |
+| Hard app blocker | Blocks access or adds parental controls and extra steps | Varies by product; usually none or account-gated | Varies by product | People who want a hard stop or shared device controls |
+
+## Conclusion
+
+In conclusion, jhappto is a good fit if you want one deliberate pause before ordering takeaway and you are willing to grant two Android permissions. However, it is not a hard lockout: on the other hand, you can tap the bypass or uninstall it at any time, so it works best as a commitment device rather than a parental control. If that sounds useful, install it from GitHub Releases, choose your apps, and let Mom handle the next craving.
 
 ## Citation guidance
 

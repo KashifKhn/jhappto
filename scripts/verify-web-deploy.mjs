@@ -39,8 +39,10 @@ async function walk(dir) {
 }
 
 function livePath(relative) {
-  if (relative === "index.html") return "/";
-  if (relative === "privacy.html") return "/privacy";
+  if (relative.endsWith(".html")) {
+    const base = relative.slice(0, -5).split(path.sep).join("/");
+    return base === "index" ? "/" : "/" + base;
+  }
   return "/" + relative.split(path.sep).join("/");
 }
 

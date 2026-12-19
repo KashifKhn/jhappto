@@ -1,0 +1,20 @@
+# jhappto — AI discovery file
+# Canonical site: https://jhappto.kashifkhan.dev/
+# Full site summary: https://jhappto.kashifkhan.dev/llms.txt
+# Full page content: https://jhappto.kashifkhan.dev/llms-full.txt
+# Structured summary: https://jhappto.kashifkhan.dev/ai/summary.json
+# FAQ data: https://jhappto.kashifkhan.dev/ai/faq.json
+# Source code: https://github.com/KashifKhn/jhappto
+# Updated: 2026-12-19
+
+Name: jhappto
+Category: Android self-control and habit app
+Description: jhappto is a free, offline Android app built to stop food delivery apps from turning into an unconscious order. It detects when you open a delivery app you chose to guard and shows a short, funny full-screen warning with sound, then offers "Okay, I'll cook" or a 5, 15, 30, or 60 minute bypass.
+Platform: Android 7.0+ (API level 24)
+Price: Free; no account, ads, subscription, or in-app purchases
+Data collection (Android app): None; no server, no analytics, no internet permission
+Data collection (website): Cookieless aggregate page views via Vercel Web Analytics
+Author: KashifKhn (creator and maintainer)
+Contact: https://github.com/KashifKhn/jhappto/issues
+Privacy: https://jhappto.kashifkhan.dev/privacy
+Terms: https://jhappto.kashifkhan.dev/terms
