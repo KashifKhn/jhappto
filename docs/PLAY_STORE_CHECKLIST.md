@@ -8,11 +8,16 @@
 - **Back up that keystore and password now.** Losing it means you cannot update
   the app under the same listing. For a real release, regenerate your own
   keystore and replace the values.
-- CI reads these repository secrets:
+- Release CI requires these repository secrets:
   - `ANDROID_KEYSTORE_BASE64` (`base64 -w0 android/upload-keystore.jks`)
   - `ANDROID_KEYSTORE_PASSWORD`
-  - `ANDROID_KEY_ALIAS` (defaults to `upload`)
+  - `ANDROID_KEY_ALIAS`
   - `ANDROID_KEY_PASSWORD`
+- Optional Google Play upload: `PLAY_SERVICE_ACCOUNT_JSON` (Play Developer API
+  service account). Defaults to `production` track / `completed` status; override
+  with repository variables `PLAY_TRACK` and `PLAY_STATUS`.
+- Production releases trigger on a `vX.Y.Z` tag matching `pubspec.yaml` and a
+  build number (`+N`) higher than the previous release tag.
 - Verify a signed build locally:
 
   ```bash

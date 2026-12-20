@@ -1,0 +1,305 @@
+name: Release
+
+on:
+  push:
+    tags:
+      - "v*"
+
+permissions:
+  contents: write
+
+concurrency:
+  group: release-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  release:
+    name: Build and publish production release
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    env:
+      PACKAGE_NAME: dev.kashifkhan.jhappto
+      PLAY_SERVICE_ACCOUNT_JSON: ${{ secrets.PLAY_SERVICE_ACCOUNT_JSON }}
+      PLAY_TRACK: ${{ vars.PLAY_TRACK || 'production' }}
+      PLAY_STATUS: ${{ vars.PLAY_STATUS || 'completed' }}
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: Validate release tag and version
+        id: version
+        shell: bash
+        run: |
+          set -euo pipefail
+          TAG="${GITHUB_REF_NAME}"
+          if [[ ! "$TAG" =~ ^v[0-9]+\.[0-9]+\.[0-9]+$ ]]; then
+            echo "::error::Release tags must use vMAJOR.MINOR.PATCH (got: $TAG)"
+            exit 1
+          fi
+
+          RAW="$(sed -n 's/^version:[[:space:]]*//p' pubspec.yaml | head -n 1 | tr -d '\r' | xargs)"
+          if [[ ! "$RAW" =~ ^([0-9]+\.[0-9]+\.[0-9]+)\+([0-9]+)$ ]]; then
+            echo "::error::pubspec.yaml version must be X.Y.Z+N (got: '$RAW')"
+            exit 1
+          fi
+          VERSION="${BASH_REMATCH[1]}"
+          VERSION_CODE="${BASH_REMATCH[2]}"
+          TAG_VERSION="${TAG#v}"
+
+          if [[ "$TAG_VERSION" != "$VERSION" ]]; then
+            echo "::error::Tag $TAG does not match pubspec.yaml version $VERSION. Bump pubspec.yaml before tagging."
+            exit 1
+          fi
+
+          PREV_TAG="$(git describe --tags --abbrev=0 --match 'v[0-9]*' "${GITHUB_SHA}^" 2>/dev/null || true)"
+          if [[ -n "$PREV_TAG" && "$PREV_TAG" =~ ^v[0-9]+\.[0-9]+\.[0-9]+$ ]]; then
+            PREV_RAW="$(git show "${PREV_TAG}:pubspec.yaml" 2>/dev/null | sed -n 's/^version:[[:space:]]*//p' | head -n 1 | tr -d '\r' | xargs || true)"
+            if [[ "$PREV_RAW" =~ \+([0-9]+)$ ]]; then
+              PREV_CODE="${BASH_REMATCH[1]}"
+              if (( VERSION_CODE <= PREV_CODE )); then
+                echo "::error::versionCode/build number $VERSION_CODE must be greater than $PREV_CODE from $PREV_TAG."
+                exit 1
+              fi
+            fi
+          fi
+
+          {
+            echo "tag=$TAG"
+            echo "version=$VERSION"
+            echo "version_code=$VERSION_CODE"
+            echo "previous_tag=$PREV_TAG"
+          } >> "$GITHUB_OUTPUT"
+          echo "Releasing $TAG (versionName $VERSION, versionCode $VERSION_CODE)"
+
+      - name: Verify signing secrets
+        shell: bash
+        env:
+          KEYSTORE_BASE64: ${{ secrets.ANDROID_KEYSTORE_BASE64 }}
+          KEYSTORE_PASSWORD: ${{ secrets.ANDROID_KEYSTORE_PASSWORD }}
+          KEY_ALIAS: ${{ secrets.ANDROID_KEY_ALIAS }}
+          KEY_PASSWORD: ${{ secrets.ANDROID_KEY_PASSWORD }}
+        run: |
+          set -euo pipefail
+          missing=()
+          [[ -n "$KEYSTORE_BASE64" ]] || missing+=("ANDROID_KEYSTORE_BASE64")
+          [[ -n "$KEYSTORE_PASSWORD" ]] || missing+=("ANDROID_KEYSTORE_PASSWORD")
+          [[ -n "$KEY_ALIAS" ]] || missing+=("ANDROID_KEY_ALIAS")
+          [[ -n "$KEY_PASSWORD" ]] || missing+=("ANDROID_KEY_PASSWORD")
+          if (( ${#missing[@]} > 0 )); then
+            echo "::error::Missing required release secrets: ${missing[*]}"
+            exit 1
+          fi
+
+      - name: Set up Java
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: "21"
+
+      - name: Set up Flutter
+        uses: subosito/flutter-action@v2
+        with:
+          channel: stable
+          cache: true
+
+      - name: Install Android NDK
+        run: |
+          SDK_ROOT="${ANDROID_SDK_ROOT:-$ANDROID_HOME}"
+          yes | "$SDK_ROOT/cmdline-tools/latest/bin/sdkmanager" --licenses > /dev/null || true
+          yes | "$SDK_ROOT/cmdline-tools/latest/bin/sdkmanager" \
+            --install "ndk;28.2.13676358" > /dev/null
+
+      - name: Install dependencies
+        run: flutter pub get --enforce-lockfile
+
+      - name: Analyze
+        run: flutter analyze --no-pub
+
+      - name: Test
+        run: flutter test --no-pub
+
+      - name: Restore release keystore
+        shell: bash
+        env:
+          KEYSTORE_BASE64: ${{ secrets.ANDROID_KEYSTORE_BASE64 }}
+          KEYSTORE_PASSWORD: ${{ secrets.ANDROID_KEYSTORE_PASSWORD }}
+          KEY_ALIAS: ${{ secrets.ANDROID_KEY_ALIAS }}
+          KEY_PASSWORD: ${{ secrets.ANDROID_KEY_PASSWORD }}
+        run: |
+          set -euo pipefail
+          printf '%s' "$KEYSTORE_BASE64" | base64 --decode > android/upload-keystore.jks
+          chmod 600 android/upload-keystore.jks
+          {
+            echo "storeFile=upload-keystore.jks"
+            echo "storePassword=$KEYSTORE_PASSWORD"
+            echo "keyAlias=$KEY_ALIAS"
+            echo "keyPassword=$KEY_PASSWORD"
+          } > android/key.properties
+          chmod 600 android/key.properties
+
+      - name: Build release app bundle
+        run: flutter build appbundle --release
+
+      - name: Build universal APK
+        run: flutter build apk --release
+
+      - name: Build split APKs
+        run: flutter build apk --release --split-per-abi
+
+      - name: Verify release signing and artifacts
+        shell: bash
+        run: |
+          set -euo pipefail
+          AAB="build/app/outputs/bundle/release/app-release.aab"
+          APK="build/app/outputs/flutter-apk/app-release.apk"
+          test -s "$AAB"
+          test -s "$APK"
+
+          CERT="$(keytool -printcert -jarfile "$AAB")"
+          printf '%s\n' "$CERT"
+          if grep -q "CN=Android Debug" <<< "$CERT"; then
+            echo "::error::Release bundle is signed with the Android debug certificate."
+            exit 1
+          fi
+
+          SDK_ROOT="${ANDROID_SDK_ROOT:-$ANDROID_HOME}"
+          APKSIGNER="$(find "$SDK_ROOT/build-tools" -type f -name apksigner 2>/dev/null | sort -V | tail -n 1 || true)"
+          if [[ -n "$APKSIGNER" ]]; then
+            APK_CERT="$("$APKSIGNER" verify --print-certs "$APK")"
+            printf '%s\n' "$APK_CERT"
+            if grep -q "CN=Android Debug" <<< "$APK_CERT"; then
+              echo "::error::Release APK is signed with the Android debug certificate."
+              exit 1
+            fi
+          fi
+
+          shopt -s nullglob
+          SPLIT_APKS=(build/app/outputs/flutter-apk/app-*-release.apk)
+          if (( ${#SPLIT_APKS[@]} == 0 )); then
+            echo "::error::No split APKs were produced."
+            exit 1
+          fi
+
+      - name: Package release assets
+        shell: bash
+        env:
+          VERSION: ${{ steps.version.outputs.version }}
+        run: |
+          set -euo pipefail
+          rm -rf artifacts
+          mkdir -p artifacts
+          cp "build/app/outputs/bundle/release/app-release.aab" "artifacts/jhappto-${VERSION}.aab"
+          cp "build/app/outputs/flutter-apk/app-release.apk" "artifacts/jhappto-${VERSION}.apk"
+
+          shopt -s nullglob
+          for f in build/app/outputs/flutter-apk/app-*-release.apk; do
+            base="$(basename "$f")"
+            abi="${base#app-}"
+            abi="${abi%-release.apk}"
+            cp "$f" "artifacts/jhappto-${VERSION}-${abi}.apk"
+          done
+
+          MAPPING="build/app/outputs/mapping/release/mapping.txt"
+          if [[ -s "$MAPPING" ]]; then
+            cp "$MAPPING" "artifacts/mapping-${VERSION}.txt"
+          else
+            echo "::warning::No ProGuard mapping file found at $MAPPING"
+          fi
+
+          cd artifacts
+          find . -maxdepth 1 -type f ! -name SHA256SUMS.txt -printf '%f\n' \
+            | sort \
+            | xargs sha256sum > SHA256SUMS.txt
+          cat SHA256SUMS.txt
+
+      - name: Write release notes
+        shell: bash
+        env:
+          VERSION: ${{ steps.version.outputs.version }}
+          VERSION_CODE: ${{ steps.version.outputs.version_code }}
+          PREV_TAG: ${{ steps.version.outputs.previous_tag }}
+        run: |
+          set -euo pipefail
+          {
+            echo "## jhappto v${VERSION}"
+            echo
+            echo "- **Commit:** \`${GITHUB_SHA}\`"
+            echo "- **Version code:** \`${VERSION_CODE}\`"
+            echo "- **Package:** \`dev.kashifkhan.jhappto\`"
+            echo "- **Signing:** production upload keystore"
+            echo
+            echo "### Artifacts"
+            echo "- \`jhappto-${VERSION}.aab\` — Google Play App Bundle"
+            echo "- \`jhappto-${VERSION}.apk\` — universal APK"
+            echo "- \`jhappto-${VERSION}-<abi>.apk\` — split APKs per ABI"
+            echo "- \`SHA256SUMS.txt\` — SHA-256 checksums"
+            if [[ -f "artifacts/mapping-${VERSION}.txt" ]]; then
+              echo "- \`mapping-${VERSION}.txt\` — ProGuard/R8 mapping for crash deobfuscation"
+            fi
+            if [[ -n "$PREV_TAG" ]]; then
+              echo
+              echo "### Changes since ${PREV_TAG}"
+              git log --no-merges --pretty=format:'- %s (\`%h\`)' "${PREV_TAG}..${GITHUB_SHA}"
+              echo
+            fi
+          } > release-notes.md
+          cat release-notes.md
+
+      - name: Create or update GitHub release
+        shell: bash
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          TAG: ${{ steps.version.outputs.tag }}
+          VERSION: ${{ steps.version.outputs.version }}
+        run: |
+          set -euo pipefail
+          assets=(
+            "artifacts/jhappto-${VERSION}.aab"
+            "artifacts/jhappto-${VERSION}.apk"
+            "artifacts/SHA256SUMS.txt"
+          )
+          if [[ -f "artifacts/mapping-${VERSION}.txt" ]]; then
+            assets+=("artifacts/mapping-${VERSION}.txt")
+          fi
+          for f in artifacts/jhappto-${VERSION}-*.apk; do
+            if [[ -e "$f" ]]; then
+              assets+=("$f")
+            fi
+          done
+
+          if gh release view "$TAG" > /dev/null 2>&1; then
+            gh release upload "$TAG" "${assets[@]}" --clobber
+            gh release edit "$TAG" \
+              --title "jhappto v${VERSION}" \
+              --notes-file release-notes.md
+          else
+            gh release create "$TAG" "${assets[@]}" \
+              --title "jhappto v${VERSION}" \
+              --notes-file release-notes.md \
+              --verify-tag
+          fi
+
+      - name: Upload workflow artifacts
+        uses: actions/upload-artifact@v4
+        with:
+          name: jhappto-release-v${{ steps.version.outputs.version }}
+          path: artifacts/*
+          if-no-files-found: error
+          retention-days: 90
+
+      - name: Publish to Google Play
+        if: env.PLAY_SERVICE_ACCOUNT_JSON != ''
+        uses: r0adkll/upload-google-play@v1.1.5
+        with:
+          serviceAccountJsonPlainText: ${{ secrets.PLAY_SERVICE_ACCOUNT_JSON }}
+          packageName: dev.kashifkhan.jhappto
+          releaseFiles: build/app/outputs/bundle/release/app-release.aab
+          track: ${{ env.PLAY_TRACK }}
+          status: ${{ env.PLAY_STATUS }}
+          mappingFile: build/app/outputs/mapping/release/mapping.txt
+
+      - name: Remove signing material
+        if: always()
+        run: rm -f android/upload-keystore.jks android/key.properties

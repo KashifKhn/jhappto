@@ -205,12 +205,37 @@ the release build needs to regenerate the plugin registrant without dev-only
 plugins. Without `key.properties` the build falls back to debug signing, which
 Play rejects.
 
-CI lives in `.github/workflows/ci.yml` and reads:
+CI lives in `.github/workflows/ci.yml` and runs analyze, tests, a release
+app-bundle build, and static web validation on pull requests and `main`.
 
-- `ANDROID_KEYSTORE_BASE64`
+Production releases live in `.github/workflows/release.yml` and trigger on
+`vMAJOR.MINOR.PATCH` tag pushes. The tag must match the version in
+`pubspec.yaml`, and the `+N` build number must be greater than the previous
+release. To ship a release:
+
+```bash
+# bump version in pubspec.yaml, e.g. 1.0.1+2
+git commit -am "chore: release v1.0.1"
+git tag -a v1.0.1 -m "jhappto v1.0.1"
+git push origin main v1.0.1
+```
+
+The release workflow builds the signed `.aab`, universal APK, split ABI APKs,
+and ProGuard mapping, verifies the signing certificate is not the Android debug
+certificate, and creates a GitHub release with checksums and changelog notes.
+
+Required repository secrets:
+
+- `ANDROID_KEYSTORE_BASE64` (`base64 -w0 android/upload-keystore.jks`)
 - `ANDROID_KEYSTORE_PASSWORD`
 - `ANDROID_KEY_ALIAS`
 - `ANDROID_KEY_PASSWORD`
+
+Optional Google Play upload: add `PLAY_SERVICE_ACCOUNT_JSON` (Google Play
+Developer API service account with release permissions). The workflow uploads
+the `.aab` to the `production` track with `completed` status by default; set
+repository variables `PLAY_TRACK` / `PLAY_STATUS` to override. If the secret is
+absent, the workflow still publishes the GitHub release.
 
 Release builds are minified — `proguard-rules.pro` keeps the accessibility
 service and all activities, since stripping them breaks the app silently.
