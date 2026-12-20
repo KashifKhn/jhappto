@@ -15,31 +15,18 @@ concurrency:
 
 jobs:
   flutter:
-    name: Analyze, test, build
+    name: Analyze and test
     runs-on: ubuntu-latest
-    timeout-minutes: 45
+    timeout-minutes: 30
     steps:
       - name: Checkout
-        uses: actions/checkout@v4
-
-      - name: Set up Java
-        uses: actions/setup-java@v4
-        with:
-          distribution: temurin
-          java-version: "21"
+        uses: actions/checkout@v7
 
       - name: Set up Flutter
         uses: subosito/flutter-action@v2
         with:
           channel: stable
           cache: true
-
-      - name: Install Android NDK
-        run: |
-          SDK_ROOT="${ANDROID_SDK_ROOT:-$ANDROID_HOME}"
-          yes | "$SDK_ROOT/cmdline-tools/latest/bin/sdkmanager" --licenses > /dev/null || true
-          yes | "$SDK_ROOT/cmdline-tools/latest/bin/sdkmanager" \
-            --install "ndk;28.2.13676358" > /dev/null
 
       - name: Install dependencies
         run: flutter pub get --enforce-lockfile
@@ -50,50 +37,13 @@ jobs:
       - name: Test
         run: flutter test --no-pub
 
-      - name: Restore release keystore
-        env:
-          KEYSTORE_BASE64: ${{ secrets.ANDROID_KEYSTORE_BASE64 }}
-          KEYSTORE_PASSWORD: ${{ secrets.ANDROID_KEYSTORE_PASSWORD }}
-          KEY_ALIAS: ${{ secrets.ANDROID_KEY_ALIAS }}
-          KEY_PASSWORD: ${{ secrets.ANDROID_KEY_PASSWORD }}
-        run: |
-          if [ -n "$KEYSTORE_BASE64" ]; then
-            printf '%s' "$KEYSTORE_BASE64" | base64 --decode > android/upload-keystore.jks
-            chmod 600 android/upload-keystore.jks
-            {
-              echo "storeFile=upload-keystore.jks"
-              echo "storePassword=$KEYSTORE_PASSWORD"
-              echo "keyAlias=${KEY_ALIAS:-upload}"
-              echo "keyPassword=$KEY_PASSWORD"
-            } > android/key.properties
-            chmod 600 android/key.properties
-            echo "Release keystore restored."
-          else
-            echo "::warning::Signing secrets unavailable; building with debug signing."
-          fi
-
-      - name: Build release app bundle
-        run: flutter build appbundle --release
-
-      - name: Upload app bundle
-        uses: actions/upload-artifact@v4
-        with:
-          name: jhappto-ci-aab
-          path: build/app/outputs/bundle/release/app-release.aab
-          if-no-files-found: error
-          retention-days: 7
-
-      - name: Remove signing material
-        if: always()
-        run: rm -f android/upload-keystore.jks android/key.properties
-
   web:
     name: Validate static web
     runs-on: ubuntu-latest
     timeout-minutes: 10
     steps:
       - name: Checkout
-        uses: actions/checkout@v4
+        uses: actions/checkout@v7
 
       - name: Validate web assets
         run: |

@@ -205,11 +205,12 @@ the release build needs to regenerate the plugin registrant without dev-only
 plugins. Without `key.properties` the build falls back to debug signing, which
 Play rejects.
 
-CI lives in `.github/workflows/ci.yml` and runs analyze, tests, a release
-app-bundle build, and static web validation on pull requests and `main`.
+CI lives in `.github/workflows/ci.yml` and runs analyze, tests, and static web
+validation on pull requests and `main`. It does not sign or publish builds.
 
 Production releases live in `.github/workflows/release.yml` and trigger on
-`vMAJOR.MINOR.PATCH` tag pushes. The tag must match the version in
+`vMAJOR.MINOR.PATCH` tag pushes in the protected `production` GitHub
+Environment (approval required). The tag must match the version in
 `pubspec.yaml`, and the `+N` build number must be greater than the previous
 release. To ship a release:
 
@@ -233,9 +234,10 @@ Required repository secrets:
 
 Optional Google Play upload: add `PLAY_SERVICE_ACCOUNT_JSON` (Google Play
 Developer API service account with release permissions). The workflow uploads
-the `.aab` to the `production` track with `completed` status by default; set
-repository variables `PLAY_TRACK` / `PLAY_STATUS` to override. If the secret is
-absent, the workflow still publishes the GitHub release.
+the `.aab` to the `internal` track with `draft` status by default, so Play
+production promotion stays manual; set repository variables `PLAY_TRACK` /
+`PLAY_STATUS` to override. If the secret is absent, the workflow still
+publishes the GitHub release.
 
 Release builds are minified — `proguard-rules.pro` keeps the accessibility
 service and all activities, since stripping them breaks the app silently.

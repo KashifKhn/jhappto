@@ -14,10 +14,14 @@
   - `ANDROID_KEY_ALIAS`
   - `ANDROID_KEY_PASSWORD`
 - Optional Google Play upload: `PLAY_SERVICE_ACCOUNT_JSON` (Play Developer API
-  service account). Defaults to `production` track / `completed` status; override
-  with repository variables `PLAY_TRACK` and `PLAY_STATUS`.
+  service account). Defaults to `internal` track / `draft` status so Play
+  production promotion stays manual; override with repository variables
+  `PLAY_TRACK` and `PLAY_STATUS`.
 - Production releases trigger on a `vX.Y.Z` tag matching `pubspec.yaml` and a
   build number (`+N`) higher than the previous release tag.
+- The release job runs in the protected `production` GitHub Environment with a
+  required reviewer, and `v*` tags are protected by a repository ruleset.
+- Signing secrets are used only by the release workflow, never by normal CI.
 - Verify a signed build locally:
 
   ```bash
