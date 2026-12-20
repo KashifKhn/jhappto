@@ -27,6 +27,25 @@ class TargetAppsService {
     }
   }
 
+  /// On a fresh install the guarded-app list has never been saved. Seed it
+  /// with every detected food app so protection is on out of the box. Once the
+  /// key exists, the user's explicit selection is never overwritten.
+  static Future<void> seedDefaultTargets(
+      Iterable<String> detectedPackages) async {
+    final prefs = await _fresh();
+    if (prefs.containsKey(PrefsKeys.targetPackages)) {
+      return;
+    }
+    final defaults = detectedPackages.toSet();
+    if (defaults.isEmpty) {
+      return;
+    }
+    await prefs.setString(
+      PrefsKeys.targetPackages,
+      jsonEncode(defaults.toList()),
+    );
+  }
+
   static Future<void> saveTargetPackages(Set<String> packages) async {
     final prefs = await SharedPreferences.getInstance();
     await prefs.setString(

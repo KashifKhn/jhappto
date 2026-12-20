@@ -56,6 +56,10 @@ class _HomeScreenState extends State<HomeScreen> with WidgetsBindingObserver {
 
   Future<void> _refresh() async {
     final money = await CurrencyService.resolve();
+    final known = await PermissionService.getKnownFoodApps();
+    await TargetAppsService.seedDefaultTargets(
+      known.map((app) => app.packageName),
+    );
     final results = await Future.wait<Object?>([
       PermissionService.isAccessibilityServiceEnabled(),
       PermissionService.canDrawOverlays(),

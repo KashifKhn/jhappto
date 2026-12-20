@@ -43,6 +43,28 @@ void main() {
       final raw = prefs.getString('jhappto_target_packages');
       expect(jsonDecode(raw!), ['com.talabat']);
     });
+
+    test('seeds all detected apps when unset', () async {
+      await TargetAppsService.seedDefaultTargets(
+          ['com.ubercab.eats', 'com.talabat']);
+      expect(
+        await TargetAppsService.getTargetPackages(),
+        {'com.ubercab.eats', 'com.talabat'},
+      );
+    });
+
+    test('does not overwrite an existing selection', () async {
+      await TargetAppsService.seedDefaultTargets(['com.ubercab.eats']);
+      await TargetAppsService.saveTargetPackages({});
+      await TargetAppsService.seedDefaultTargets(['com.talabat']);
+      expect(await TargetAppsService.getTargetPackages(), isEmpty);
+    });
+
+    test('leaves storage unset when nothing is detected', () async {
+      await TargetAppsService.seedDefaultTargets([]);
+      final prefs = await SharedPreferences.getInstance();
+      expect(prefs.containsKey('jhappto_target_packages'), isFalse);
+    });
   });
 
   group('cooldown', () {
