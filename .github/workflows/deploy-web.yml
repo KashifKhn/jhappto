@@ -40,7 +40,7 @@ jobs:
           PY
           node - <<'NODE'
           const fs = require('fs');
-          for (const file of ['web/index.html', 'web/privacy.html']) {
+          for (const file of ['web/index.html', 'web/privacy.html', 'web/releases.html']) {
             const html = fs.readFileSync(file, 'utf8');
             const blocks = [...html.matchAll(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/g)];
             if (!blocks.length) throw new Error(`No JSON-LD found in ${file}`);
@@ -53,6 +53,7 @@ jobs:
           test -s web/about.html
           test -s web/contact.html
           test -s web/terms.html
+          test -s web/releases.html
           test -s web/robots.txt
           test -s web/llms.txt
           test -s web/llms-full.txt
@@ -63,6 +64,10 @@ jobs:
           python3 -m json.tool web/ai/faq.json > /dev/null
           grep -q 'https://jhappto.kashifkhan.dev/' web/index.html
           grep -q 'https://jhappto.kashifkhan.dev/privacy' web/privacy.html
+          grep -q 'https://jhappto.kashifkhan.dev/releases' web/releases.html
+          grep -q 'data-latest-apk' web/index.html
+          grep -q 'data-latest-apk' web/releases.html
+          grep -q 'https://github.com/KashifKhn/jhappto/releases/download/' web/releases.html
           tr -d '[:space:]' < web/VERSION | grep -Eq '^[0-9]+\.[0-9]+\.[0-9]+$'
 
       - name: Wait for Vercel deployment

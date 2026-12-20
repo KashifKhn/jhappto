@@ -583,6 +583,217 @@
 
   updateMommedStamp();
 
+  /* ── GitHub releases + download links ───────────── */
+
+  var APP_RELEASES_API = "https://api.github.com/repos/KashifKhn/jhappto/releases?per_page=30";
+  var APP_TAG_RE = /^v\d+\.\d+\.\d+$/;
+  var releasesList = document.querySelector("[data-releases-list]");
+  var latestAssets = document.querySelector("[data-latest-assets]");
+  var hasDownloadHooks = document.querySelector("[data-latest-apk], [data-latest-release]") || releasesList || latestAssets;
+
+  function safeHttpsUrl(url) {
+    return typeof url === "string" && url.indexOf("https://") === 0 ? url : null;
+  }
+
+  function formatBytes(bytes) {
+    if (!bytes || isNaN(bytes)) return "";
+    if (bytes >= 1048576) return (bytes / 1048576).toFixed(1).replace(/\.0$/, "") + " MB";
+    if (bytes >= 1024) return Math.round(bytes / 1024) + " KB";
+    return bytes + " B";
+  }
+
+  function formatReleaseDate(value) {
+    var date = new Date(value);
+    if (isNaN(date.getTime())) return "";
+    try {
+      return new Intl.DateTimeFormat("en-GB", { day: "numeric", month: "long", year: "numeric" }).format(date);
+    } catch (error) {
+      return date.toDateString();
+    }
+  }
+
+  function findReleaseAsset(release, patterns) {
+    var assets = Array.isArray(release.assets) ? release.assets : [];
+    for (var i = 0; i < patterns.length; i += 1) {
+      for (var j = 0; j < assets.length; j += 1) {
+        if (patterns[i].test(assets[j].name || "")) return assets[j];
+      }
+    }
+    return null;
+  }
+
+  function universalApk(release) {
+    var version = (release.tag_name || "").replace(/^v/, "").replace(/\./g, "\\.");
+    return findReleaseAsset(release, [
+      new RegExp("^jhappto-" + version + "\\.apk$"),
+      /^jhappto-[\d.]+\.apk$/,
+      /\.apk$/
+    ]);
+  }
+
+  function assetDescription(name, version) {
+    if (name === "jhappto-" + version + ".apk") return "Universal APK";
+    if (/\.apk$/.test(name)) {
+      var abi = name.replace(/^jhappto-[\d.]+-/, "").replace(/\.apk$/, "");
+      return "Split APK · " + abi;
+    }
+    if (/\.aab$/.test(name)) return "Google Play App Bundle";
+    if (name === "SHA256SUMS.txt") return "SHA-256 checksums";
+    return "Release asset";
+  }
+
+  function assetRank(name) {
+    if (/^jhappto-[\d.]+\.apk$/.test(name)) return 0;
+    if (/\.apk$/.test(name)) return 1;
+    if (/\.aab$/.test(name)) return 2;
+    if (name === "SHA256SUMS.txt") return 3;
+    return 9;
+  }
+
+  function updateLatestRelease(release) {
+    var version = (release.tag_name || "").replace(/^v/, "");
+    var apk = universalApk(release);
+    var aab = findReleaseAsset(release, [/\.aab$/]);
+    var sums = findReleaseAsset(release, [/^SHA256SUMS\.txt$/]);
+
+    Array.prototype.forEach.call(document.querySelectorAll("[data-latest-version]"), function (node) {
+      node.textContent = version;
+    });
+
+    if (apk && safeHttpsUrl(apk.browser_download_url)) {
+      Array.prototype.forEach.call(document.querySelectorAll("[data-latest-apk]"), function (node) {
+        node.href = apk.browser_download_url;
+      });
+      setText("[data-latest-apk-name]", apk.name);
+      setText("[data-latest-size]", formatBytes(apk.size));
+    }
+    if (aab && safeHttpsUrl(aab.browser_download_url)) {
+      Array.prototype.forEach.call(document.querySelectorAll("[data-latest-aab]"), function (node) {
+        node.href = aab.browser_download_url;
+      });
+    }
+    if (sums && safeHttpsUrl(sums.browser_download_url)) {
+      Array.prototype.forEach.call(document.querySelectorAll("[data-latest-checksums]"), function (node) {
+        node.href = sums.browser_download_url;
+      });
+    }
+    if (safeHttpsUrl(release.html_url)) {
+      Array.prototype.forEach.call(document.querySelectorAll("[data-latest-release-link]"), function (node) {
+        node.href = release.html_url;
+      });
+    }
+
+    if (latestAssets) {
+      var assets = (Array.isArray(release.assets) ? release.assets : [])
+        .filter(function (asset) {
+          return asset && asset.name && !/^mapping-/.test(asset.name) && safeHttpsUrl(asset.browser_download_url);
+        })
+        .sort(function (a, b) {
+          return assetRank(a.name) - assetRank(b.name) || a.name.localeCompare(b.name);
+        });
+      if (assets.length) {
+        latestAssets.textContent = "";
+        assets.forEach(function (asset) {
+          var item = document.createElement("li");
+          var link = document.createElement("a");
+          link.href = asset.browser_download_url;
+          link.rel = "noopener";
+          link.textContent = asset.name;
+          var meta = document.createElement("span");
+          meta.textContent = assetDescription(asset.name, version) + (asset.size ? " · " + formatBytes(asset.size) : "");
+          item.appendChild(link);
+          item.appendChild(meta);
+          latestAssets.appendChild(item);
+        });
+      }
+    }
+  }
+
+  function renderReleaseList(releases, latestVersion) {
+    if (!releasesList) return;
+    var fragment = document.createDocumentFragment();
+    releases.forEach(function (release) {
+      var version = (release.tag_name || "").replace(/^v/, "");
+      var apk = universalApk(release);
+      var aab = findReleaseAsset(release, [/\.aab$/]);
+      var sums = findReleaseAsset(release, [/^SHA256SUMS\.txt$/]);
+
+      var item = document.createElement("article");
+      item.className = "release-item";
+
+      var head = document.createElement("div");
+      head.className = "release-item-head";
+      var title = document.createElement("h3");
+      title.textContent = "v" + version;
+      var badgeText = release.prerelease ? "Pre-release" : (version === latestVersion ? "Latest" : "");
+      if (badgeText) {
+        var badge = document.createElement("span");
+        badge.className = "release-badge";
+        badge.textContent = badgeText;
+        title.appendChild(badge);
+      }
+      head.appendChild(title);
+
+      var dateNode = document.createElement("time");
+      var published = release.published_at || release.created_at || "";
+      dateNode.setAttribute("datetime", published);
+      dateNode.textContent = formatReleaseDate(published);
+      head.appendChild(dateNode);
+      item.appendChild(head);
+
+      var summary = document.createElement("p");
+      var assetCount = Array.isArray(release.assets) ? release.assets.length : 0;
+      summary.textContent = release.prerelease
+        ? "Pre-release build for testing. Signed Android package for Android 7.0+."
+        : "Signed Android release built and published from GitHub Actions for Android 7.0+. " + assetCount + " downloadable files.";
+      item.appendChild(summary);
+
+      var links = document.createElement("div");
+      links.className = "release-links";
+      function addLink(label, asset) {
+        if (!asset || !safeHttpsUrl(asset.browser_download_url)) return;
+        var link = document.createElement("a");
+        link.href = asset.browser_download_url;
+        link.rel = "noopener";
+        link.textContent = label;
+        links.appendChild(link);
+      }
+      addLink("Universal APK", apk);
+      addLink("App Bundle", aab);
+      addLink("Checksums", sums);
+      if (safeHttpsUrl(release.html_url)) {
+        var source = document.createElement("a");
+        source.href = release.html_url;
+        source.rel = "noopener";
+        source.textContent = "GitHub release";
+        links.appendChild(source);
+      }
+      item.appendChild(links);
+      fragment.appendChild(item);
+    });
+    releasesList.textContent = "";
+    releasesList.appendChild(fragment);
+  }
+
+  if (hasDownloadHooks && "fetch" in window) {
+    fetch(APP_RELEASES_API, { headers: { "Accept": "application/vnd.github+json" } })
+      .then(function (response) {
+        if (!response.ok) throw new Error("GitHub API " + response.status);
+        return response.json();
+      })
+      .then(function (releases) {
+        var appReleases = (Array.isArray(releases) ? releases : []).filter(function (release) {
+          return release && !release.draft && APP_TAG_RE.test(release.tag_name || "");
+        });
+        if (!appReleases.length) return;
+        var latest = appReleases.filter(function (release) { return !release.prerelease; })[0] || appReleases[0];
+        updateLatestRelease(latest);
+        var latestVersion = (latest.tag_name || "").replace(/^v/, "");
+        renderReleaseList(appReleases, latestVersion);
+      })
+      .catch(function () { /* static release links remain as fallback */ });
+  }
+
   /* ── reveal on scroll ────────────────────────────── */
 
   var reveals = document.querySelectorAll(".reveal");

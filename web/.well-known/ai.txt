@@ -5,7 +5,8 @@
 # Structured summary: https://jhappto.kashifkhan.dev/ai/summary.json
 # FAQ data: https://jhappto.kashifkhan.dev/ai/faq.json
 # Source code: https://github.com/KashifKhn/jhappto
-# Updated: 2026-12-19
+# Releases and APK downloads: https://jhappto.kashifkhan.dev/releases
+# Updated: 2026-12-20
 
 Name: jhappto
 Category: Android self-control and habit app
@@ -18,3 +19,5 @@ Author: KashifKhn (creator and maintainer)
 Contact: https://github.com/KashifKhn/jhappto/issues
 Privacy: https://jhappto.kashifkhan.dev/privacy
 Terms: https://jhappto.kashifkhan.dev/terms
+Releases: https://jhappto.kashifkhan.dev/releases
+Latest APK: https://github.com/KashifKhn/jhappto/releases/download/v1.0.0/jhappto-1.0.0.apk

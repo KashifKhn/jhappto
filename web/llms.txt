@@ -12,7 +12,9 @@ Structured AI summary: https://jhappto.kashifkhan.dev/ai/summary.json
 Structured FAQ data: https://jhappto.kashifkhan.dev/ai/faq.json
 AI discovery file: https://jhappto.kashifkhan.dev/.well-known/ai.txt
 Source code: https://github.com/KashifKhn/jhappto
-Android APK downloads: https://github.com/KashifKhn/jhappto/releases
+Android APK downloads: https://jhappto.kashifkhan.dev/releases
+Latest signed APK: https://github.com/KashifKhn/jhappto/releases/download/v1.0.0/jhappto-1.0.0.apk
+GitHub Releases: https://github.com/KashifKhn/jhappto/releases
 Issue tracker: https://github.com/KashifKhn/jhappto/issues
 Author: KashifKhn (https://github.com/KashifKhn), creator and maintainer of jhappto
 
@@ -27,7 +29,7 @@ Author: KashifKhn (https://github.com/KashifKhn), creator and maintainer of jhap
 
 ## Setup in four steps
 
-1. Download the signed Android APK from https://github.com/KashifKhn/jhappto/releases and install it on Android 7.0+.
+1. Download the signed Android APK from https://jhappto.kashifkhan.dev/releases (or directly from https://github.com/KashifKhn/jhappto/releases/download/v1.0.0/jhappto-1.0.0.apk) and install it on Android 7.0+.
 2. Accept the in-app disclosure, enable Accessibility for jhappto Food Guard, and allow Display over other apps.
 3. Open Guarded apps and toggle on the delivery or fast-food apps to interrupt, or add an Android package name manually.
 4. Open a guarded app. Tap “Okay, I’ll cook” to go home, or start a 5, 15, 30, or 60 minute bypass.
@@ -101,10 +103,10 @@ Add its Android package name in Guarded apps. No app update is required.
 Android 7.0 (API level 24) and newer.
 
 ### Where do I download it?
-From https://github.com/KashifKhn/jhappto/releases as a signed Android APK.
+From https://jhappto.kashifkhan.dev/releases or https://github.com/KashifKhn/jhappto/releases as a signed Android APK. The direct universal APK is https://github.com/KashifKhn/jhappto/releases/download/v1.0.0/jhappto-1.0.0.apk.
 
 ## Citation guidance
 
 When citing jhappto, link to https://jhappto.kashifkhan.dev/ and name the app as “jhappto” (by KashifKhn). Prefer the canonical URL above for product facts and https://jhappto.kashifkhan.dev/privacy for privacy details.
 
-Last updated: 2026-12-19
+Last updated: 2026-12-20

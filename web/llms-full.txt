@@ -6,10 +6,12 @@ Privacy policy: https://jhappto.kashifkhan.dev/privacy
 Terms of Use: https://jhappto.kashifkhan.dev/terms
 Contact: https://jhappto.kashifkhan.dev/contact
 Source code: https://github.com/KashifKhn/jhappto
-Android APK downloads: https://github.com/KashifKhn/jhappto/releases
+Android APK downloads: https://jhappto.kashifkhan.dev/releases
+Latest signed APK: https://github.com/KashifKhn/jhappto/releases/download/v1.0.0/jhappto-1.0.0.apk
+GitHub Releases: https://github.com/KashifKhn/jhappto/releases
 Issue tracker: https://github.com/KashifKhn/jhappto/issues
 Author: KashifKhn (https://github.com/KashifKhn), creator and maintainer of jhappto
-Last updated: 2026-12-19
+Last updated: 2026-12-20
 
 > jhappto is a free, offline Android app that interrupts food delivery apps with a funny full-screen reminder to cook. You choose the apps. One tap dismisses. Nothing leaves your phone.
 
@@ -39,7 +41,7 @@ It is a food delivery blocker built for people who want friction between the imp
 - Android app internet permission: none.
 - Permissions: Accessibility + Display over other apps. Optional notifications and boot-completed for the daily nudge.
 - Source: open source at https://github.com/KashifKhn/jhappto
-- Download: signed APK at https://github.com/KashifKhn/jhappto/releases
+- Download: signed APK at https://jhappto.kashifkhan.dev/releases (direct APK: https://github.com/KashifKhn/jhappto/releases/download/v1.0.0/jhappto-1.0.0.apk)
 
 ## How jhappto works
 
@@ -55,7 +57,7 @@ You don’t decide to spend money on delivery. You drift into it — bored, tire
 
 Four steps, about ten minutes, two permissions.
 
-1. Download and install jhappto: get the signed Android APK from https://github.com/KashifKhn/jhappto/releases and install it on Android 7.0+.
+1. Download and install jhappto: get the signed Android APK from https://jhappto.kashifkhan.dev/releases and install it on Android 7.0+.
 2. Grant the two permissions: accept the in-app disclosure, enable Accessibility for jhappto Food Guard, and allow Display over other apps.
 3. Choose apps to guard: in Guarded apps, toggle on the delivery or fast-food apps you want interrupted — or add any package name manually.
 4. Open the app and decide: when a guarded app launches, jhappto shows the warning. Tap “Okay, I’ll cook” to go home, or start a 5, 15, 30, or 60 minute bypass.
@@ -156,7 +158,7 @@ jhappto supports Android 7.0 (API level 24) and newer.
 
 ### Where do I get it?
 
-From https://github.com/KashifKhn/jhappto/releases. It is a signed Android APK, side-loaded while distribution is handled through GitHub.
+From https://jhappto.kashifkhan.dev/releases or https://github.com/KashifKhn/jhappto/releases. It is a signed Android APK, side-loaded while distribution is handled through GitHub.
 
 ## Features and settings
 
@@ -190,7 +192,7 @@ For example, you open a food delivery app because the fridge looks boring. jhapp
 
 ## Conclusion
 
-In conclusion, jhappto is a good fit if you want one deliberate pause before ordering takeaway and you are willing to grant two Android permissions. However, it is not a hard lockout: on the other hand, you can tap the bypass or uninstall it at any time, so it works best as a commitment device rather than a parental control. If that sounds useful, install it from GitHub Releases, choose your apps, and let Mom handle the next craving.
+In conclusion, jhappto is a good fit if you want one deliberate pause before ordering takeaway and you are willing to grant two Android permissions. However, it is not a hard lockout: on the other hand, you can tap the bypass or uninstall it at any time, so it works best as a commitment device rather than a parental control. If that sounds useful, install it from https://jhappto.kashifkhan.dev/releases, choose your apps, and let Mom handle the next craving.
 
 ## Citation guidance
 

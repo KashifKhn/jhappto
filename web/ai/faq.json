@@ -3,7 +3,7 @@
   "url": "https://jhappto.kashifkhan.dev/",
   "name": "jhappto FAQ",
   "description": "Frequently asked questions about jhappto, a free, offline Android app built to stop food delivery apps.",
-  "lastUpdated": "2026-12-19",
+  "lastUpdated": "2026-12-20",
   "faqs": [
     {
       "question": "How do I stop food delivery apps on Android?",
@@ -55,7 +55,7 @@
     },
     {
       "question": "Where do I get it?",
-      "answer": "From the GitHub releases page. It is a signed Android APK, side-loaded while distribution is handled through GitHub. Mom is patient. Mom is not that patient."
+      "answer": "Download the signed Android APK directly from https://jhappto.kashifkhan.dev/releases or https://github.com/KashifKhn/jhappto/releases. It is side-loaded while distribution is handled through GitHub. Mom is patient. Mom is not that patient."
     }
   ]
 }

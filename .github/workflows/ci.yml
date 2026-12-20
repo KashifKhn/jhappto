@@ -109,7 +109,7 @@ jobs:
           PY
           node - <<'NODE'
           const fs = require('fs');
-          for (const file of ['web/index.html', 'web/privacy.html']) {
+          for (const file of ['web/index.html', 'web/privacy.html', 'web/releases.html']) {
             const html = fs.readFileSync(file, 'utf8');
             const blocks = [...html.matchAll(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/g)];
             if (!blocks.length) throw new Error(`No JSON-LD found in ${file}`);
@@ -120,5 +120,9 @@ jobs:
           tr -d '[:space:]' < web/VERSION | grep -Eq '^[0-9]+\.[0-9]+\.[0-9]+$'
           test -s web/index.html
           test -s web/privacy.html
+          test -s web/releases.html
           test -s web/sitemap.xml
           test -s web/robots.txt
+          grep -q 'data-latest-apk' web/index.html
+          grep -q 'data-latest-apk' web/releases.html
+          grep -q 'https://github.com/KashifKhn/jhappto/releases/download/' web/releases.html

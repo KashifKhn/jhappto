@@ -29,8 +29,10 @@
     ]
   },
   "download": {
-    "url": "https://github.com/KashifKhn/jhappto/releases",
-    "format": "Android APK"
+    "url": "https://github.com/KashifKhn/jhappto/releases/download/v1.0.0/jhappto-1.0.0.apk",
+    "releasesPage": "https://jhappto.kashifkhan.dev/releases",
+    "format": "Android APK",
+    "version": "1.0.0"
   },
   "source": {
     "url": "https://github.com/KashifKhn/jhappto",
@@ -121,5 +123,6 @@
   "terms": "https://jhappto.kashifkhan.dev/terms",
   "contact": "https://jhappto.kashifkhan.dev/contact",
   "llms": "https://jhappto.kashifkhan.dev/llms.txt",
-  "lastUpdated": "2026-12-19"
+  "releases": "https://jhappto.kashifkhan.dev/releases",
+  "lastUpdated": "2026-12-20"
 }

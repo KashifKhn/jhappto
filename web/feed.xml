@@ -6,7 +6,14 @@
     <atom:link href="https://jhappto.kashifkhan.dev/feed.xml" rel="self" type="application/rss+xml"/>
     <description>Release notes and site updates for jhappto, a free, offline Android app built to stop food delivery apps.</description>
     <language>en</language>
-    <lastBuildDate>Sat, 19 Dec 2026 00:00:00 GMT</lastBuildDate>
+    <lastBuildDate>Sun, 20 Dec 2026 00:00:00 GMT</lastBuildDate>
+    <item>
+      <title>jhappto 1.0.0 APK and the new releases page are live</title>
+      <link>https://jhappto.kashifkhan.dev/releases</link>
+      <guid isPermaLink="false">https://jhappto.kashifkhan.dev/releases#v1-0-0</guid>
+      <pubDate>Sun, 20 Dec 2026 00:00:00 GMT</pubDate>
+      <description>jhappto 1.0.0 is available as a signed Android APK directly from GitHub Releases. The new releases page lists the universal APK, split APKs, App Bundle, checksums, install steps, and version history.</description>
+    </item>
     <item>
       <title>jhappto web 1.3.3: expanded About, Contact, Terms, and Privacy pages</title>
       <link>https://jhappto.kashifkhan.dev/</link>
