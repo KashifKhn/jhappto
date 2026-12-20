@@ -161,6 +161,35 @@ class MainActivity : FlutterActivity() {
                         result.success(null)
                     }
 
+                    "requestIgnoreBatteryOptimizations" -> {
+                        try {
+                            if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.M &&
+                                !isIgnoringBattery()
+                            ) {
+                                startActivity(
+                                    Intent(
+                                        Settings.ACTION_REQUEST_IGNORE_BATTERY_OPTIMIZATIONS,
+                                        Uri.parse("package:$packageName"),
+                                    ),
+                                )
+                            }
+                        } catch (_: Exception) {
+                            try {
+                                startActivity(
+                                    Intent(Settings.ACTION_IGNORE_BATTERY_OPTIMIZATION_SETTINGS),
+                                )
+                            } catch (_: Exception) {
+                                startActivity(
+                                    Intent(
+                                        Settings.ACTION_APPLICATION_DETAILS_SETTINGS,
+                                        Uri.parse("package:$packageName"),
+                                    ),
+                                )
+                            }
+                        }
+                        result.success(null)
+                    }
+
                     "canPostNotifications" -> result.success(canPostNotifications())
 
                     "requestPostNotifications" -> {

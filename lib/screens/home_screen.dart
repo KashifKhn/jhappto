@@ -136,7 +136,7 @@ class _HomeScreenState extends State<HomeScreen> with WidgetsBindingObserver {
                 heartbeatStale: _heartbeatStale,
                 onFixService: PermissionService.openAccessibilitySettings,
                 onFixOverlay: PermissionService.openOverlaySettings,
-                onFixBattery: PermissionService.openBatteryOptimizationSettings,
+                onFixBattery: PermissionService.requestIgnoreBatteryOptimizations,
               ),
               const SizedBox(height: 12),
               if (_targetCount == 0) ...[

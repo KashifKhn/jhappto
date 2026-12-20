@@ -58,6 +58,10 @@ class PermissionService {
     await _invoke<void>('openBatteryOptimizationSettings');
   }
 
+  static Future<void> requestIgnoreBatteryOptimizations() async {
+    await _invoke<void>('requestIgnoreBatteryOptimizations');
+  }
+
   static Future<bool> canPostNotifications() async {
     return await _invoke<bool>('canPostNotifications') ?? false;
   }

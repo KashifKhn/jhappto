@@ -332,7 +332,7 @@ class _SettingsScreenState extends State<SettingsScreen>
               subtitle:
                   Text('OEMs may kill the watchdog. Allow background use.'),
               trailing: TextButton(
-                onPressed: PermissionService.openBatteryOptimizationSettings,
+                onPressed: PermissionService.requestIgnoreBatteryOptimizations,
                 child: Text('Fix'),
               ),
             ),

@@ -1,7 +1,14 @@
 package dev.kashifkhan.jhappto
 
 import android.accessibilityservice.AccessibilityService
+import android.app.Notification
+import android.app.NotificationChannel
+import android.app.NotificationManager
+import android.app.PendingIntent
+import android.content.Intent
 import android.content.SharedPreferences
+import android.content.pm.ServiceInfo
+import android.os.Build
 import android.os.Handler
 import android.os.Looper
 import android.provider.Settings
@@ -18,6 +25,11 @@ class JhapptoAccessibilityService : AccessibilityService() {
 
         const val EXTRA_PACKAGE_NAME = "target_package_name"
         const val EXTRA_APP_NAME = "target_app_name"
+
+        private const val GUARD_CHANNEL_ID = "jhappto_guard"
+        private const val GUARD_NOTIFICATION_ID = 7202
+        private const val GUARD_TITLE = "jhappto is protecting you"
+        private const val GUARD_TEXT = "Watching your guarded apps in the background"
     }
 
     private lateinit var prefs: SharedPreferences
@@ -36,10 +48,71 @@ class JhapptoAccessibilityService : AccessibilityService() {
     override fun onServiceConnected() {
         super.onServiceConnected()
         prefs = Prefs.get(applicationContext)
+        startGuardForeground()
         Prefs.heartbeat(applicationContext)
         handler.removeCallbacks(heartbeat)
         handler.postDelayed(heartbeat, HEARTBEAT_MS)
         Logs.d(TAG, "watchdog connected")
+    }
+
+    /**
+     * Promotes the watchdog to a low-importance foreground service so Android
+     * and OEM battery managers keep the process alive after jhappto is swiped
+     * out of recents. The guarded-app list is read from prefs on every event,
+     * so interception keeps working while the UI is closed.
+     */
+    private fun startGuardForeground() {
+        try {
+            val manager = getSystemService(NotificationManager::class.java)
+            if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.O) {
+                val channel = NotificationChannel(
+                    GUARD_CHANNEL_ID,
+                    "Background protection",
+                    NotificationManager.IMPORTANCE_LOW,
+                ).apply {
+                    description = "Keeps jhappto watching guarded apps while the app is closed."
+                }
+                manager.createNotificationChannel(channel)
+            }
+
+            val open = PendingIntent.getActivity(
+                this,
+                2,
+                Intent(this, MainActivity::class.java).apply {
+                    addFlags(Intent.FLAG_ACTIVITY_NEW_TASK or Intent.FLAG_ACTIVITY_CLEAR_TOP)
+                },
+                PendingIntent.FLAG_UPDATE_CURRENT or PendingIntent.FLAG_IMMUTABLE,
+            )
+
+            val builder = if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.O) {
+                Notification.Builder(this, GUARD_CHANNEL_ID)
+            } else {
+                @Suppress("DEPRECATION")
+                Notification.Builder(this)
+            }
+
+            val notification = builder
+                .setSmallIcon(R.drawable.ic_stat_guard)
+                .setContentTitle(GUARD_TITLE)
+                .setContentText(GUARD_TEXT)
+                .setColor(0xFFE84B2B.toInt())
+                .setOngoing(true)
+                .setShowWhen(false)
+                .setContentIntent(open)
+                .build()
+
+            if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.UPSIDE_DOWN_CAKE) {
+                startForeground(
+                    GUARD_NOTIFICATION_ID,
+                    notification,
+                    ServiceInfo.FOREGROUND_SERVICE_TYPE_SPECIAL_USE,
+                )
+            } else {
+                startForeground(GUARD_NOTIFICATION_ID, notification)
+            }
+        } catch (e: Exception) {
+            Logs.w(TAG, "Could not start guard foreground: ${e.message}")
+        }
     }
 
     override fun onAccessibilityEvent(event: AccessibilityEvent?) {
@@ -155,6 +228,10 @@ class JhapptoAccessibilityService : AccessibilityService() {
         handler.removeCallbacks(heartbeat)
         overlay?.release()
         overlay = null
+        try {
+            stopForeground(STOP_FOREGROUND_REMOVE)
+        } catch (_: Exception) {
+        }
         super.onDestroy()
     }
 }
