@@ -22,6 +22,8 @@ class JhapptoAccessibilityService : AccessibilityService() {
 
         const val DEBOUNCE_MS = 2_000L
         private const val HEARTBEAT_MS = 30_000L
+        private const val LAUNCH_GRACE_MS = 1_000L
+        private const val ESCAPE_GRACE_MS = 1_200L
 
         const val EXTRA_PACKAGE_NAME = "target_package_name"
         const val EXTRA_APP_NAME = "target_app_name"
@@ -34,8 +36,18 @@ class JhapptoAccessibilityService : AccessibilityService() {
 
     private lateinit var prefs: SharedPreferences
     private var overlay: WarningOverlay? = null
+    private var overlayShownAt = 0L
+    private var suppressPackage = ""
+    private var suppressUntil = 0L
     private var lastInterceptedPackage = ""
     private var lastInterceptTimestamp = 0L
+
+    private val homePackages: Set<String> by lazy {
+        val intent = Intent(Intent.ACTION_MAIN).addCategory(Intent.CATEGORY_HOME)
+        packageManager.queryIntentActivities(intent, 0)
+            .mapNotNull { it.activityInfo?.packageName }
+            .toSet()
+    }
 
     private val handler = Handler(Looper.getMainLooper())
     private val heartbeat = object : Runnable {
@@ -122,18 +134,42 @@ class JhapptoAccessibilityService : AccessibilityService() {
         val pkg = event.packageName?.toString() ?: return
         if (pkg == applicationContext.packageName) return
 
+        val now = System.currentTimeMillis()
+
         // Home, Recents or another app must always escape the overlay.
-        overlay?.let { current ->
-            if (pkg != current.guardedPackage) {
-                Logs.d(TAG, "Leaving warning overlay for $pkg")
-                current.release()
+        val activeOverlay = overlay
+        if (activeOverlay != null) {
+            if (activeOverlay.isReleased) {
                 overlay = null
+                overlayShownAt = 0L
+            } else if (pkg != activeOverlay.guardedPackage) {
+                // Launching a target from the home screen emits a launcher
+                // window event shortly after the target event. Do not let that
+                // transition tear down the warning we just showed.
+                if (pkg in homePackages && now - overlayShownAt < LAUNCH_GRACE_MS) {
+                    Logs.d(TAG, "Ignoring home transition event for $pkg")
+                    return
+                }
+                Logs.d(TAG, "Leaving warning overlay for $pkg")
+                // A paused target app can emit a trailing window event right
+                // after escape; do not let it re-open the warning immediately.
+                suppressPackage = activeOverlay.guardedPackage
+                suppressUntil = now + ESCAPE_GRACE_MS
+                activeOverlay.release()
+                overlay = null
+                overlayShownAt = 0L
+                lastInterceptedPackage = ""
+                lastInterceptTimestamp = 0L
             } else {
                 return
             }
         }
 
-        val now = System.currentTimeMillis()
+        if (pkg == suppressPackage && now < suppressUntil) {
+            Logs.d(TAG, "Suppressing post-escape event for $pkg")
+            return
+        }
+
         if (WarningVisibilityGuard.isBlocking(now)) {
             Logs.d(TAG, "Warning already showing; ignoring $pkg")
             return
@@ -171,6 +207,9 @@ class JhapptoAccessibilityService : AccessibilityService() {
         Logs.d(TAG, "Intercepting: $pkg")
         lastInterceptedPackage = pkg
         lastInterceptTimestamp = now
+        overlayShownAt = now
+        suppressPackage = ""
+        suppressUntil = 0L
         Prefs.appendIntercept(applicationContext, now)
     }
 
@@ -222,12 +261,14 @@ class JhapptoAccessibilityService : AccessibilityService() {
         Logs.d(TAG, "Watchdog interrupted")
         overlay?.release()
         overlay = null
+        overlayShownAt = 0L
     }
 
     override fun onDestroy() {
         handler.removeCallbacks(heartbeat)
         overlay?.release()
         overlay = null
+        overlayShownAt = 0L
         try {
             stopForeground(STOP_FOREGROUND_REMOVE)
         } catch (_: Exception) {

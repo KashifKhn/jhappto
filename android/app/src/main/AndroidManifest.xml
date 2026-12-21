@@ -68,6 +68,10 @@
         <package android:name="com.zeptoconsumerapp" />
         <package android:name="in.swiggy.android" />
         <package android:name="uk.co.dominos.android" />
+        <intent>
+            <action android:name="android.intent.action.MAIN" />
+            <category android:name="android.intent.category.HOME" />
+        </intent>
     </queries>
 
     <application

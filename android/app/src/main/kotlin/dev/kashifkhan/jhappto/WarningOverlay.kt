@@ -64,6 +64,9 @@ class WarningOverlay(
     private var hint: View? = null
     private var released = false
 
+    val isReleased: Boolean
+        get() = released
+
     private val soundEnabled = prefs.getBoolean(Prefs.SOUND_ENABLED, true)
     private val cooldownMinutes =
         prefs.getInt(Prefs.COOLDOWN_MINUTES, DEFAULT_COOLDOWN).coerceIn(1, 120)
