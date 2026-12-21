@@ -67,84 +67,10 @@ class _AppPickerScreenState extends State<AppPickerScreen> {
   }
 
   Future<void> _addManualPackage() async {
-    final packageController = TextEditingController();
-    final nameController = TextEditingController();
     final entry = await showDialog<({String package, String name})>(
       context: context,
-      builder: (dialogContext) {
-        void submit() {
-          Navigator.pop(
-            dialogContext,
-            (
-              package: packageController.text.trim(),
-              name: nameController.text.trim(),
-            ),
-          );
-        }
-
-        return AlertDialog(
-          backgroundColor: const Color(0xFF1A1A1A),
-          title: const Text(
-            'Add a package',
-            style: TextStyle(color: Colors.white),
-          ),
-          content: Column(
-            mainAxisSize: MainAxisSize.min,
-            crossAxisAlignment: CrossAxisAlignment.start,
-            children: [
-              const Text(
-                'Not in the list? Enter the Android package name from the app’s '
-                'Play Store page (id=...).',
-                style: TextStyle(
-                    color: Color(0xFF888888), fontSize: 13, height: 1.4),
-              ),
-              const SizedBox(height: 14),
-              TextField(
-                controller: packageController,
-                autofocus: true,
-                style: const TextStyle(color: Colors.white),
-                decoration: const InputDecoration(
-                  labelText: 'Package name',
-                  hintText: 'com.example.delivery',
-                  border: OutlineInputBorder(),
-                ),
-                onSubmitted: (_) => submit(),
-              ),
-              const SizedBox(height: 12),
-              TextField(
-                controller: nameController,
-                style: const TextStyle(color: Colors.white),
-                decoration: const InputDecoration(
-                  labelText: 'Display name (optional)',
-                  hintText: 'That burger app',
-                  border: OutlineInputBorder(),
-                ),
-                onSubmitted: (_) => submit(),
-              ),
-            ],
-          ),
-          actions: [
-            TextButton(
-              onPressed: () => Navigator.pop(dialogContext),
-              child: const Text(
-                'Cancel',
-                style: TextStyle(color: Color(0xFF666666)),
-              ),
-            ),
-            TextButton(
-              onPressed: submit,
-              child: const Text(
-                'Add',
-                style: TextStyle(color: Color(0xFFE84B2B)),
-              ),
-            ),
-          ],
-        );
-      },
+      builder: (_) => const _AddPackageDialog(),
     );
-    packageController.dispose();
-    nameController.dispose();
-
     if (entry == null || entry.package.isEmpty) {
       return;
     }
@@ -296,6 +222,97 @@ class _AppTile extends StatelessWidget {
           trailing: Switch(value: on, onChanged: onToggle),
         ),
       ),
+    );
+  }
+}
+
+class _AddPackageDialog extends StatefulWidget {
+  const _AddPackageDialog();
+
+  @override
+  State<_AddPackageDialog> createState() => _AddPackageDialogState();
+}
+
+class _AddPackageDialogState extends State<_AddPackageDialog> {
+  final _packageController = TextEditingController();
+  final _nameController = TextEditingController();
+
+  @override
+  void dispose() {
+    _packageController.dispose();
+    _nameController.dispose();
+    super.dispose();
+  }
+
+  void _submit() {
+    Navigator.pop(
+      context,
+      (
+        package: _packageController.text.trim(),
+        name: _nameController.text.trim(),
+      ),
+    );
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    return AlertDialog(
+      backgroundColor: const Color(0xFF1A1A1A),
+      title: const Text(
+        'Add a package',
+        style: TextStyle(color: Colors.white),
+      ),
+      content: Column(
+        mainAxisSize: MainAxisSize.min,
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          const Text(
+            'Not in the list? Enter the Android package name from the app’s '
+            'Play Store page (id=...).',
+            style:
+                TextStyle(color: Color(0xFF888888), fontSize: 13, height: 1.4),
+          ),
+          const SizedBox(height: 14),
+          TextField(
+            controller: _packageController,
+            autofocus: true,
+            style: const TextStyle(color: Colors.white),
+            decoration: const InputDecoration(
+              labelText: 'Package name',
+              hintText: 'com.example.delivery',
+              border: OutlineInputBorder(),
+            ),
+            onSubmitted: (_) => _submit(),
+          ),
+          const SizedBox(height: 12),
+          TextField(
+            controller: _nameController,
+            style: const TextStyle(color: Colors.white),
+            decoration: const InputDecoration(
+              labelText: 'Display name (optional)',
+              hintText: 'That burger app',
+              border: OutlineInputBorder(),
+            ),
+            onSubmitted: (_) => _submit(),
+          ),
+        ],
+      ),
+      actions: [
+        TextButton(
+          onPressed: () => Navigator.pop(context),
+          child: const Text(
+            'Cancel',
+            style: TextStyle(color: Color(0xFF666666)),
+          ),
+        ),
+        TextButton(
+          onPressed: _submit,
+          child: const Text(
+            'Add',
+            style: TextStyle(color: Color(0xFFE84B2B)),
+          ),
+        ),
+      ],
     );
   }
 }
