@@ -206,6 +206,12 @@
     if (node) node.textContent = text;
   }
 
+  function setAllText(selector, text) {
+    Array.prototype.forEach.call(document.querySelectorAll(selector), function (node) {
+      node.textContent = text;
+    });
+  }
+
   if (ordersInput) ordersInput.addEventListener("input", updateCalc);
   if (costInput) costInput.addEventListener("input", updateCalc);
   if (currencyInput) currencyInput.addEventListener("change", updateCalc);
@@ -650,22 +656,117 @@
     return 9;
   }
 
+  function updateJsonLd(release, version, apk, published) {
+    var scripts = document.querySelectorAll('script[type="application/ld+json"]');
+    if (!scripts.length) return;
+    var day = published ? published.slice(0, 10) : "";
+
+    Array.prototype.forEach.call(scripts, function (script) {
+      var data;
+      try {
+        data = JSON.parse(script.textContent || "");
+      } catch (_) {
+        return;
+      }
+      var changed = false;
+
+      function visit(node) {
+        if (!node || typeof node !== "object") return;
+        if (Array.isArray(node)) {
+          node.forEach(visit);
+          return;
+        }
+        var type = node["@type"];
+        var types = Array.isArray(type) ? type : (type ? [type] : []);
+        if (types.indexOf("SoftwareApplication") !== -1) {
+          if (typeof node.softwareVersion === "string") {
+            node.softwareVersion = version;
+            changed = true;
+          }
+          if (typeof node.name === "string" && node.name.indexOf("jhappto") === 0) {
+            node.name = "jhappto " + version;
+            changed = true;
+          }
+          if (apk && safeHttpsUrl(apk.browser_download_url) && node.downloadUrl) {
+            node.downloadUrl = apk.browser_download_url;
+            changed = true;
+          }
+          if (safeHttpsUrl(release.html_url) && node.releaseNotes) {
+            node.releaseNotes = release.html_url;
+            changed = true;
+          }
+          if (day && node.datePublished) {
+            node.datePublished = day;
+            changed = true;
+          }
+          if (apk && apk.size && node.fileSize) {
+            node.fileSize = formatBytes(apk.size);
+            changed = true;
+          }
+          if (typeof node["@id"] === "string") {
+            var nextId = node["@id"].replace(/#v\d+\.\d+\.\d+$/, "#v" + version);
+            if (nextId !== node["@id"]) {
+              node["@id"] = nextId;
+              changed = true;
+            }
+          }
+        } else if (types.indexOf("MobileApplication") !== -1) {
+          if (typeof node.softwareVersion === "string") {
+            node.softwareVersion = version;
+            changed = true;
+          }
+          if (apk && safeHttpsUrl(apk.browser_download_url) && node.downloadUrl) {
+            node.downloadUrl = apk.browser_download_url;
+            changed = true;
+          }
+        }
+        Object.keys(node).forEach(function (key) {
+          visit(node[key]);
+        });
+      }
+
+      visit(data);
+      if (changed) script.textContent = JSON.stringify(data);
+    });
+  }
+
   function updateLatestRelease(release) {
     var version = (release.tag_name || "").replace(/^v/, "");
     var apk = universalApk(release);
     var aab = findReleaseAsset(release, [/\.aab$/]);
     var sums = findReleaseAsset(release, [/^SHA256SUMS\.txt$/]);
+    var body = typeof release.body === "string" ? release.body : "";
+    var published = release.published_at || release.created_at || "";
+    var buildMatch = body.match(/\*\*Version code:\*\*\s*`?([0-9]+)`?/);
+    var build = buildMatch ? buildMatch[1] : "";
+    if (!build) {
+      var parts = version.split(".");
+      if (parts.length === 3) {
+        var major = parseInt(parts[0], 10);
+        var minor = parseInt(parts[1], 10);
+        var patch = parseInt(parts[2], 10);
+        if (!isNaN(major) && !isNaN(minor) && !isNaN(patch)) {
+          build = String(major * 1000000 + minor * 1000 + patch);
+        }
+      }
+    }
 
-    Array.prototype.forEach.call(document.querySelectorAll("[data-latest-version]"), function (node) {
-      node.textContent = version;
-    });
+    setAllText("[data-latest-version]", version);
+    setAllText("[data-latest-build]", build);
+    if (published) {
+      var dateNode = document.querySelector("[data-latest-date]");
+      if (dateNode) {
+        dateNode.setAttribute("datetime", published.slice(0, 10));
+        dateNode.textContent = formatReleaseDate(published);
+      }
+    }
 
     if (apk && safeHttpsUrl(apk.browser_download_url)) {
       Array.prototype.forEach.call(document.querySelectorAll("[data-latest-apk]"), function (node) {
         node.href = apk.browser_download_url;
       });
-      setText("[data-latest-apk-name]", apk.name);
-      setText("[data-latest-size]", formatBytes(apk.size));
+      setAllText("[data-latest-apk-name]", apk.name);
+      setAllText("[data-latest-size]", formatBytes(apk.size));
     }
     if (aab && safeHttpsUrl(aab.browser_download_url)) {
       Array.prototype.forEach.call(document.querySelectorAll("[data-latest-aab]"), function (node) {
@@ -707,6 +808,8 @@
         });
       }
     }
+
+    updateJsonLd(release, version, apk, published);
   }
 
   function renderReleaseList(releases, latestVersion) {
@@ -776,7 +879,10 @@
   }
 
   if (hasDownloadHooks && "fetch" in window) {
-    fetch(APP_RELEASES_API, { headers: { "Accept": "application/vnd.github+json" } })
+    fetch(APP_RELEASES_API, {
+      headers: { "Accept": "application/vnd.github+json" },
+      cache: "no-store"
+    })
       .then(function (response) {
         if (!response.ok) throw new Error("GitHub API " + response.status);
         return response.json();
