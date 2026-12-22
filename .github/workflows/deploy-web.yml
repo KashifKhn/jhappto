@@ -1,4 +1,4 @@
-name: Deploy + release web
+name: Deploy web
 
 on:
   push:
@@ -10,10 +10,10 @@ on:
   workflow_dispatch:
 
 permissions:
-  contents: write
+  contents: read
 
 concurrency:
-  group: web-release-${{ github.ref }}
+  group: web-deploy-${{ github.ref }}
   cancel-in-progress: true
 
 jobs:
@@ -81,63 +81,6 @@ jobs:
           curl -sS --fail-with-body -X POST "https://api.indexnow.org/indexnow" \
             -H "Content-Type: application/json; charset=utf-8" \
             --data "{\"host\":\"jhappto.kashifkhan.dev\",\"key\":\"${INDEXNOW_KEY}\",\"keyLocation\":\"https://jhappto.kashifkhan.dev/${INDEXNOW_KEY}.txt\",\"urlList\":[\"https://jhappto.kashifkhan.dev/\",\"https://jhappto.kashifkhan.dev/privacy\",\"https://jhappto.kashifkhan.dev/about\",\"https://jhappto.kashifkhan.dev/contact\",\"https://jhappto.kashifkhan.dev/terms\"]}"
-
-      - name: Read version
-        id: version
-        run: |
-          VERSION=$(tr -d '[:space:]' < web/VERSION)
-          echo "version=$VERSION" >> "$GITHUB_OUTPUT"
-          echo "tag=web-v$VERSION" >> "$GITHUB_OUTPUT"
-
-      - name: Package production bundle
-        run: |
-          mkdir -p artifacts
-          cd web
-          zip -9 -r "../artifacts/jhappto-web-${{ steps.version.outputs.version }}.zip" . \
-            -x ".vercel/*" ".env*" ".gitignore" ".playwright-cli/*" "*.DS_Store"
-          cd ..
-          sha256sum "artifacts/jhappto-web-${{ steps.version.outputs.version }}.zip" > artifacts/SHA256SUMS.txt
-
-      - name: Write release notes
-        run: |
-          VERSION="${{ steps.version.outputs.version }}"
-          cat > release-notes.md <<EOF
-          ## jhappto web $VERSION
-
-          - **Live:** https://jhappto.kashifkhan.dev
-          - **Commit:** \`${{ github.sha }}\`
-          - **Source:** https://github.com/${{ github.repository }}/tree/main/web
-          - **SEO/GEO/AEO:** canonical + Open Graph + Twitter, JSON-LD (MobileApplication, FAQPage, HowTo, ItemList), video sitemap, robots, llms.txt, llms-full.txt, IndexNow ping, web manifest
-          - **Checks:** static validation plus a live deployment hash comparison
-
-          ### Bundle
-          \`jhappto-web-$VERSION.zip\` contains only the production static files, compressed with maximum zip deflate. \`SHA256SUMS.txt\` is attached for integrity.
-          EOF
-
-      - name: Create or update GitHub release
-        env:
-          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
-          TAG: ${{ steps.version.outputs.tag }}
-          VERSION: ${{ steps.version.outputs.version }}
-        run: |
-          set -euo pipefail
-          ASSET="artifacts/jhappto-web-${VERSION}.zip"
-          SUMS="artifacts/SHA256SUMS.txt"
-
-          if gh release view "$TAG" > /dev/null 2>&1; then
-            gh release upload "$TAG" "$ASSET" "$SUMS" --clobber
-            gh release edit "$TAG" --title "jhappto web $VERSION" --notes-file release-notes.md
-          elif git ls-remote --exit-code --tags origin "refs/tags/$TAG" > /dev/null 2>&1; then
-            gh release create "$TAG" "$ASSET" "$SUMS" \
-              --title "jhappto web $VERSION" \
-              --notes-file release-notes.md \
-              --verify-tag
-          else
-            gh release create "$TAG" "$ASSET" "$SUMS" \
-              --title "jhappto web $VERSION" \
-              --notes-file release-notes.md \
-              --target "$GITHUB_SHA"
-          fi
 
       - name: Update repository metadata
         if: env.REPO_ADMIN_TOKEN != ''

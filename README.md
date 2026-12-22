@@ -63,10 +63,10 @@ Android and shows a full-screen deterrent flow (video + sound + cooldown).
 - Vercel Git integration is connected to `KashifKhn/jhappto`; pushes that
   touch `web/` trigger a production deployment.
 - `.github/workflows/deploy-web.yml` waits until the live files match the
-  commit, validates SEO/GEO/AEO assets and JSON-LD, packages a production-only
-  zip, pings IndexNow, and creates or updates a GitHub release.
-- Web version lives in `web/VERSION`; release tag is `web-v<version>`.
-- Release assets: `jhappto-web-<version>.zip` and `SHA256SUMS.txt`.
+  commit, validates SEO/GEO/AEO assets and JSON-LD, pings IndexNow, and updates
+  optional repository metadata. Web changes are deployed by Vercel and do not
+  create GitHub releases; GitHub releases are for the Android app only.
+- Web version lives in `web/VERSION` (used for site validation only).
 - Set the optional `REPO_ADMIN_TOKEN` repository secret if CI should also
   refresh the repo description, homepage, and topics with `gh`.
 - Repository description, homepage, and topics are already set with `gh`.
