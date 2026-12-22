@@ -46,6 +46,11 @@ class PermissionService {
         .toList();
   }
 
+  static Future<String?> getAppVersion() async {
+    final version = await _invoke<String>('getAppVersion');
+    return (version == null || version.isEmpty) ? null : version;
+  }
+
   static Future<void> triggerTestWarning() async {
     await _invoke<void>('triggerTestWarning');
   }

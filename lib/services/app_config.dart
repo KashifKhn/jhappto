@@ -9,6 +9,8 @@ class AppConfig {
 
   static const sourceUrl = 'https://github.com/KashifKhn/jhappto';
 
-  /// Keep in sync with `pubspec.yaml` (`version:`).
+  /// Fallback when the platform version channel is unavailable (tests,
+  /// non-Android). Android reads the installed versionName/versionCode at
+  /// runtime, so release builds follow the release tag automatically.
   static const version = '1.0.0 (1)';
 }

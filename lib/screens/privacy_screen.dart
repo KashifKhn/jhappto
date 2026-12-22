@@ -3,8 +3,29 @@ import 'package:material_ui/material_ui.dart';
 import '../services/app_config.dart';
 import '../services/permission_service.dart';
 
-class PrivacyScreen extends StatelessWidget {
+class PrivacyScreen extends StatefulWidget {
   const PrivacyScreen({super.key});
+
+  @override
+  State<PrivacyScreen> createState() => _PrivacyScreenState();
+}
+
+class _PrivacyScreenState extends State<PrivacyScreen> {
+  String _version = AppConfig.version;
+
+  @override
+  void initState() {
+    super.initState();
+    _loadVersion();
+  }
+
+  Future<void> _loadVersion() async {
+    final version = await PermissionService.getAppVersion();
+    if (!mounted || version == null) {
+      return;
+    }
+    setState(() => _version = version);
+  }
 
   @override
   Widget build(BuildContext context) {
@@ -69,7 +90,7 @@ class PrivacyScreen extends StatelessWidget {
           const SizedBox(height: 24),
           Center(
             child: Text(
-              'jhappto ${AppConfig.version} · Android only',
+              'jhappto $_version · Android only',
               style: theme.textTheme.bodyMedium,
             ),
           ),

@@ -128,6 +128,21 @@ class MainActivity : FlutterActivity() {
 
                     "getCountryCode" -> result.success(detectCountry())
 
+                    "getAppVersion" -> {
+                        try {
+                            val info = packageManager.getPackageInfo(packageName, 0)
+                            val code = if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.P) {
+                                info.longVersionCode
+                            } else {
+                                @Suppress("DEPRECATION")
+                                info.versionCode.toLong()
+                            }
+                            result.success("${info.versionName} ($code)")
+                        } catch (_: Exception) {
+                            result.success(null)
+                        }
+                    }
+
                     "triggerTestWarning" -> {
                         try {
                             startActivity(
