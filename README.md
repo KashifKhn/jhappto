@@ -210,15 +210,15 @@ validation on pull requests and `main`. It does not sign or publish builds.
 
 Production releases live in `.github/workflows/release.yml` and trigger on
 `vMAJOR.MINOR.PATCH` tag pushes in the protected `production` GitHub
-Environment (approval required). The tag must match the version in
-`pubspec.yaml`, and the `+N` build number must be greater than the previous
-release. To ship a release:
+Environment (approval required). The tag drives everything: `versionName` is
+`MAJOR.MINOR.PATCH` and `versionCode` is computed as
+`MAJOR * 1000000 + MINOR * 1000 + PATCH` (minor and patch must stay below
+1000), so no `pubspec.yaml` bump is needed and each new tag is newer than the
+previous one. To ship a release:
 
 ```bash
-# bump version in pubspec.yaml, e.g. 1.0.1+2
-git commit -am "chore: release v1.0.1"
 git tag -a v1.0.1 -m "jhappto v1.0.1"
-git push origin main v1.0.1
+git push origin v1.0.1
 ```
 
 The release workflow builds the signed `.aab`, universal APK, split ABI APKs,

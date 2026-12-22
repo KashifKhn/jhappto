@@ -37,34 +37,26 @@ jobs:
         run: |
           set -euo pipefail
           TAG="${GITHUB_REF_NAME}"
-          if [[ ! "$TAG" =~ ^v[0-9]+\.[0-9]+\.[0-9]+$ ]]; then
+          if [[ ! "$TAG" =~ ^v([0-9]+)\.([0-9]+)\.([0-9]+)$ ]]; then
             echo "::error::Release tags must use vMAJOR.MINOR.PATCH (got: $TAG)"
             exit 1
           fi
-
-          RAW="$(sed -n 's/^version:[[:space:]]*//p' pubspec.yaml | head -n 1 | tr -d '\r' | xargs)"
-          if [[ ! "$RAW" =~ ^([0-9]+\.[0-9]+\.[0-9]+)\+([0-9]+)$ ]]; then
-            echo "::error::pubspec.yaml version must be X.Y.Z+N (got: '$RAW')"
+          MAJOR="${BASH_REMATCH[1]}"
+          MINOR="${BASH_REMATCH[2]}"
+          PATCH="${BASH_REMATCH[3]}"
+          if (( 10#$MINOR >= 1000 || 10#$PATCH >= 1000 )); then
+            echo "::error::MINOR and PATCH must be below 1000 to derive a monotonic versionCode."
             exit 1
           fi
-          VERSION="${BASH_REMATCH[1]}"
-          VERSION_CODE="${BASH_REMATCH[2]}"
-          TAG_VERSION="${TAG#v}"
-
-          if [[ "$TAG_VERSION" != "$VERSION" ]]; then
-            echo "::error::Tag $TAG does not match pubspec.yaml version $VERSION. Bump pubspec.yaml before tagging."
-            exit 1
-          fi
+          VERSION="${MAJOR}.${MINOR}.${PATCH}"
+          VERSION_CODE=$(( 10#$MAJOR * 1000000 + 10#$MINOR * 1000 + 10#$PATCH ))
 
           PREV_TAG="$(git describe --tags --abbrev=0 --match 'v[0-9]*' "${GITHUB_SHA}^" 2>/dev/null || true)"
-          if [[ -n "$PREV_TAG" && "$PREV_TAG" =~ ^v[0-9]+\.[0-9]+\.[0-9]+$ ]]; then
-            PREV_RAW="$(git show "${PREV_TAG}:pubspec.yaml" 2>/dev/null | sed -n 's/^version:[[:space:]]*//p' | head -n 1 | tr -d '\r' | xargs || true)"
-            if [[ "$PREV_RAW" =~ \+([0-9]+)$ ]]; then
-              PREV_CODE="${BASH_REMATCH[1]}"
-              if (( VERSION_CODE <= PREV_CODE )); then
-                echo "::error::versionCode/build number $VERSION_CODE must be greater than $PREV_CODE from $PREV_TAG."
-                exit 1
-              fi
+          if [[ -n "$PREV_TAG" && "$PREV_TAG" =~ ^v([0-9]+)\.([0-9]+)\.([0-9]+)$ ]]; then
+            PREV_CODE=$(( 10#${BASH_REMATCH[1]} * 1000000 + 10#${BASH_REMATCH[2]} * 1000 + 10#${BASH_REMATCH[3]} ))
+            if (( VERSION_CODE <= PREV_CODE )); then
+              echo "::error::Tag $TAG must be newer than previous tag $PREV_TAG."
+              exit 1
             fi
           fi
 
@@ -143,13 +135,22 @@ jobs:
           chmod 600 android/key.properties
 
       - name: Build release app bundle
-        run: flutter build appbundle --release
+        env:
+          VERSION: ${{ steps.version.outputs.version }}
+          VERSION_CODE: ${{ steps.version.outputs.version_code }}
+        run: flutter build appbundle --release --build-name="$VERSION" --build-number="$VERSION_CODE"
 
       - name: Build universal APK
-        run: flutter build apk --release
+        env:
+          VERSION: ${{ steps.version.outputs.version }}
+          VERSION_CODE: ${{ steps.version.outputs.version_code }}
+        run: flutter build apk --release --build-name="$VERSION" --build-number="$VERSION_CODE"
 
       - name: Build split APKs
-        run: flutter build apk --release --split-per-abi
+        env:
+          VERSION: ${{ steps.version.outputs.version }}
+          VERSION_CODE: ${{ steps.version.outputs.version_code }}
+        run: flutter build apk --release --split-per-abi --build-name="$VERSION" --build-number="$VERSION_CODE"
 
       - name: Verify release signing and artifacts
         shell: bash

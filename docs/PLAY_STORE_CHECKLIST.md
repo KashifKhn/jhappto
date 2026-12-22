@@ -17,8 +17,9 @@
   service account). Defaults to `internal` track / `draft` status so Play
   production promotion stays manual; override with repository variables
   `PLAY_TRACK` and `PLAY_STATUS`.
-- Production releases trigger on a `vX.Y.Z` tag matching `pubspec.yaml` and a
-  build number (`+N`) higher than the previous release tag.
+- Production releases trigger on a `vX.Y.Z` tag alone: the workflow sets
+  `versionName` from the tag and derives `versionCode` as
+  `X * 1000000 + Y * 1000 + Z` (must be newer than the previous tag).
 - The release job runs in the protected `production` GitHub Environment with a
   required reviewer, and `v*` tags are protected by a repository ruleset.
 - Signing secrets are used only by the release workflow, never by normal CI.
